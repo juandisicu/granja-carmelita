@@ -305,7 +305,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 12px; }
-.cal-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--heading); text-transform: capitalize; }
+.cal-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; color: var(--heading); }
 .cal-nav { display: flex; gap: 6px; }
 .icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg); color: var(--heading); display: grid; place-items: center; cursor: pointer; }
 .icon-btn:disabled { opacity: .4; cursor: not-allowed; }
@@ -509,3 +509,15 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 /* Los bloques que entran de lado no deben crear scroll horizontal. */
 #contenido { overflow-x: clip; }
 .hero-media { overflow: hidden; }
+
+/* ── Reservas ─────────────────────────────── */
+.reservas-intro h1 { font-size: clamp(40px, 7vw, 72px); }
+.pasos { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.pasos li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.paso-num { font-family: var(--font-display); font-style: italic; font-size: 34px; line-height: 1; color: var(--accent); }
+.pasos p { color: var(--muted); font-size: 15px; }
+.reservas-ayuda, .reserva-cta { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; justify-content: space-between; }
+.reserva-cta h2 { margin: 6px 0 10px; }
+.reservas-ayuda h2 { margin-bottom: 10px; }
+.acciones-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 480px) { .reserva-cta .btn, .acciones-cta .btn { flex: 1 1 100%; } }

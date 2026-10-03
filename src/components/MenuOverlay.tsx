@@ -52,7 +52,7 @@ export function MenuOverlay({ links }: { links: Item[] }) {
         <nav aria-label="Principal">
           <ul className="menu-links">
             {links.map((l, i) => {
-              const actual = l.href === '/' && pathname === '/';
+              const actual = !l.href.includes('#') && pathname === l.href;
               return (
                 <li key={l.href} style={{ '--i': i } as React.CSSProperties}>
                   {/* Los anclas cierran el menú antes de saltar a la sección. */}

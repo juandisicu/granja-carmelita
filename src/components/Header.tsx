@@ -9,7 +9,7 @@ export const LINKS = [
   { href: '/', texto: 'Inicio' },
   { href: '/#historia', texto: 'Nuestra historia' },
   { href: '/#servicios', texto: 'Paquetes' },
-  { href: '/#disponibilidad', texto: 'Fechas disponibles' },
+  { href: '/reservas', texto: 'Reservar' },
   { href: '/#galeria', texto: 'Galería' },
   { href: '/#testimonios', texto: 'Reseñas' },
   { href: '/#preguntas', texto: 'Preguntas frecuentes' },
