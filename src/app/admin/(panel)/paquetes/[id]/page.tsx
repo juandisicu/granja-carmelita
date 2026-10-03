@@ -9,7 +9,9 @@ export default async function EditarPaquete({ params }: { params: Promise<{ id: 
   const { id } = await params;
   const s = id === 'nuevo' ? null : await db().servicio.findUnique({ where: { id: Number(id) || -1 } });
   if (id !== 'nuevo' && !s) notFound();
-  const incluye = Array.isArray(s?.incluye) ? (s.incluye as string[]).join('\n') : '';
+  const lista = (v: unknown) => (Array.isArray(v) ? (v as string[]).join('\n') : '');
+  const incluye = lista(s?.incluye);
+  const chips = lista(s?.chips);
 
   return (
     <>
@@ -26,7 +28,25 @@ export default async function EditarPaquete({ params }: { params: Promise<{ id: 
               <span className="hint">/servicios/<em>slug</em> · minúsculas y guiones</span>
             </div>
           </div>
-          <div className="field"><label htmlFor="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" defaultValue={s?.descripcion} required /></div>
+          <div className="field">
+            <label htmlFor="descripcion">Descripción corta</label>
+            <input id="descripcion" name="descripcion" defaultValue={s?.descripcion} maxLength={300} required />
+            <span className="hint">Una frase para el slider: “Evento de 6 horas entre nogales.”</span>
+          </div>
+          <div className="field">
+            <label htmlFor="historiaCorta">Historia corta</label>
+            <textarea id="historiaCorta" name="historiaCorta" defaultValue={s?.historiaCorta ?? ''} maxLength={600} />
+            <span className="hint">Dos líneas que cuentan qué se vive en este paquete.</span>
+          </div>
+          <div className="field">
+            <label htmlFor="chips">Chips (uno por línea, máx. 5)</label>
+            <textarea id="chips" name="chips" defaultValue={chips} placeholder={'2–30 personas\n6 horas\n$3,500'} />
+            <span className="hint">Si lo dejas vacío se arman solos: personas · duración · precio.</span>
+          </div>
+          <div className="grid-2">
+            <div className="field"><label htmlFor="animal">Animal del paquete</label><input id="animal" name="animal" defaultValue={s?.animal ?? ''} placeholder="Oveja" /></div>
+            <div className="field"><label htmlFor="animalImg">URL de la ilustración</label><input id="animalImg" name="animalImg" type="url" defaultValue={s?.animalImg ?? ''} placeholder="https://…" /></div>
+          </div>
           <div className="field">
             <label htmlFor="incluye">Incluye (uno por línea)</label>
             <textarea id="incluye" name="incluye" defaultValue={incluye} />
