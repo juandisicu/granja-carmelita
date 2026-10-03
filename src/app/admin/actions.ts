@@ -1,0 +1,262 @@
+'use server';
+
+import bcrypt from 'bcryptjs';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { cerrarSesion, crearSesion, requireAdmin } from '@/lib/auth';
+import { getServicios } from '@/lib/data';
+import { db } from '@/lib/db';
+import { puedeApartar } from '@/lib/disponibilidad';
+import { esFecha, isoADate } from '@/lib/fechas';
+import { limitar } from '@/lib/peticion';
+
+export type EstadoForm = { error?: string; ok?: string } | undefined;
+
+const texto = (max: number) => z.string().trim().max(max);
+const opcional = (v: FormDataEntryValue | null) => (v === null || v === '' ? undefined : v);
+const fechaIso = z.string().refine(esFecha, 'Fecha no válida.');
+
+/* ── Sesión ───────────────────────────────── */
+
+// Hash de relleno: si el correo no existe, igual se compara (mismo tiempo de respuesta).
+let hashFalso: string | undefined;
+const HASH_FALSO = () => (hashFalso ??= bcrypt.hashSync('correo-inexistente', 12));
+
+export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  const ip = (await headers()).get('x-forwarded-for')?.split(',')[0] ?? 'local';
+  if (limitar(`login:${ip}`, 8, 15 * 60_000)) return { error: 'Demasiados intentos. Espera 15 minutos.' };
+
+  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const password = String(form.get('password') ?? '');
+  const admin = await db().admin.findUnique({ where: { email } });
+  const valido = await bcrypt.compare(password, admin?.passwordHash ?? HASH_FALSO());
+  if (!admin || !valido) return { error: 'Correo o contraseña incorrectos.' };
+
+  await crearSesion({ adminId: admin.id, nombre: admin.nombre });
+  redirect('/admin');
+}
+
+export async function logout() {
+  await cerrarSesion();
+  redirect('/admin/login');
+}
+
+/* ── Reservas ─────────────────────────────── */
+
+const reservaSchema = z.object({
+  fecha: fechaIso,
+  servicioId: z.coerce.number().int().positive(),
+  nombre: texto(120).min(2, 'Escribe el nombre del cliente.'),
+  telefono: texto(30).min(10, 'Teléfono no válido.'),
+  email: z.string().trim().email('Correo no válido.').max(160).optional(),
+  numPersonas: z.coerce.number().int().min(1, 'Mínimo 1 persona.').max(500),
+  horaInicio: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+  total: z.coerce.number().min(0).optional(),
+  anticipo: z.coerce.number().min(0).optional(),
+  notas: texto(1000).optional(),
+  estado: z.enum(['apartada', 'confirmada']),
+  solicitudId: z.coerce.number().int().positive().optional(),
+});
+
+async function siguienteCodigo(anio: string) {
+  const n = await db().reserva.count({ where: { codigo: { startsWith: `GC-${anio}-` } } });
+  return `GC-${anio}-${String(n + 1).padStart(4, '0')}`;
+}
+
+export async function crearReserva(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  const sesion = await requireAdmin();
+  const parsed = reservaSchema.safeParse({
+    fecha: form.get('fecha'),
+    servicioId: form.get('servicioId'),
+    nombre: form.get('nombre'),
+    telefono: form.get('telefono'),
+    email: opcional(form.get('email')),
+    numPersonas: form.get('numPersonas'),
+    horaInicio: opcional(form.get('horaInicio')),
+    total: opcional(form.get('total')),
+    anticipo: opcional(form.get('anticipo')),
+    notas: opcional(form.get('notas')),
+    estado: form.get('estado'),
+    solicitudId: opcional(form.get('solicitudId')),
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const d = parsed.data;
+
+  const servicio = (await getServicios()).find((s) => s.id === d.servicioId);
+  if (!servicio) return { error: 'Paquete no encontrado.' };
+  if (!(await puedeApartar(d.fecha, servicio, d.numPersonas))) {
+    return { error: 'Esa fecha ya no está disponible para este paquete (ocupada, bloqueada o sin cupo).' };
+  }
+
+  // Reintento por si dos admins generan el mismo código a la vez.
+  let creada = false;
+  for (let intento = 0; intento < 3 && !creada; intento++) {
+    try {
+      await db().$transaction(async (tx) => {
+        const cliente = await tx.cliente.create({ data: { nombre: d.nombre, telefono: d.telefono, email: d.email } });
+        await tx.reserva.create({
+          data: {
+            codigo: await siguienteCodigo(d.fecha.slice(0, 4)),
+            clienteId: cliente.id,
+            servicioId: d.servicioId,
+            fecha: isoADate(d.fecha),
+            horaInicio: d.horaInicio,
+            numPersonas: d.numPersonas,
+            estado: d.estado,
+            total: d.total,
+            anticipo: d.anticipo,
+            notas: d.notas,
+            creadaPor: sesion.adminId,
+            solicitudId: d.solicitudId,
+          },
+        });
+        if (d.solicitudId) {
+          await tx.solicitud.update({ where: { id: d.solicitudId }, data: { estado: 'convertida' } });
+          // El consentimiento de la solicitud pasa a estar ligado al cliente.
+          await tx.consentimiento.updateMany({ where: { solicitudId: d.solicitudId }, data: { clienteId: cliente.id } });
+        }
+      });
+      creada = true;
+    } catch (e) {
+      if ((e as { code?: string }).code !== 'P2002') throw e;
+    }
+  }
+  if (creada) redirect(`/admin/dia/${d.fecha}?ok=reserva`);
+  return { error: 'No se pudo generar el código de reserva. Intenta de nuevo.' };
+}
+
+export async function cambiarEstadoReserva(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get('id'));
+  const estado = z.enum(['apartada', 'confirmada', 'cancelada', 'completada']).parse(form.get('estado'));
+  const r = await db().reserva.update({ where: { id }, data: { estado } });
+  redirect(`/admin/dia/${r.fecha.toISOString().slice(0, 10)}`);
+}
+
+/* ── Bloqueos ─────────────────────────────── */
+
+export async function crearBloqueo(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      fechaInicio: fechaIso,
+      fechaFin: fechaIso,
+      servicioId: z.coerce.number().int().positive().optional(),
+      motivo: texto(200).optional(),
+    })
+    .refine((b) => b.fechaFin >= b.fechaInicio, 'La fecha final debe ser igual o posterior a la inicial.')
+    .safeParse({
+      fechaInicio: form.get('fechaInicio'),
+      fechaFin: opcional(form.get('fechaFin')) ?? form.get('fechaInicio'),
+      servicioId: opcional(form.get('servicioId')),
+      motivo: opcional(form.get('motivo')),
+    });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const d = parsed.data;
+  await db().bloqueo.create({
+    data: { fechaInicio: isoADate(d.fechaInicio), fechaFin: isoADate(d.fechaFin), servicioId: d.servicioId ?? null, motivo: d.motivo },
+  });
+  redirect(`/admin/dia/${d.fechaInicio}?ok=bloqueo`);
+}
+
+export async function eliminarBloqueo(form: FormData) {
+  await requireAdmin();
+  const b = await db().bloqueo.delete({ where: { id: Number(form.get('id')) } });
+  redirect(`/admin/dia/${String(form.get('volver') ?? b.fechaInicio.toISOString().slice(0, 10))}`);
+}
+
+/* ── Solicitudes ──────────────────────────── */
+
+export async function cambiarEstadoSolicitud(form: FormData) {
+  await requireAdmin();
+  const estado = z.enum(['nueva', 'contactada', 'descartada']).parse(form.get('estado'));
+  await db().solicitud.update({ where: { id: Number(form.get('id')) }, data: { estado } });
+  redirect('/admin/solicitudes');
+}
+
+/* ── Paquetes ─────────────────────────────── */
+
+const servicioSchema = z.object({
+  nombre: texto(120).min(2, 'Escribe el nombre.'),
+  slug: z.string().trim().regex(/^[a-z0-9-]{2,120}$/, 'El slug solo admite minúsculas, números y guiones.'),
+  descripcion: texto(2000).min(5, 'Escribe una descripción.'),
+  incluye: z.array(texto(120)).max(15),
+  precioBase: z.coerce.number().min(0),
+  tipo: z.enum(['exclusivo', 'por_cupo']),
+  capacidadMin: z.coerce.number().int().min(1).optional(),
+  capacidadMax: z.coerce.number().int().min(1),
+  duracion: texto(60).optional(),
+  esExtra: z.boolean(),
+  activo: z.boolean(),
+  orden: z.coerce.number().int().default(0),
+  imagenUrl: z.string().trim().url('URL de imagen no válida.').max(500).optional(),
+});
+
+export async function guardarServicio(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const parsed = servicioSchema.safeParse({
+    nombre: form.get('nombre'),
+    slug: form.get('slug'),
+    descripcion: form.get('descripcion'),
+    incluye: String(form.get('incluye') ?? '').split('\n').map((l) => l.trim()).filter(Boolean),
+    precioBase: form.get('precioBase') || 0,
+    tipo: form.get('tipo'),
+    capacidadMin: opcional(form.get('capacidadMin')),
+    capacidadMax: form.get('capacidadMax'),
+    duracion: opcional(form.get('duracion')),
+    esExtra: form.get('esExtra') === 'on',
+    activo: form.get('activo') === 'on',
+    orden: form.get('orden') || 0,
+    imagenUrl: opcional(form.get('imagenUrl')),
+  });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const id = Number(form.get('id')) || null;
+  try {
+    if (id) await db().servicio.update({ where: { id }, data: parsed.data });
+    else await db().servicio.create({ data: parsed.data });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'P2002') return { error: 'Ya existe un paquete con ese slug.' };
+    throw e;
+  }
+  redirect('/admin/paquetes?ok=1');
+}
+
+/* ── Reseñas ──────────────────────────────── */
+
+export async function moderarTestimonio(form: FormData) {
+  await requireAdmin();
+  const id = Number(form.get('id'));
+  const accion = form.get('accion');
+  if (accion === 'eliminar') await db().testimonio.delete({ where: { id } });
+  else await db().testimonio.update({ where: { id }, data: { aprobado: accion === 'aprobar' } });
+  redirect('/admin/resenas');
+}
+
+export async function crearTestimonio(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      nombre: texto(120).min(2, 'Escribe el nombre.'),
+      texto: texto(800).min(5, 'Escribe la reseña.'),
+      estrellas: z.coerce.number().int().min(1).max(5),
+      origen: z.enum(['web', 'google', 'instagram']),
+    })
+    .safeParse(Object.fromEntries(form));
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  // Se carga a mano solo con permiso del cliente para publicarla.
+  await db().testimonio.create({ data: { ...parsed.data, aprobado: true, autorizaPublicar: true } });
+  redirect('/admin/resenas');
+}
+
+/* ── ARCO ─────────────────────────────────── */
+
+export async function cambiarEstadoArco(form: FormData) {
+  await requireAdmin();
+  const estado = z.enum(['recibida', 'en_proceso', 'respondida']).parse(form.get('estado'));
+  await db().solicitudArco.update({
+    where: { id: Number(form.get('id')) },
+    data: { estado, fechaRespuesta: estado === 'respondida' ? new Date() : null },
+  });
+  redirect('/admin/arco');
+}

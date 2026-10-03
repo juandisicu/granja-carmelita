@@ -1,12 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Bebas_Neue, DM_Sans, Sacramento } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
-import { AvisoIntegral } from '@/content/AvisoIntegral';
-import { CookieBanner } from '@/components/CookieBanner';
-import { Footer } from '@/components/Footer';
-import { Header } from '@/components/Header';
-import { PrivacyModal } from '@/components/PrivacyModal';
-import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { SITE_URL } from '@/lib/public';
 import './globals.css';
 
@@ -42,15 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-MX" className={`${bebas.variable} ${dm.variable} ${sacramento.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="data-theme" storageKey="tema" defaultTheme="system" enableSystem enableColorScheme>
-          <a href="#contenido" className="skip">Saltar al contenido</a>
-          <Header />
-          <main id="contenido">{children}</main>
-          <Footer />
-          <WhatsAppFloat />
-          <CookieBanner />
-          <PrivacyModal>
-            <AvisoIntegral />
-          </PrivacyModal>
+          {children}
         </ThemeProvider>
       </body>
     </html>
