@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Bebas_Neue, DM_Sans, Sacramento } from 'next/font/google';
+import { Fraunces, Inter } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { SITE_URL } from '@/lib/public';
 import './globals.css';
 
-const bebas = Bebas_Neue({ weight: '400', subsets: ['latin'], variable: '--font-bebas', display: 'swap' });
-const dm = DM_Sans({ subsets: ['latin'], variable: '--font-dm', display: 'swap' });
-const sacramento = Sacramento({ weight: '400', subsets: ['latin'], variable: '--font-sacramento', display: 'swap' });
+// Tipografía B · Elegante: Fraunces (títulos) + Inter (texto).
+const fraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-fraunces', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 const descripcion = 'Granja en El Charco, Chihuahua. Paquetes para reuniones y eventos entre nogales: consulta fechas disponibles y aparta por WhatsApp.';
 
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" className={`${bebas.variable} ${dm.variable} ${sacramento.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       <body>
         {/* Activa las animaciones de entrada solo si hay JS (sin parpadeo). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

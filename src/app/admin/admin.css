@@ -3,15 +3,15 @@
 .adm-top { position: sticky; top: 0; z-index: 20; background: var(--footer-bg); color: var(--footer-text); }
 .adm-top .wrap { display: flex; align-items: center; gap: 14px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .adm-top .brand { color: var(--footer-text); }
-.adm-top .brand-name { font-size: 20px; }
+.adm-top .brand-name { font-size: 18px; }
 .adm-nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
 .adm-nav a { text-decoration: none; padding: 8px 12px; border-radius: 99px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--footer-text); }
 .adm-nav a[aria-current="page"] { background: color-mix(in srgb, var(--footer-text) 20%, transparent); }
 .adm-user { display: flex; align-items: center; gap: 10px; font-size: 13px; }
 .adm-user button { background: none; border: 1px solid color-mix(in srgb, var(--footer-text) 40%, transparent); color: var(--footer-text); border-radius: 99px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
 .adm-main { padding: 28px 0 80px; }
-.adm h1 { font-size: clamp(40px, 6vw, 56px); margin-bottom: 18px; }
-.adm h2 { font-size: 32px; margin: 28px 0 12px; }
+.adm h1 { font-size: clamp(30px, 4.5vw, 42px); margin-bottom: 18px; }
+.adm h2 { font-size: 24px; margin: 28px 0 12px; }
 .adm .panel { box-shadow: none; }
 
 .adm-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
