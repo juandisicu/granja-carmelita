@@ -31,11 +31,14 @@ export function Calendario({
   servicioInicial,
   mesInicial,
   hoy,
+  embebido = false,
 }: {
   servicios: ServicioPublico[];
   servicioInicial: string;
   mesInicial: string;
   hoy: string;
+  /** Dentro de /servicios/[slug]: sin sección propia ni selector de paquete. */
+  embebido?: boolean;
 }) {
   const [slug, setSlug] = useState(servicioInicial);
   const [mes, setMes] = useState(mesInicial);
@@ -79,19 +82,19 @@ export function Calendario({
     ? `Hola, me interesa el ${servicio.nombre} para el ${fechaCorta(fecha)}${personas ? `, somos ${personas} personas` : ''}. ¿Me ayudan a apartar la fecha?`
     : `Hola, me interesa el ${servicio.nombre}. ¿Qué fechas tienen disponibles?`;
 
-  return (
-    <section id="calendario" className="section section--nature" aria-labelledby="cal-titulo">
-      <div className="wrap">
-        <h2 id="cal-titulo" className="sr-only">Calendario de disponibilidad</h2>
+  const reveal = (lado: 'left' | 'right') => (embebido ? {} : { 'data-reveal': lado });
 
+  const contenido = (
         <div className="booking">
-          <div className="panel" data-reveal="right">
-            <div className="field">
-              <label htmlFor="disp-servicio">Paquete</label>
-              <select id="disp-servicio" value={slug} onChange={(e) => setSlug(e.target.value)}>
-                {servicios.map((s) => <option key={s.slug} value={s.slug}>{s.nombre}</option>)}
-              </select>
-            </div>
+          <div className="panel" {...reveal('right')}>
+            {!embebido && (
+              <div className="field">
+                <label htmlFor="disp-servicio">Paquete</label>
+                <select id="disp-servicio" value={slug} onChange={(e) => setSlug(e.target.value)}>
+                  {servicios.map((s) => <option key={s.slug} value={s.slug}>{s.nombre}</option>)}
+                </select>
+              </div>
+            )}
 
             <div className="cal-head">
               <div className="cal-title" aria-live="polite">{nombreMes(mes)}</div>
@@ -138,7 +141,7 @@ export function Calendario({
             {demo && <p className="notice">Vista de ejemplo: el calendario real se conecta a la base de datos.</p>}
           </div>
 
-          <div className="panel" data-reveal="left">
+          <div className="panel" {...reveal('left')}>
             <div className="summary" aria-live="polite">
               <span>{servicio.nombre}</span>
               <strong>{fecha ? fechaLarga(fecha) : 'Elige un día en el calendario'}</strong>
@@ -163,6 +166,14 @@ export function Calendario({
             <SolicitudForm servicio={servicio.slug} fecha={fecha} personas={personas} />
           </div>
         </div>
+  );
+
+  if (embebido) return contenido;
+  return (
+    <section id="calendario" className="section section--nature" aria-labelledby="cal-titulo">
+      <div className="wrap">
+        <h2 id="cal-titulo" className="sr-only">Calendario de disponibilidad</h2>
+        {contenido}
       </div>
     </section>
   );
