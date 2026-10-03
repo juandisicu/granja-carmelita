@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────
+#  Granja Carmelita — .gitignore
+# ─────────────────────────────────────────────
+
+# ── 1. SECRETOS / VARIABLES DE ENTORNO ───────
+# Nunca subir claves. Solo se versiona la plantilla .env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── 2. INSPIRACIÓN Y DOCUMENTOS DE TRABAJO ───
+# Todo el material de inspo/investigación es privado
+inspo/
+REFERENCIAS_WEB.md
+ANALISIS_MERCADO_WEB.md
+AVISO_PRIVACIDAD_BORRADOR.md
+BASE_DATOS_Y_HOSTING.md
+PALETAS_PREVIEW.html
+MODO_OSCURO_DEMO.html
+TIPOGRAFIA_PREVIEW.html
+*_PREVIEW.html
+*_DEMO.html
+*_BORRADOR.md
+
+# ── 3. DEPENDENCIAS ──────────────────────────
+node_modules/
+.pnp
+.pnp.js
+.yarn/
+
+# ── 4. BUILD / NEXT.JS ───────────────────────
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── 5. BASE DE DATOS LOCAL ───────────────────
+*.db
+*.sqlite
+*.sqlite3
+prisma/dev.db*
+
+# ── 6. LOGS ──────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ── 7. SISTEMA / EDITOR ──────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# ── 8. DEPLOY ────────────────────────────────
+.vercel
+coverage/
