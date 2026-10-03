@@ -1,19 +1,26 @@
+import type { CSSProperties } from 'react';
 import { Foto } from '../Foto';
 
-// PENDIENTE (cliente): la historia real de Carmelita y su foto (está en el Wix).
 export function Historia() {
   return (
     <section id="historia" className="section" aria-labelledby="historia-titulo">
       <div className="wrap story">
         <div data-reveal>
-          <Foto etiqueta="Foto de Carmelita" alt2 />
+          <Foto etiqueta="Foto de Doña Carmen" alt2 />
         </div>
-        <div className="story-text" data-reveal style={{ '--i': 1 } as React.CSSProperties}>
-          <span className="script" style={{ color: 'var(--accent)' }}>quién es Carmelita</span>
+        <div className="story-text" data-reveal style={{ '--i': 1 } as CSSProperties}>
+          <span className="script" style={{ color: 'var(--accent)' }}>desde 2017</span>
           <h2 id="historia-titulo">Nuestra historia</h2>
-          <p>[Cómo empezó la granja: quién es Carmelita, desde cuándo está la familia en El Charco y por qué decidieron abrirla a los visitantes.]</p>
-          <p>[Qué hace especial el lugar: los nogales, los animales, la casa blanca y la manera en que reciben a cada familia.]</p>
-          <p className="story-firma">[Firma]</p>
+          <p>
+            Granja Carmelita nació del profundo cariño por la tierra de <strong>Doña Carmen</strong>, matriarca de nuestra familia, y
+            por el pueblo que la vio crecer.
+          </p>
+          <p>
+            Inspirados por su amor a este lugar, decidimos construir aquí un pedacito de nuestro hogar y convertirlo en un espacio
+            para compartir, disfrutar de la naturaleza y crear nuevos recuerdos juntos.
+          </p>
+          <p className="story-firma">Hugo y Edgar Ortega</p>
+          <p className="story-rol">Fundadores</p>
         </div>
       </div>
     </section>

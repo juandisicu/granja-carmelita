@@ -1,13 +1,18 @@
 import Link from 'next/link';
 import { Emblem } from './icons';
-import { ThemeToggle } from './ThemeToggle';
+import { MenuOverlay } from './MenuOverlay';
 
-const LINKS = [
+// Navbar inspirado en lunadrekiweddings.ca: barra sólida, logo centrado
+// (a la izquierda en celular) y solo el botón de menú, que abre un panel
+// de pantalla completa con los links alineados a la derecha.
+export const LINKS = [
+  { href: '/', texto: 'Inicio' },
+  { href: '/#historia', texto: 'Nuestra historia' },
   { href: '/#servicios', texto: 'Paquetes' },
-  { href: '/#historia', texto: 'Historia' },
+  { href: '/#disponibilidad', texto: 'Fechas disponibles' },
   { href: '/#galeria', texto: 'Galería' },
   { href: '/#testimonios', texto: 'Reseñas' },
-  { href: '/#disponibilidad', texto: 'Fechas' },
+  { href: '/#preguntas', texto: 'Preguntas frecuentes' },
   { href: '/#como-llegar', texto: 'Cómo llegar' },
   { href: '/#contacto', texto: 'Contacto' },
 ];
@@ -15,20 +20,15 @@ const LINKS = [
 export function Header() {
   return (
     <header className="header">
-      <div className="wrap">
+      <div className="wrap header-bar">
         <Link href="/" className="brand" aria-label="Granja Carmelita, inicio">
           <Emblem className="brand-mark" />
-          <span className="brand-name">Granja Carmelita</span>
+          <span className="brand-text">
+            <span className="brand-name">Granja Carmelita</span>
+            <span className="brand-sub">El Charco · Chihuahua</span>
+          </span>
         </Link>
-        <nav className="nav" aria-label="Principal">
-          {LINKS.map((l) => (
-            <a key={l.href} href={l.href}>{l.texto}</a>
-          ))}
-        </nav>
-        <div className="header-actions">
-          <ThemeToggle />
-          <a href="/#disponibilidad" className="btn btn--primary">Reservar</a>
-        </div>
+        <MenuOverlay links={LINKS} />
       </div>
     </header>
   );
