@@ -24,7 +24,7 @@ export function Galeria() {
         </header>
         <div className="gallery">
           {FOTOS.map((f, i) => (
-            <div key={f.etiqueta} className={f.clase} data-reveal style={{ '--i': i % 4, display: 'grid' } as React.CSSProperties}><Foto etiqueta={f.etiqueta} alt2={i % 3 === 1} /></div>
+            <div key={f.etiqueta} className={f.clase} data-reveal="down" style={{ '--i': i % 4, display: 'grid' } as React.CSSProperties}><Foto etiqueta={f.etiqueta} alt2={i % 3 === 1} /></div>
           ))}
         </div>
         <div className="gallery-cta">

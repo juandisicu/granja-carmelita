@@ -86,7 +86,7 @@ export function Disponibilidad({
         </header>
 
         <div className="booking">
-          <div className="panel">
+          <div className="panel" data-reveal="right">
             <div className="field">
               <label htmlFor="disp-servicio">Paquete</label>
               <select id="disp-servicio" value={slug} onChange={(e) => setSlug(e.target.value)}>
@@ -139,7 +139,7 @@ export function Disponibilidad({
             {demo && <p className="notice">Vista de ejemplo: el calendario real se conecta a la base de datos.</p>}
           </div>
 
-          <div className="panel">
+          <div className="panel" data-reveal="left">
             <div className="summary" aria-live="polite">
               <span>{servicio.nombre}</span>
               <strong>{fecha ? fechaLarga(fecha) : 'Elige un día en el calendario'}</strong>

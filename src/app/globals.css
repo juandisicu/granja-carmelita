@@ -243,6 +243,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
   overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
 }
 .service .ph { aspect-ratio: 4 / 3; }
+.service { isolation: isolate; }
 .service-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .service-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 14px; color: var(--muted); }
 .service-meta span { display: inline-flex; align-items: center; gap: 6px; }
@@ -448,19 +449,43 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
   }
   .hero-loc .word { animation-duration: 500ms; }
 
-  /* Entradas al hacer scroll (una sola vez). */
+  /* Entradas al hacer scroll, una sola vez (estilo cabanaselabuelo.com:
+     "ova-move" de 100px + fade en 1.25s). data-reveal indica hacia dónde
+     se MUEVE el bloque: up (sube desde abajo), down, left, right.
+     En celular y tablet solo un fade corto hacia arriba, como en la referencia. */
   .js [data-reveal] {
     opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
-    transition-delay: calc(var(--i, 0) * 80ms);
+    transform: translateY(24px);
+    transition: opacity 800ms ease, transform 800ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 120ms);
+  }
+  @media (min-width: 1025px) {
+    .js [data-reveal] { transition-duration: 1250ms; transform: translateY(100px); }
+    .js [data-reveal="down"] { transform: translateY(-100px); }
+    .js [data-reveal="right"] { transform: translateX(-100px); }
+    .js [data-reveal="left"] { transform: translateX(100px); }
   }
   .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* Hero: acercamiento lento tipo Ken Burns (scale 1 → 1.3 en 20s). */
+  .hero-media .ph, .hero-media img { animation: ken-burns 20s linear infinite alternate; transform-origin: 50% 40%; }
+
+  /* Hovers: las fotos se acercan dentro de su marco, las reseñas suben. */
+  .service .ph, .gallery .ph { transition: transform 600ms ease; }
+  .service:hover .ph, .gallery > div:hover .ph { transform: scale(1.05); }
+  .gallery > div { overflow: hidden; border-radius: var(--radius-sm); }
+  .gallery > div .ph::after { content: ''; position: absolute; inset: 0; background: var(--primary); opacity: 0; transition: opacity 600ms ease; }
+  .gallery > div:hover .ph::after { opacity: .25; }
+  .review { transition: transform 300ms ease, box-shadow 300ms ease; }
+  .review:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .wa-float { transition: transform 200ms ease-in-out; }
 
   /* Menú: el panel aparece suave y los links entran escalonados. */
   .menu[open] { animation: aparecer 300ms ease-out; }
   .menu[open] .menu-links li { animation: subir 450ms var(--ease-out) both; animation-delay: calc(80ms + var(--i, 0) * 40ms); }
 }
+
+@keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.3); } }
 
 @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
 
@@ -480,3 +505,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .story-text p { font-size: 17px; }
 .story-text .story-firma { font-family: var(--font-display); font-style: italic; font-size: 28px; color: var(--accent); line-height: 1; margin-top: 8px; }
 .story-text .story-rol { font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: -10px; }
+
+/* Los bloques que entran de lado no deben crear scroll horizontal. */
+#contenido { overflow-x: clip; }
+.hero-media { overflow: hidden; }
