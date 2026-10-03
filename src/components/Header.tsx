@@ -4,6 +4,7 @@ import { ThemeToggle } from './ThemeToggle';
 
 const LINKS = [
   { href: '/#servicios', texto: 'Paquetes' },
+  { href: '/#historia', texto: 'Historia' },
   { href: '/#galeria', texto: 'Galería' },
   { href: '/#testimonios', texto: 'Reseñas' },
   { href: '/#disponibilidad', texto: 'Fechas' },

@@ -16,7 +16,7 @@ export function Servicios({ servicios }: { servicios: ServicioPublico[] }) {
   return (
     <section id="servicios" className="section" aria-labelledby="servicios-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <span className="script">elige tu día</span>
           <h2 id="servicios-titulo">Paquetes</h2>
           <p className="lead">Precios claros desde el principio. Elige el paquete, revisa la fecha y nos escribes.</p>
@@ -24,7 +24,7 @@ export function Servicios({ servicios }: { servicios: ServicioPublico[] }) {
 
         <div className="services">
           {paquetes.map((s, i) => (
-            <article key={s.id} className="service">
+            <article key={s.id} className="service" data-reveal style={{ '--i': i } as React.CSSProperties}>
               <Foto etiqueta={s.nombre} src={s.imagenUrl} alt={s.nombre} alt2={i % 2 === 1} />
               <div className="service-body">
                 <h3>{s.nombre}</h3>

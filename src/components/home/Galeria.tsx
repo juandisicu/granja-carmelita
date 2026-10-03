@@ -18,13 +18,13 @@ export function Galeria() {
   return (
     <section id="galeria" className="section" aria-labelledby="galeria-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <span className="script">así se vive</span>
           <h2 id="galeria-titulo">Galería</h2>
         </header>
         <div className="gallery">
           {FOTOS.map((f, i) => (
-            <Foto key={f.etiqueta} etiqueta={f.etiqueta} className={f.clase} alt2={i % 3 === 1} />
+            <div key={f.etiqueta} className={f.clase} data-reveal style={{ '--i': i % 4, display: 'grid' } as React.CSSProperties}><Foto etiqueta={f.etiqueta} alt2={i % 3 === 1} /></div>
           ))}
         </div>
         <div className="gallery-cta">

@@ -15,7 +15,7 @@ export function ComoLlegar() {
   return (
     <section id="como-llegar" className="section section--alt" aria-labelledby="llegar-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <span className="script">te esperamos</span>
           <h2 id="llegar-titulo">Cómo llegar</h2>
         </header>

@@ -79,7 +79,7 @@ export function Disponibilidad({
   return (
     <section id="disponibilidad" className="section section--nature" aria-labelledby="disp-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <span className="script">tu fecha</span>
           <h2 id="disp-titulo">Fechas disponibles</h2>
           <p className="lead">Elige paquete y día. Te confirmamos por WhatsApp y apartamos la fecha por ti.</p>
