@@ -1,0 +1,48 @@
+import { DIRECCION, NOTAS_LLEGADA, RUTAS } from '@/content/sitio';
+import { CopyButton } from '../CopyButton';
+import { MapEmbed } from '../MapEmbed';
+
+// PENDIENTE (cliente): pin exacto en NEXT_PUBLIC_MAP_LAT / NEXT_PUBLIC_MAP_LNG.
+const LAT = process.env.NEXT_PUBLIC_MAP_LAT;
+const LNG = process.env.NEXT_PUBLIC_MAP_LNG;
+const destino = LAT && LNG ? `${LAT},${LNG}` : 'El Charco, Chihuahua';
+
+const embed = `https://www.google.com/maps?q=${encodeURIComponent(destino)}&z=14&output=embed`;
+const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
+const waze = LAT && LNG ? `https://waze.com/ul?ll=${LAT},${LNG}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(destino)}&navigate=yes`;
+
+export function ComoLlegar() {
+  return (
+    <section id="como-llegar" className="section section--alt" aria-labelledby="llegar-titulo">
+      <div className="wrap">
+        <header className="section-head">
+          <span className="script">te esperamos</span>
+          <h2 id="llegar-titulo">Cómo llegar</h2>
+        </header>
+        <div className="address">
+          <code>{DIRECCION}</code>
+          <CopyButton texto={DIRECCION} />
+        </div>
+        <div className="route">
+          <MapEmbed src={embed} />
+          <div className="routes">
+            {RUTAS.map((r) => (
+              <div key={r.desde} className="route-card">
+                <strong>Desde {r.desde}</strong>
+                <span>{r.tiempo} · {r.via}</span>
+                <span>{r.referencia}</span>
+              </div>
+            ))}
+            <div className="nav-btns">
+              <a className="btn btn--primary" href={gmaps} target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <a className="btn btn--ghost" href={waze} target="_blank" rel="noopener noreferrer">Waze</a>
+            </div>
+            <ul className="notes">
+              {NOTAS_LLEGADA.map((n) => <li key={n}>· {n}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
