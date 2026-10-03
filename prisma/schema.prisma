@@ -1,0 +1,219 @@
+// Granja Carmelita — esquema de base de datos (MySQL en Hostinger)
+// Ver BASE_DATOS_Y_HOSTING.md §3 y §7: las reservas SOLO las crean los administradores.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum TipoServicio {
+  exclusivo // uno por fecha (eventos, renta completa)
+  por_cupo  // suma de personas <= capacidad_max (pasadías)
+}
+
+enum EstadoReserva {
+  apartada
+  confirmada
+  cancelada
+  completada
+}
+
+enum EstadoSolicitud {
+  nueva
+  contactada
+  convertida
+  descartada
+}
+
+enum OrigenTestimonio {
+  web
+  google
+  instagram
+}
+
+enum TipoArco {
+  A
+  R
+  C
+  O
+  revocacion
+}
+
+enum EstadoArco {
+  recibida
+  en_proceso
+  respondida
+}
+
+enum RolAdmin {
+  admin
+  owner
+}
+
+model Servicio {
+  id            Int          @id @default(autoincrement())
+  nombre        String       @db.VarChar(120)
+  slug          String       @unique @db.VarChar(120)
+  descripcion   String       @db.Text
+  incluye       Json?        // lista de strings: ["Mesas", "Sillas", ...]
+  precioBase    Decimal      @map("precio_base") @db.Decimal(10, 2)
+  tipo          TipoServicio @default(exclusivo)
+  capacidadMin  Int?         @map("capacidad_min")
+  capacidadMax  Int          @map("capacidad_max")
+  duracion      String?      @db.VarChar(60) // "6 horas"
+  esExtra       Boolean      @default(false) @map("es_extra")
+  activo        Boolean      @default(true)
+  orden         Int          @default(0)
+  imagenUrl     String?      @map("imagen_url") @db.VarChar(500)
+
+  reservas    Reserva[]
+  bloqueos    Bloqueo[]
+  solicitudes Solicitud[]
+
+  @@map("servicios")
+}
+
+model Cliente {
+  id        Int      @id @default(autoincrement())
+  nombre    String   @db.VarChar(120)
+  telefono  String   @db.VarChar(30)
+  email     String?  @db.VarChar(160)
+  ciudad    String?  @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  reservas        Reserva[]
+  consentimientos Consentimiento[]
+
+  @@map("clientes")
+}
+
+model Reserva {
+  id          Int           @id @default(autoincrement())
+  codigo      String        @unique @db.VarChar(20) // GC-2026-0042
+  clienteId   Int           @map("cliente_id")
+  servicioId  Int           @map("servicio_id")
+  fecha       DateTime      @db.Date // día en America/Mexico_City
+  horaInicio  String?       @map("hora_inicio") @db.VarChar(5) // "14:00"
+  numPersonas Int           @map("num_personas")
+  estado      EstadoReserva @default(apartada)
+  total       Decimal?      @db.Decimal(10, 2)
+  anticipo    Decimal?      @db.Decimal(10, 2) // informativo: se paga fuera de la web
+  notas       String?       @db.Text
+  creadaPor   Int           @map("creada_por")
+  solicitudId Int?          @unique @map("solicitud_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  cliente   Cliente    @relation(fields: [clienteId], references: [id])
+  servicio  Servicio   @relation(fields: [servicioId], references: [id])
+  admin     Admin      @relation(fields: [creadaPor], references: [id])
+  solicitud Solicitud? @relation(fields: [solicitudId], references: [id])
+
+  @@index([fecha, servicioId])
+  @@map("reservas")
+}
+
+model Bloqueo {
+  id          Int       @id @default(autoincrement())
+  fechaInicio DateTime  @map("fecha_inicio") @db.Date
+  fechaFin    DateTime  @map("fecha_fin") @db.Date
+  servicioId  Int?      @map("servicio_id") // null = toda la finca
+  motivo      String?   @db.VarChar(200)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  servicio Servicio? @relation(fields: [servicioId], references: [id])
+
+  @@index([fechaInicio, fechaFin])
+  @@map("bloqueos")
+}
+
+model Solicitud {
+  id           Int             @id @default(autoincrement())
+  nombre       String          @db.VarChar(120)
+  telefono     String          @db.VarChar(30)
+  email        String?         @db.VarChar(160)
+  servicioId   Int?            @map("servicio_id")
+  fechaDeseada DateTime?       @map("fecha_deseada") @db.Date
+  numPersonas  Int?            @map("num_personas")
+  mensaje      String?         @db.Text
+  estado       EstadoSolicitud @default(nueva)
+  createdAt    DateTime        @default(now()) @map("created_at")
+
+  servicio        Servicio?        @relation(fields: [servicioId], references: [id])
+  reserva         Reserva?
+  consentimientos Consentimiento[]
+
+  @@map("solicitudes")
+}
+
+model Testimonio {
+  id               Int              @id @default(autoincrement())
+  nombre           String           @db.VarChar(120)
+  texto            String           @db.Text
+  estrellas        Int              @default(5)
+  fotoUrl          String?          @map("foto_url") @db.VarChar(500)
+  origen           OrigenTestimonio @default(web)
+  aprobado         Boolean          @default(false)
+  autorizaPublicar Boolean          @default(false) @map("autoriza_publicar")
+  createdAt        DateTime         @default(now()) @map("created_at")
+
+  @@map("testimonios")
+}
+
+// Evidencia del consentimiento exigida por la LFPDPPP
+model Consentimiento {
+  id                   Int      @id @default(autoincrement())
+  clienteId            Int?     @map("cliente_id")
+  solicitudId          Int?     @map("solicitud_id")
+  contexto             String   @db.VarChar(40) // 'solicitud' | 'testimonio' | 'arco'
+  versionAviso         String   @map("version_aviso") @db.VarChar(20)
+  aceptaAviso          Boolean  @map("acepta_aviso")
+  aceptaPromos         Boolean  @default(false) @map("acepta_promos")
+  aceptaDatosSensibles Boolean  @default(false) @map("acepta_datos_sensibles")
+  ip                   String?  @db.VarChar(45)
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  cliente   Cliente?   @relation(fields: [clienteId], references: [id])
+  solicitud Solicitud? @relation(fields: [solicitudId], references: [id])
+
+  @@map("consentimientos")
+}
+
+model SolicitudArco {
+  id             Int        @id @default(autoincrement())
+  nombre         String     @db.VarChar(120)
+  email          String     @db.VarChar(160)
+  tipo           TipoArco
+  detalle        String     @db.Text
+  estado         EstadoArco @default(recibida)
+  fechaRespuesta DateTime?  @map("fecha_respuesta")
+  createdAt      DateTime   @default(now()) @map("created_at")
+
+  @@map("solicitudes_arco")
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  nombre       String   @db.VarChar(120)
+  email        String   @unique @db.VarChar(160)
+  passwordHash String   @map("password_hash") @db.VarChar(100)
+  rol          RolAdmin @default(admin)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  reservas Reserva[]
+
+  @@map("admins")
+}
+
+model Galeria {
+  id        Int     @id @default(autoincrement())
+  url       String  @db.VarChar(500)
+  alt       String  @db.VarChar(200)
+  categoria String? @db.VarChar(60)
+  orden     Int     @default(0)
+
+  @@map("galeria")
+}

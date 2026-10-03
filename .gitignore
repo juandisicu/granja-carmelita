@@ -62,3 +62,6 @@ desktop.ini
 # ── 8. DEPLOY ────────────────────────────────
 .vercel
 coverage/
+
+# ── 9. PRISMA (cliente generado) ─────────────
+src/generated/
