@@ -24,8 +24,8 @@ export function ComoLlegar() {
           <CopyButton texto={DIRECCION} />
         </div>
         <div className="route">
-          <MapEmbed src={embed} />
-          <div className="routes">
+          <div data-reveal="right"><MapEmbed src={embed} /></div>
+          <div className="routes" data-reveal="left">
             {RUTAS.map((r) => (
               <div key={r.desde} className="route-card">
                 <strong>Desde {r.desde}</strong>

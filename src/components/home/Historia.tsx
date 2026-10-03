@@ -5,10 +5,10 @@ export function Historia() {
   return (
     <section id="historia" className="section" aria-labelledby="historia-titulo">
       <div className="wrap story">
-        <div data-reveal>
+        <div data-reveal="right">
           <Foto etiqueta="Foto de Doña Carmen" alt2 />
         </div>
-        <div className="story-text" data-reveal style={{ '--i': 1 } as CSSProperties}>
+        <div className="story-text" data-reveal="left" style={{ '--i': 1 } as CSSProperties}>
           <span className="script" style={{ color: 'var(--accent)' }}>desde 2017</span>
           <h2 id="historia-titulo">Nuestra historia</h2>
           <p>
