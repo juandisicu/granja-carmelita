@@ -2,23 +2,35 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Foto } from '@/components/Foto';
-import { capacidadTexto } from '@/components/home/Servicios';
-import { ChevronLeft, Clock, Users, WhatsApp } from '@/components/icons';
-import { getServicio, precioTexto } from '@/lib/data';
+import { ChevronLeft, WhatsApp } from '@/components/icons';
+import { DisponibilidadToggle } from '@/components/reservas/DisponibilidadToggle';
+import { getServicios } from '@/lib/data';
+import { hoyMx } from '@/lib/fechas';
 import { whatsappLink } from '@/lib/public';
+import { chipsDe, numeroPaquete, precioTexto } from '@/lib/servicios';
 
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = await getServicio((await params).slug);
-  return s ? { title: s.nombre, description: s.descripcion } : {};
+async function cargar(slug: string) {
+  const servicios = await getServicios();
+  const paquetes = servicios.filter((s) => !s.esExtra);
+  const i = paquetes.findIndex((s) => s.slug === slug);
+  return i === -1 ? null : { s: paquetes[i], numero: numeroPaquete(i), extras: servicios.filter((x) => x.esExtra) };
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const r = await cargar((await params).slug);
+  return r ? { title: r.s.nombre, description: r.s.historiaCorta ?? r.s.descripcion } : {};
+}
+
+// Detalle del paquete (SLIDER_SERVICIOS_PROTOTIPO.html): ficha con historia,
+// chips, incluye y extras; el calendario solo se despliega bajo demanda.
 export default async function ServicioPage({ params }: Props) {
-  const s = await getServicio((await params).slug);
-  if (!s || s.esExtra) notFound();
+  const r = await cargar((await params).slug);
+  if (!r) notFound();
+  const { s, numero, extras } = r;
 
   return (
     <>
@@ -26,39 +38,58 @@ export default async function ServicioPage({ params }: Props) {
         <Foto etiqueta={`${s.nombre} · foto principal`} src={s.imagenUrl} alt={s.nombre} priority />
         <div className="wrap"><h1>{s.nombre}</h1></div>
       </section>
+
       <section className="section">
         <div className="wrap">
-          <Link href="/#servicios" className="back"><ChevronLeft width={16} height={16} /> Todos los paquetes</Link>
-          <div className="detail">
-            <div>
-              <p className="lead" style={{ color: 'var(--text)' }}>{s.descripcion}</p>
-              <div className="thumbs">
-                {[1, 2, 3].map((n) => <Foto key={n} etiqueta={`Foto ${n}`} alt2={n === 2} />)}
+          <Link href="/#servicios" className="back"><ChevronLeft width={16} height={16} /> Todos los servicios</Link>
+
+          <article className="ficha" data-reveal>
+            <div className="ficha-head">
+              <span className="slide-num">{numero}</span>
+              <h2 className="ficha-title">{s.descripcion}</h2>
+            </div>
+
+            <div className="ficha-body">
+              <div className="ficha-col">
+                {s.historiaCorta && <p className="ficha-story">{s.historiaCorta}</p>}
+                <ul className="chips" aria-label="Datos del paquete">
+                  {chipsDe(s).map((c) => <li key={c} className="chip">{c}</li>)}
+                </ul>
+                <div className="thumbs">
+                  {[1, 2, 3].map((n) => <Foto key={n} etiqueta={`Foto ${n}`} alt2={n === 2} />)}
+                </div>
+              </div>
+
+              <div className="ficha-col">
+                {s.incluye.length > 0 && (
+                  <div>
+                    <h3>Incluye</h3>
+                    <ul className="checklist">{s.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </div>
+                )}
+                {extras.length > 0 && (
+                  <div>
+                    <h3>Extras</h3>
+                    <ul className="checklist">
+                      {extras.map((x) => (
+                        <li key={x.slug}>{x.nombre} (costo adicional: {precioTexto(x)})</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <a
+                  className="btn btn--wa"
+                  href={whatsappLink(`Hola, me interesa el ${s.nombre}. Tengo una pregunta.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <WhatsApp /> Preguntar por WhatsApp
+                </a>
               </div>
             </div>
-            <aside className="panel" style={{ display: 'grid', gap: 16 }}>
-              <p className="service-price">Desde<strong>{precioTexto(s)}</strong></p>
-              <div className="service-meta">
-                <span><Users />{capacidadTexto(s)}</span>
-                {s.duracion && <span><Clock />{s.duracion}</span>}
-              </div>
-              {s.incluye.length > 0 && (
-                <>
-                  <h3>Incluye</h3>
-                  <ul className="checklist">{s.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
-                </>
-              )}
-              <Link href={`/reservas?servicio=${s.slug}`} className="btn btn--primary btn--block">Ver fechas disponibles</Link>
-              <a
-                className="btn btn--wa btn--block"
-                href={whatsappLink(`Hola, me interesa el ${s.nombre}. ¿Qué fechas tienen disponibles?`)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsApp /> Preguntar por WhatsApp
-              </a>
-            </aside>
-          </div>
+
+            <DisponibilidadToggle servicio={s} hoy={hoyMx()} />
+          </article>
         </div>
       </section>
     </>

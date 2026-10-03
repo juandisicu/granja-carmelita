@@ -49,6 +49,9 @@
   --header-h: 76px;
   --nav-bg: #832D51;
   --nav-text: #F8CAE4;
+  --bg-alt: #E9F1E5;      /* menta del Wix: fondo del slider */
+  --line: #3F6B4E;        /* líneas finas de la ficha */
+  --green-text: #447A5F;  /* descripción en verde */
   color-scheme: light;
 }
 
@@ -80,6 +83,9 @@
   --footer-bg: #120C0F;
   --nav-bg: #120C0F;
   --nav-text: #F8CAE4;
+  --bg-alt: #1F2A1E;
+  --line: #4F6B57;
+  --green-text: #CFDD9D;
   --footer-text: #C9B8BF;
   --hero-overlay: linear-gradient(180deg, rgba(26, 18, 22, .30) 0%, rgba(26, 18, 22, .55) 45%, rgba(26, 18, 22, .92) 100%);
   --ph: linear-gradient(135deg, #2C3A28, #447A5F);
@@ -521,3 +527,61 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .reservas-ayuda h2 { margin-bottom: 10px; }
 .acciones-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 480px) { .reserva-cta .btn, .acciones-cta .btn { flex: 1 1 100%; } }
+
+/* ── Slider de servicios (SLIDER_SERVICIOS_PROTOTIPO.html) ── */
+.slider-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.slider-ctrls { display: flex; gap: 8px; }
+.slider-ctrls .icon-btn { border: 1.5px solid var(--line); color: var(--line); background: var(--surface); }
+.slider-frame { border: 10px solid var(--section-alt); background: var(--bg-alt); }
+.slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track:focus-visible { outline-offset: -4px; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: auto 1fr; min-height: 380px; }
+.slide-top { grid-column: 1 / -1; display: flex; align-items: stretch; border-bottom: 1px solid var(--line); }
+.slide-num { display: flex; align-items: center; padding: 12px 16px; border-right: 1px solid var(--line); font-weight: 500; font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+.slide-name { padding: 12px 16px; font-size: 22px; }
+.slide-img { display: grid; place-items: center; border-right: 1px solid var(--line); padding: 24px; }
+.slide-img img { width: min(260px, 85%); aspect-ratio: 1; object-fit: contain; }
+.slide-blob {
+  width: min(240px, 80%); aspect-ratio: 1; border-radius: 40% 55% 45% 50%; transform: rotate(-3deg);
+  background: var(--ph); color: var(--ph-text); display: grid; place-items: center; text-align: center;
+  padding: 16px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.slide-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+.slide-desc { font-family: var(--font-display); font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; color: var(--green-text); }
+.slide-story { color: var(--muted); font-size: 15px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; font-weight: 500; padding: 4px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.slide-btn { align-self: flex-start; margin-top: auto; }
+.slider-dots { display: flex; justify-content: center; gap: 8px; padding: 16px 0 0; }
+.dot { width: 10px; height: 10px; border-radius: 99px; border: 0; padding: 0; background: var(--border); cursor: pointer; transition: width 300ms ease, background-color 300ms ease; }
+.dot[aria-current="true"] { width: 26px; background: var(--primary); }
+@media (max-width: 700px) {
+  .slide { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; }
+  .slide-img { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px; }
+  .slide-blob { width: 150px; }
+  .slider-frame { border-width: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .slider-track { scroll-behavior: auto; } }
+
+/* ── Ficha del servicio (detalle) ─────────── */
+.ficha { border: 1px solid var(--line); background: var(--surface); }
+.ficha-head { display: grid; grid-template-columns: auto 1fr; border-bottom: 1px solid var(--line); }
+.ficha-title { padding: 18px 20px; font-size: clamp(28px, 4.5vw, 48px); color: var(--green-text); }
+.ficha-body { display: grid; gap: 28px; padding: 24px 20px; }
+@media (min-width: 900px) { .ficha-body { grid-template-columns: 1.3fr 1fr; gap: 40px; padding: 32px 28px; } }
+.ficha-col { display: grid; gap: 18px; align-content: start; }
+.ficha-col h3 { margin-bottom: 10px; }
+.ficha-col .btn { justify-self: start; }
+.ficha-story { font-size: 17px; color: var(--muted); }
+.ficha .thumbs { margin-top: 4px; }
+.ficha-reveal { border-top: 1px solid var(--line); padding: 18px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.ficha-reveal p { font-weight: 500; }
+
+/* Calendario oculto: se despliega suave sin medir alturas. */
+.cal-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 450ms ease; }
+.cal-wrap.is-open { grid-template-rows: 1fr; }
+.cal-inner { overflow: hidden; }
+.cal-box { padding: 4px 20px 24px; }
+.cal-box .panel { box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .cal-wrap { transition: none; } }

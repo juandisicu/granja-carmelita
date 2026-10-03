@@ -6,7 +6,7 @@ import { Hero } from '@/components/home/Hero';
 import { Historia } from '@/components/home/Historia';
 import { Numeros } from '@/components/home/Numeros';
 import { ReservaCta } from '@/components/home/ReservaCta';
-import { Servicios } from '@/components/home/Servicios';
+import { ServiciosSlider } from '@/components/home/ServiciosSlider';
 import { Testimonios } from '@/components/home/Testimonios';
 import { getServicios, getTestimonios } from '@/lib/data';
 
@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <Servicios servicios={servicios} />
+      <ServiciosSlider paquetes={servicios.filter((s) => !s.esExtra)} />
       <Numeros />
       <Historia />
       <Galeria />
