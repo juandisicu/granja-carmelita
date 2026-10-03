@@ -4,7 +4,7 @@ export function Faq() {
   return (
     <section id="preguntas" className="section" aria-labelledby="faq-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <h2 id="faq-titulo">Preguntas frecuentes</h2>
         </header>
         <div className="faq">

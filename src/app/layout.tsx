@@ -35,6 +35,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es-MX" className={`${bebas.variable} ${dm.variable} ${sacramento.variable}`} suppressHydrationWarning>
       <body>
+        {/* Activa las animaciones de entrada solo si hay JS (sin parpadeo). */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <ThemeProvider attribute="data-theme" storageKey="tema" defaultTheme="system" enableSystem enableColorScheme>
           {children}
         </ThemeProvider>

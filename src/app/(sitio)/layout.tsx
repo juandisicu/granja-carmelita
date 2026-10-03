@@ -3,6 +3,7 @@ import { CookieBanner } from '@/components/CookieBanner';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { PrivacyModal } from '@/components/PrivacyModal';
+import { Reveal } from '@/components/Reveal';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 
 export default function SitioLayout({ children }: { children: React.ReactNode }) {
@@ -14,6 +15,7 @@ export default function SitioLayout({ children }: { children: React.ReactNode })
       <Footer />
       <WhatsAppFloat />
       <CookieBanner />
+      <Reveal />
       <PrivacyModal>
         <AvisoIntegral />
       </PrivacyModal>

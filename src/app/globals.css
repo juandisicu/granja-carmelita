@@ -406,3 +406,50 @@ h3 { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter
 @media (min-width: 900px) { .detail { grid-template-columns: 1.4fr 1fr; gap: 48px; } }
 .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
 .thumbs .ph { aspect-ratio: 1; border-radius: var(--radius-sm); }
+
+/* ── Animaciones (TIPOGRAFIA_Y_ANIMACIONES.md §4) ──
+   Solo con JS (.js en <html>) y sin prefers-reduced-motion: así el
+   contenido nunca queda oculto si el script falla. */
+:root { --ease-out: cubic-bezier(.2, .7, .2, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: el título entra línea por línea; el lema, palabra por palabra. */
+  .hero h1 .line, .hero-loc .word, .hero-content > p:not(.hero-loc), .hero-ctas {
+    animation: subir 700ms var(--ease-out) both;
+    animation-delay: calc(var(--d, 0) * 1ms);
+  }
+  .hero-loc .word { animation-duration: 500ms; }
+
+  /* Entradas al hacer scroll (una sola vez). */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* Subrayado que crece en el menú. */
+  .nav a { position: relative; }
+  .nav a::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease-out);
+  }
+  .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero h1 .line { display: block; }
+.hero-loc .word { display: inline-block; }
+
+/* ── Nuestra historia ─────────────────────── */
+.story { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 900px) { .story { grid-template-columns: .9fr 1.1fr; gap: 56px; } }
+.story .ph { aspect-ratio: 4 / 5; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.story-text { display: grid; gap: 16px; }
+.story-text p { font-size: 17px; }
+.story-firma { font-family: var(--font-script); font-size: 40px; color: var(--accent); line-height: 1; }

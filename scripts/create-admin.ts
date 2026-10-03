@@ -17,11 +17,14 @@ const url = process.env.DATABASE_URL;
 if (!url) throw new Error('Falta DATABASE_URL en .env.local');
 const prisma = new PrismaClient({ adapter: new PrismaMariaDb(url.replace(/^mysql:\/\//, 'mariadb://')) });
 
-const passwordHash = await bcrypt.hash(password, 12);
-await prisma.admin.upsert({
-  where: { email },
-  update: { passwordHash, nombre },
-  create: { email, nombre, passwordHash },
-});
-console.log(`Admin ${email} listo.`);
-await prisma.$disconnect();
+async function main() {
+  const passwordHash = await bcrypt.hash(password, 12);
+  await prisma.admin.upsert({
+    where: { email: email.toLowerCase() },
+    update: { passwordHash, nombre },
+    create: { email: email.toLowerCase(), nombre, passwordHash },
+  });
+  console.log(`Admin ${email} listo.`);
+}
+
+main().finally(() => prisma.$disconnect());

@@ -8,13 +8,13 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
   return (
     <section id="testimonios" className="section section--alt" aria-labelledby="testimonios-titulo">
       <div className="wrap">
-        <header className="section-head">
+        <header className="section-head" data-reveal>
           <span className="script">lo que dicen</span>
           <h2 id="testimonios-titulo">Reseñas</h2>
         </header>
         <div className="reviews">
-          {testimonios.map((t) => (
-            <figure key={t.id} className="review">
+          {testimonios.map((t, i) => (
+            <figure key={t.id} className="review" data-reveal style={{ '--i': i } as React.CSSProperties}>
               <div className="stars" aria-label={`${t.estrellas} de 5 estrellas`}>
                 {Array.from({ length: t.estrellas }, (_, i) => <Star key={i} />)}
               </div>
