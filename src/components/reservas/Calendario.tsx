@@ -17,13 +17,16 @@ function sumarMeses(mes: string, n: number) {
   const [y, m] = mes.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1 + n, 1)).toISOString().slice(0, 7);
 }
-const nombreMes = (mes: string) =>
-  new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${mes}-01T00:00:00Z`));
+// "octubre de 2026" → "Octubre de 2026" (solo la primera letra).
+const nombreMes = (mes: string) => {
+  const t = new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${mes}-01T00:00:00Z`));
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
 const fechaLarga = (iso: string) =>
   new Intl.DateTimeFormat('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
 const fechaCorta = (iso: string) => `${iso.slice(8)}/${iso.slice(5, 7)}`;
 
-export function Disponibilidad({
+export function Calendario({
   servicios,
   servicioInicial,
   mesInicial,
@@ -77,13 +80,9 @@ export function Disponibilidad({
     : `Hola, me interesa el ${servicio.nombre}. ¿Qué fechas tienen disponibles?`;
 
   return (
-    <section id="disponibilidad" className="section section--nature" aria-labelledby="disp-titulo">
+    <section id="calendario" className="section section--nature" aria-labelledby="cal-titulo">
       <div className="wrap">
-        <header className="section-head" data-reveal>
-          <span className="script">tu fecha</span>
-          <h2 id="disp-titulo">Fechas disponibles</h2>
-          <p className="lead">Elige paquete y día. Te confirmamos por WhatsApp y apartamos la fecha por ti.</p>
-        </header>
+        <h2 id="cal-titulo" className="sr-only">Calendario de disponibilidad</h2>
 
         <div className="booking">
           <div className="panel" data-reveal="right">

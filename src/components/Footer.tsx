@@ -20,7 +20,7 @@ export function Footer() {
             <h3>Visítanos</h3>
             <ul>
               <li><a href="/#servicios">Paquetes</a></li>
-              <li><a href="/#disponibilidad">Fechas disponibles</a></li>
+              <li><a href="/reservas">Reservar</a></li>
               <li><a href="/#como-llegar">Cómo llegar</a></li>
               <li><a href="/#preguntas">Preguntas frecuentes</a></li>
             </ul>

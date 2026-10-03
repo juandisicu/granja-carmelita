@@ -48,7 +48,7 @@ export default async function ServicioPage({ params }: Props) {
                   <ul className="checklist">{s.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
                 </>
               )}
-              <Link href={`/?servicio=${s.slug}#disponibilidad`} className="btn btn--primary btn--block">Ver fechas disponibles</Link>
+              <Link href={`/reservas?servicio=${s.slug}`} className="btn btn--primary btn--block">Ver fechas disponibles</Link>
               <a
                 className="btn btn--wa btn--block"
                 href={whatsappLink(`Hola, me interesa el ${s.nombre}. ¿Qué fechas tienen disponibles?`)}

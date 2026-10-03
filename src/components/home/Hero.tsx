@@ -26,7 +26,7 @@ export function Hero() {
         </h1>
         <p style={retraso(560)}>Desconéctate y aprovecha lo que la naturaleza te puede ofrecer. Eventos, cabaña y camping entre nogales en El Charco, Chihuahua.</p>
         <div className="hero-ctas" style={retraso(680)}>
-          <a href="#disponibilidad" className="btn btn--primary">Ver fechas disponibles</a>
+          <a href="/reservas" className="btn btn--primary">Ver fechas disponibles</a>
           <a href="#servicios" className="btn btn--light">Conocer los paquetes</a>
         </div>
       </div>
