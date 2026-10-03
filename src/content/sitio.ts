@@ -8,6 +8,10 @@ export type ServicioPublico = {
   slug: string;
   nombre: string;
   descripcion: string;
+  historiaCorta: string | null;
+  chips: string[];
+  animal: string | null;
+  animalImg: string | null;
   incluye: string[];
   precioBase: number;
   tipo: 'exclusivo' | 'por_cupo';
@@ -33,11 +37,15 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     id: 1,
     slug: 'paquete-nogal',
     nombre: 'Paquete Nogal',
-    descripcion: 'La granja para tu reunión: 1.3 hectáreas entre nogales para festejar con tu familia o amigos.',
+    descripcion: 'Evento de 6 horas entre nogales.',
+    historiaCorta: 'Nuestro paquete más pedido: el área de 1.3 hectáreas bajo los nogales, ideal para cumpleaños y reuniones familiares.',
+    chips: ['2–30 personas', '6 horas', '$3,500'],
+    animal: 'Oveja',
+    animalImg: null,
     incluye: ['Mesas y sillas', 'Bocina', 'Asador y disco', 'Área de 1.3 hectáreas'],
     precioBase: 3500,
     tipo: 'exclusivo',
-    capacidadMin: 1, // el Wix dice 2–30; el IG, 1–30: confirmar
+    capacidadMin: 2, // el Wix y el prototipo dicen 2–30
     capacidadMax: 30,
     duracion: '6 horas',
     esExtra: false,
@@ -47,7 +55,11 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     id: 2,
     slug: 'paquete-bellota',
     nombre: 'Paquete Bellota',
-    descripcion: 'Estancia en cabaña para desconectarte y aprovechar lo que la naturaleza te puede ofrecer.',
+    descripcion: 'Estancia en cabaña.',
+    historiaCorta: '[Historia corta del paquete: por qué se llama Bellota, qué se vive en la cabaña.]',
+    chips: ['2–4 adultos', '[X noches]', '[Desde $X]'],
+    animal: 'Conejo',
+    animalImg: null,
     incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
     precioBase: 0,
     tipo: 'por_cupo',
@@ -61,7 +73,11 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     id: 3,
     slug: 'paquete-camping',
     nombre: 'Paquete Camping',
-    descripcion: 'Disfruta el lugar para hacer tus campamentos bajo los nogales.',
+    descripcion: 'Acampa bajo el cielo de Chihuahua.',
+    historiaCorta: '[Historia corta: noches estrelladas, fogata, amaneceres en la granja.]',
+    chips: ['[X personas]', '[X horas]', '[Desde $X]'],
+    animal: 'Lechuza',
+    animalImg: null,
     incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
     precioBase: 0,
     tipo: 'por_cupo',
@@ -75,7 +91,11 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     id: 4,
     slug: 'carmelita-fest',
     nombre: 'Carmelita Fest',
-    descripcion: 'Evento y camping en un mismo plan: festeja de día y quédate a acampar.',
+    descripcion: 'Evento + camping, 24 horas.',
+    historiaCorta: '[Historia corta: la experiencia completa de la granja de día y de noche.]',
+    chips: ['2–6 personas', '24 horas', '[Desde $X]'],
+    animal: 'Ardilla',
+    animalImg: null,
     incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
     precioBase: 0,
     tipo: 'exclusivo',
@@ -89,7 +109,11 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     id: 5,
     slug: 'paquete-escolar',
     nombre: 'Paquete Escolar',
-    descripcion: 'Visitas para escuelas y universidades: aprender en el campo, entre animales y nogales.',
+    descripcion: 'Aprender en el campo.',
+    historiaCorta: '[Historia corta: visitas guiadas para escuelas y universidades.]',
+    chips: ['Escuelas', 'Universidades', '[Desde $X]'],
+    animal: 'Perro',
+    animalImg: null,
     incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
     precioBase: 0,
     tipo: 'exclusivo',
@@ -104,6 +128,10 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     slug: 'cuatrimoto',
     nombre: 'Renta de cuatrimoto',
     descripcion: 'Adicional para cualquier paquete. Recorre la granja sobre ruedas.',
+    historiaCorta: null,
+    chips: [],
+    animal: null,
+    animalImg: null,
     incluye: [],
     precioBase: 0,
     tipo: 'por_cupo',

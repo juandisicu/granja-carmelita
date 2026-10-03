@@ -13,6 +13,10 @@ export async function getServicios(): Promise<ServicioPublico[]> {
     slug: s.slug,
     nombre: s.nombre,
     descripcion: s.descripcion,
+    historiaCorta: s.historiaCorta,
+    chips: Array.isArray(s.chips) ? (s.chips as string[]) : [],
+    animal: s.animal,
+    animalImg: s.animalImg,
     incluye: Array.isArray(s.incluye) ? (s.incluye as string[]) : [],
     precioBase: Number(s.precioBase),
     tipo: s.tipo,
@@ -36,8 +40,4 @@ export async function getTestimonios(): Promise<TestimonioPublico[]> {
     take: 9,
   });
   return rows.map(({ id, nombre, texto, estrellas, origen }) => ({ id, nombre, texto, estrellas, origen }));
-}
-
-export function precioTexto(s: Pick<ServicioPublico, 'precioBase'>) {
-  return s.precioBase > 0 ? `$${s.precioBase.toLocaleString('es-MX')}` : '[$X]';
 }

@@ -58,7 +58,11 @@ model Servicio {
   id            Int          @id @default(autoincrement())
   nombre        String       @db.VarChar(120)
   slug          String       @unique @db.VarChar(120)
-  descripcion   String       @db.Text
+  descripcion   String       @db.Text // frase corta del slider ("Evento de 6 horas entre nogales.")
+  historiaCorta String?      @map("historia_corta") @db.Text // 2 líneas para el slider y el detalle
+  chips         Json?        // ["2–30 personas", "6 horas", "$3,500"]; vacío = se arman solos
+  animal        String?      @db.VarChar(40) // ilustración del paquete en el Wix: Oveja, Conejo…
+  animalImg     String?      @map("animal_img") @db.VarChar(500)
   incluye       Json?        // lista de strings: ["Mesas", "Sillas", ...]
   precioBase    Decimal      @map("precio_base") @db.Decimal(10, 2)
   tipo          TipoServicio @default(exclusivo)

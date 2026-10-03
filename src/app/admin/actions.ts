@@ -16,6 +16,7 @@ export type EstadoForm = { error?: string; ok?: string } | undefined;
 const texto = (max: number) => z.string().trim().max(max);
 const opcional = (v: FormDataEntryValue | null) => (v === null || v === '' ? undefined : v);
 const fechaIso = z.string().refine(esFecha, 'Fecha no válida.');
+const lineas = (v: FormDataEntryValue | null) => String(v ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
 
 /* ── Sesión ───────────────────────────────── */
 
@@ -180,7 +181,11 @@ export async function cambiarEstadoSolicitud(form: FormData) {
 const servicioSchema = z.object({
   nombre: texto(120).min(2, 'Escribe el nombre.'),
   slug: z.string().trim().regex(/^[a-z0-9-]{2,120}$/, 'El slug solo admite minúsculas, números y guiones.'),
-  descripcion: texto(2000).min(5, 'Escribe una descripción.'),
+  descripcion: texto(300).min(5, 'Escribe una descripción corta.'),
+  historiaCorta: texto(600).optional(),
+  chips: z.array(texto(40)).max(5),
+  animal: texto(40).optional(),
+  animalImg: z.string().trim().url('URL de la ilustración no válida.').max(500).optional(),
   incluye: z.array(texto(120)).max(15),
   precioBase: z.coerce.number().min(0),
   tipo: z.enum(['exclusivo', 'por_cupo']),
@@ -199,7 +204,11 @@ export async function guardarServicio(_: EstadoForm, form: FormData): Promise<Es
     nombre: form.get('nombre'),
     slug: form.get('slug'),
     descripcion: form.get('descripcion'),
-    incluye: String(form.get('incluye') ?? '').split('\n').map((l) => l.trim()).filter(Boolean),
+    historiaCorta: opcional(form.get('historiaCorta')),
+    chips: lineas(form.get('chips')),
+    animal: opcional(form.get('animal')),
+    animalImg: opcional(form.get('animalImg')),
+    incluye: lineas(form.get('incluye')),
     precioBase: form.get('precioBase') || 0,
     tipo: form.get('tipo'),
     capacidadMin: opcional(form.get('capacidadMin')),
