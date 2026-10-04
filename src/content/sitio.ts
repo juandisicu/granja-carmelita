@@ -136,26 +136,6 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     imagenUrl: '/paquetes/carmelita-fest.webp',
     extras: extras('cuatrimoto', 'persona-adicional'),
   },
-  {
-    id: 5,
-    slug: 'escolar',
-    nombre: 'Paquete Escolar',
-    descripcion: 'Aprender en el campo.',
-    historiaCorta: 'Paquete para escuelas y universidades. [Qué se vive en la visita.]',
-    chips: ['Escuelas', 'Universidades'],
-    animal: 'Perro',
-    animalImg: null,
-    incluye: [],
-    precioBase: 0,
-    precios: [],
-    tipo: 'exclusivo',
-    capacidadMin: null,
-    capacidadMax: null,
-    capacidadDetalle: 'Grupos escolares',
-    duracion: null,
-    imagenUrl: null,
-    extras: [],
-  },
 ];
 
 export const TESTIMONIOS_DEMO: TestimonioPublico[] = [
