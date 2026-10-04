@@ -3,6 +3,15 @@
 // Servicios y testimonios viven en la base de datos (editables en /admin);
 // este archivo es el seed inicial y el respaldo cuando no hay base de datos.
 
+export type ExtraPublico = {
+  slug: string;
+  nombre: string;
+  monto: number | null; // null = precio pendiente
+  unidad: string; // hora | persona | pieza
+};
+
+export type PrecioPaquete = { concepto: string; monto: number };
+
 export type ServicioPublico = {
   id: number;
   slug: string;
@@ -13,13 +22,15 @@ export type ServicioPublico = {
   animal: string | null;
   animalImg: string | null;
   incluye: string[];
-  precioBase: number;
+  precioBase: number; // "desde"; 0 = pendiente
+  precios: PrecioPaquete[];
   tipo: 'exclusivo' | 'por_cupo';
   capacidadMin: number | null;
-  capacidadMax: number;
+  capacidadMax: number | null;
+  capacidadDetalle: string | null;
   duracion: string | null;
-  esExtra: boolean;
   imagenUrl: string | null;
+  extras: ExtraPublico[];
 };
 
 export type TestimonioPublico = {
@@ -30,116 +41,120 @@ export type TestimonioPublico = {
   origen: 'web' | 'google' | 'instagram';
 };
 
-// Paquetes reales tomados del Wix y del IG (TIPOGRAFIA_Y_ANIMACIONES.md §5).
-// Faltan precios de 02–05 y confirmar capacidades y tipo (exclusivo / por cupo).
+// Datos reales del Instagram (oct 2026): inspo/paquetes/PAQUETES.md y
+// servicios.seed.json. Lo que va entre [corchetes] sigue pendiente del cliente.
+export const EXTRAS_DEMO: ExtraPublico[] = [
+  { slug: 'cuatrimoto', nombre: 'Renta de cuatrimoto', monto: 250, unidad: 'hora' },
+  { slug: 'persona-adicional', nombre: 'Persona adicional', monto: 250, unidad: 'persona' },
+  { slug: 'casa-campana', nombre: 'Casa de campaña (2 personas)', monto: null, unidad: 'pieza' },
+  { slug: 'colchon-inflable', nombre: 'Colchón inflable', monto: null, unidad: 'pieza' },
+];
+
+const extras = (...slugs: string[]) => EXTRAS_DEMO.filter((e) => slugs.includes(e.slug));
+
 export const SERVICIOS_DEMO: ServicioPublico[] = [
   {
     id: 1,
-    slug: 'paquete-nogal',
+    slug: 'nogal',
     nombre: 'Paquete Nogal',
     descripcion: 'Evento de 6 horas entre nogales.',
     historiaCorta: 'Nuestro paquete más pedido: el área de 1.3 hectáreas bajo los nogales, ideal para cumpleaños y reuniones familiares.',
-    chips: ['2–30 personas', '6 horas', '$3,500'],
+    chips: ['1–30 personas', '6 horas', '$3,500'],
     animal: 'Oveja',
     animalImg: null,
-    incluye: ['Mesas y sillas', 'Bocina', 'Asador y disco', 'Área de 1.3 hectáreas'],
+    incluye: ['Mesas', 'Sillas', 'Bocina', 'Asador', 'Disco', 'Área de 1.3 hectáreas'],
     precioBase: 3500,
+    precios: [{ concepto: 'Evento de 6 horas', monto: 3500 }],
     tipo: 'exclusivo',
-    capacidadMin: 2, // el Wix y el prototipo dicen 2–30
+    capacidadMin: 1,
     capacidadMax: 30,
+    capacidadDetalle: null,
     duracion: '6 horas',
-    esExtra: false,
-    imagenUrl: null,
+    imagenUrl: '/paquetes/nogal.webp',
+    extras: extras('cuatrimoto'),
   },
   {
     id: 2,
-    slug: 'paquete-bellota',
+    slug: 'bellota',
     nombre: 'Paquete Bellota',
     descripcion: 'Estancia en cabaña.',
-    historiaCorta: '[Historia corta del paquete: por qué se llama Bellota, qué se vive en la cabaña.]',
-    chips: ['2–4 adultos', '[X noches]', '[Desde $X]'],
+    historiaCorta: 'Cabañas para dormir y 1.3 hectáreas para disfrutar, con trastes, asador, bocina, cobijas e internet.',
+    chips: ['4–6 personas', 'Cabañas', 'Desde $3,500'],
     animal: 'Conejo',
     animalImg: null,
-    incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
-    precioBase: 0,
-    tipo: 'por_cupo',
-    capacidadMin: 2,
-    capacidadMax: 4,
-    duracion: '[X noches]',
-    esExtra: false,
-    imagenUrl: null,
+    incluye: ['Cabañas para dormir', '1.3 hectáreas para disfrutar', 'Trastes', 'Asador', 'Bocina', 'Cobijas', 'Artículos de higiene personal', 'Internet'],
+    precioBase: 3500,
+    precios: [
+      { concepto: '1 cabaña · 2 personas', monto: 3500 },
+      { concepto: '2 cabañas · 4 personas', monto: 6000 },
+    ],
+    tipo: 'exclusivo',
+    capacidadMin: 4,
+    capacidadMax: 6,
+    capacidadDetalle: null,
+    duracion: null,
+    imagenUrl: '/paquetes/bellota.webp',
+    extras: extras('cuatrimoto', 'persona-adicional', 'colchon-inflable'),
   },
   {
     id: 3,
-    slug: 'paquete-camping',
+    slug: 'camping',
     nombre: 'Paquete Camping',
     descripcion: 'Acampa bajo el cielo de Chihuahua.',
-    historiaCorta: '[Historia corta: noches estrelladas, fogata, amaneceres en la granja.]',
-    chips: ['[X personas]', '[X horas]', '[Desde $X]'],
+    historiaCorta: '24 horas en la granja con baños y calentón de leña. Trae tu casa de campaña o renta una con nosotros.',
+    chips: ['1–15 personas', '24 horas', '$2,800'],
     animal: 'Lechuza',
     animalImg: null,
-    incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
-    precioBase: 0,
-    tipo: 'por_cupo',
-    capacidadMin: null,
-    capacidadMax: 20, // [confirmar cupo]
-    duracion: '[X horas]',
-    esExtra: false,
-    imagenUrl: null,
+    incluye: ['1.3 hectáreas para disfrutar', 'Baños', 'Calentón de leña'],
+    precioBase: 2800,
+    precios: [{ concepto: 'Camping 24 horas', monto: 2800 }],
+    tipo: 'exclusivo',
+    capacidadMin: 1,
+    capacidadMax: 15,
+    capacidadDetalle: null,
+    duracion: '24 horas',
+    imagenUrl: '/paquetes/camping.webp',
+    extras: extras('cuatrimoto', 'casa-campana'),
   },
   {
     id: 4,
     slug: 'carmelita-fest',
     nombre: 'Carmelita Fest',
-    descripcion: 'Evento + camping, 24 horas.',
-    historiaCorta: '[Historia corta: la experiencia completa de la granja de día y de noche.]',
-    chips: ['2–6 personas', '24 horas', '[Desde $X]'],
+    descripcion: 'Tu evento y cabañas para quedarte, 24 horas.',
+    historiaCorta: 'Festeja con hasta 50 invitados y quédate a dormir en las cabañas: mesas, sillas, asador, bocina y calentón de leña incluidos.',
+    chips: ['10–50 personas', '4–8 en cabañas', '24 horas', '$9,000'],
     animal: 'Ardilla',
     animalImg: null,
-    incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
-    precioBase: 0,
+    incluye: ['Cabañas para dormir', 'Mesas', 'Sillas', 'Asador', 'Bocina', 'Calentón de leña'],
+    precioBase: 9000,
+    precios: [{ concepto: 'Evento + cabañas, 24 horas', monto: 9000 }],
     tipo: 'exclusivo',
-    capacidadMin: 2,
-    capacidadMax: 6,
+    capacidadMin: 4,
+    capacidadMax: 50,
+    capacidadDetalle: '4–8 personas en cabañas · 10–50 en el evento',
     duracion: '24 horas',
-    esExtra: false,
-    imagenUrl: null,
+    imagenUrl: '/paquetes/carmelita-fest.webp',
+    extras: extras('cuatrimoto', 'persona-adicional'),
   },
   {
     id: 5,
-    slug: 'paquete-escolar',
+    slug: 'escolar',
     nombre: 'Paquete Escolar',
     descripcion: 'Aprender en el campo.',
-    historiaCorta: '[Historia corta: visitas guiadas para escuelas y universidades.]',
-    chips: ['Escuelas', 'Universidades', '[Desde $X]'],
+    historiaCorta: 'Paquete para escuelas y universidades. [Qué se vive en la visita.]',
+    chips: ['Escuelas', 'Universidades'],
     animal: 'Perro',
-    animalImg: null,
-    incluye: ['[Incluido 1]', '[Incluido 2]', '[Incluido 3]'],
-    precioBase: 0,
-    tipo: 'exclusivo',
-    capacidadMin: null,
-    capacidadMax: 60, // [confirmar cupo]
-    duracion: '[X horas]',
-    esExtra: false,
-    imagenUrl: null,
-  },
-  {
-    id: 6,
-    slug: 'cuatrimoto',
-    nombre: 'Renta de cuatrimoto',
-    descripcion: 'Adicional para cualquier paquete. Recorre la granja sobre ruedas.',
-    historiaCorta: null,
-    chips: [],
-    animal: null,
     animalImg: null,
     incluye: [],
     precioBase: 0,
-    tipo: 'por_cupo',
+    precios: [],
+    tipo: 'exclusivo',
     capacidadMin: null,
-    capacidadMax: 1,
-    duracion: '[X min]',
-    esExtra: true,
+    capacidadMax: null,
+    capacidadDetalle: 'Grupos escolares',
+    duracion: null,
     imagenUrl: null,
+    extras: [],
   },
 ];
 
@@ -151,8 +166,8 @@ export const TESTIMONIOS_DEMO: TestimonioPublico[] = [
 
 export const NUMEROS = [
   { valor: '1.3', unidad: 'ha', texto: 'de área entre nogales' },
-  { valor: '30', unidad: 'personas', texto: 'en el Paquete Nogal' },
-  { valor: '6', unidad: 'horas', texto: 'de festejo por reserva' },
+  { valor: '50', unidad: 'personas', texto: 'en tu evento con Carmelita Fest' },
+  { valor: '5', unidad: 'paquetes', texto: 'para elegir tu plan' },
   { valor: '[X]', unidad: 'familias', texto: '[han celebrado con nosotros]' },
 ];
 

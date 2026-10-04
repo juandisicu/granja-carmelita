@@ -69,9 +69,9 @@ export function ServiciosSlider({ paquetes }: { paquetes: ServicioPublico[] }) {
                   <h3 className="slide-name">{s.nombre}</h3>
                 </div>
                 <div className="slide-img">
-                  {s.animalImg ? (
+                  {s.imagenUrl || s.animalImg ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={s.animalImg} alt={s.animal ?? ''} loading="lazy" />
+                    <img src={(s.imagenUrl ?? s.animalImg)!} alt={`${s.nombre}: ilustración y qué incluye`} loading={i === 0 ? 'eager' : 'lazy'} />
                   ) : (
                     <div className="slide-blob" role="img" aria-label={`Espacio para ilustración: ${s.animal ?? s.nombre}`}>
                       Ilustración {s.animal?.toLowerCase() ?? s.nombre}

@@ -133,7 +133,7 @@ export function Calendario({
 
             <div className="legend" aria-hidden>
               <span><i style={{ background: 'var(--free-bg)' }} />Disponible</span>
-              <span><i style={{ background: 'var(--few-bg)' }} />Pocos lugares</span>
+              {servicio.tipo === 'por_cupo' && <span><i style={{ background: 'var(--few-bg)' }} />Pocos lugares</span>}
               <span><i style={{ background: 'var(--busy-bg)' }} />Ocupado</span>
               <span><i style={{ background: 'var(--sel-bg)' }} />Tu elección</span>
             </div>
@@ -153,10 +153,10 @@ export function Calendario({
                 type="number"
                 inputMode="numeric"
                 min={1}
-                max={servicio.capacidadMax}
+                max={servicio.capacidadMax ?? undefined}
                 value={personas}
                 onChange={(e) => setPersonas(e.target.value)}
-                placeholder={`Hasta ${servicio.capacidadMax}`}
+                placeholder={servicio.capacidadMax ? `Hasta ${servicio.capacidadMax}` : 'Número de personas'}
               />
             </div>
             <a className="btn btn--wa btn--block" href={whatsappLink(mensajeWa)} target="_blank" rel="noopener noreferrer">

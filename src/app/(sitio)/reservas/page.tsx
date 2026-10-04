@@ -20,8 +20,7 @@ const PASOS = [
 ];
 
 export default async function ReservasPage({ searchParams }: { searchParams: Promise<{ servicio?: string }> }) {
-  const [{ servicio }, servicios] = await Promise.all([searchParams, getServicios()]);
-  const paquetes = servicios.filter((s) => !s.esExtra);
+  const [{ servicio }, paquetes] = await Promise.all([searchParams, getServicios()]);
   const inicial = paquetes.find((s) => s.slug === servicio)?.slug ?? paquetes[0]?.slug;
   const hoy = hoyMx();
 

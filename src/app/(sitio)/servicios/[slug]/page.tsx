@@ -7,17 +7,16 @@ import { DisponibilidadToggle } from '@/components/reservas/DisponibilidadToggle
 import { getServicios } from '@/lib/data';
 import { hoyMx } from '@/lib/fechas';
 import { whatsappLink } from '@/lib/public';
-import { chipsDe, numeroPaquete, precioTexto } from '@/lib/servicios';
+import { chipsDe, extraTexto, numeroPaquete, pesos } from '@/lib/servicios';
 
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ slug: string }> };
 
 async function cargar(slug: string) {
-  const servicios = await getServicios();
-  const paquetes = servicios.filter((s) => !s.esExtra);
+  const paquetes = await getServicios();
   const i = paquetes.findIndex((s) => s.slug === slug);
-  return i === -1 ? null : { s: paquetes[i], numero: numeroPaquete(i), extras: servicios.filter((x) => x.esExtra) };
+  return i === -1 ? null : { s: paquetes[i], numero: numeroPaquete(i) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -30,12 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicioPage({ params }: Props) {
   const r = await cargar((await params).slug);
   if (!r) notFound();
-  const { s, numero, extras } = r;
+  const { s, numero } = r;
 
   return (
     <>
       <section className="page-hero">
-        <Foto etiqueta={`${s.nombre} · foto principal`} src={s.imagenUrl} alt={s.nombre} priority />
+        <Foto etiqueta={`${s.nombre} · foto principal`} priority />
         <div className="wrap"><h1>{s.nombre}</h1></div>
       </section>
 
@@ -55,9 +54,22 @@ export default async function ServicioPage({ params }: Props) {
                 <ul className="chips" aria-label="Datos del paquete">
                   {chipsDe(s).map((c) => <li key={c} className="chip">{c}</li>)}
                 </ul>
-                <div className="thumbs">
-                  {[1, 2, 3].map((n) => <Foto key={n} etiqueta={`Foto ${n}`} alt2={n === 2} />)}
-                </div>
+                {s.precios.length > 1 && (
+                  <table className="precios">
+                    <caption className="sr-only">Precios</caption>
+                    <tbody>
+                      {s.precios.map((p) => (
+                        <tr key={p.concepto}><th scope="row">{p.concepto}</th><td>{pesos(p.monto)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+                {s.imagenUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="ficha-img" src={s.imagenUrl} alt={`Paquete ${s.nombre}: qué incluye y precio`} loading="lazy" />
+                ) : (
+                  <Foto etiqueta={`Imagen de ${s.nombre}`} className="ficha-img" />
+                )}
               </div>
 
               <div className="ficha-col">
@@ -67,12 +79,13 @@ export default async function ServicioPage({ params }: Props) {
                     <ul className="checklist">{s.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
                   </div>
                 )}
-                {extras.length > 0 && (
+                {s.incluye.length === 0 && <p className="notice">[Lo que incluye este paquete está por confirmarse. Pregúntanos por WhatsApp.]</p>}
+                {s.extras.length > 0 && (
                   <div>
                     <h3>Extras</h3>
                     <ul className="checklist">
-                      {extras.map((x) => (
-                        <li key={x.slug}>{x.nombre} (costo adicional: {precioTexto(x)})</li>
+                      {s.extras.map((x) => (
+                        <li key={x.slug}>{x.nombre}: {extraTexto(x)}</li>
                       ))}
                     </ul>
                   </div>

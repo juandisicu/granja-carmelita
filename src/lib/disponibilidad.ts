@@ -37,9 +37,10 @@ export function estadoDelDia(
     const conflicto = EXCLUSIVO_OCUPA_FINCA ? delDia.length > 0 : delDia.some((r) => r.servicioId === servicio.id);
     return conflicto ? 'ocupado' : 'libre';
   }
+  const cupo = servicio.capacidadMax ?? Infinity; // sin cupo definido no se llena
   const personas = delDia.filter((r) => r.servicioId === servicio.id).reduce((n, r) => n + r.personas, 0);
-  if (personas >= servicio.capacidadMax) return 'ocupado';
-  if (personas >= servicio.capacidadMax * UMBRAL_CASI_LLENO) return 'casi_lleno';
+  if (personas >= cupo) return 'ocupado';
+  if (personas >= cupo * UMBRAL_CASI_LLENO) return 'casi_lleno';
   return 'libre';
 }
 
@@ -104,7 +105,7 @@ export async function puedeApartar(fechaIso: string, servicio: ServicioPublico, 
   if (antes === 'ocupado') return false;
   if (servicio.tipo === 'por_cupo') {
     const total = conNueva.filter((r) => r.servicioId === servicio.id).reduce((n, r) => n + r.personas, 0);
-    return total <= servicio.capacidadMax;
+    return total <= (servicio.capacidadMax ?? Infinity);
   }
   return true;
 }

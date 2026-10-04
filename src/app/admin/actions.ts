@@ -16,6 +16,8 @@ export type EstadoForm = { error?: string; ok?: string } | undefined;
 const texto = (max: number) => z.string().trim().max(max);
 const opcional = (v: FormDataEntryValue | null) => (v === null || v === '' ? undefined : v);
 const fechaIso = z.string().refine(esFecha, 'Fecha no válida.');
+// URL completa o ruta del propio sitio (/paquetes/nogal.webp).
+const urlImagen = z.string().trim().max(500).regex(/^(https?:\/\/|\/)\S+$/, 'La imagen debe ser una URL (https://…) o una ruta (/paquetes/…).');
 const lineas = (v: FormDataEntryValue | null) => String(v ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
 
 /* ── Sesión ───────────────────────────────── */
@@ -185,18 +187,26 @@ const servicioSchema = z.object({
   historiaCorta: texto(600).optional(),
   chips: z.array(texto(40)).max(5),
   animal: texto(40).optional(),
-  animalImg: z.string().trim().url('URL de la ilustración no válida.').max(500).optional(),
+  animalImg: urlImagen.optional(),
   incluye: z.array(texto(120)).max(15),
-  precioBase: z.coerce.number().min(0),
+  precios: z.array(z.object({ concepto: texto(80).min(1), monto: z.number().positive() })).max(6),
   tipo: z.enum(['exclusivo', 'por_cupo']),
   capacidadMin: z.coerce.number().int().min(1).optional(),
-  capacidadMax: z.coerce.number().int().min(1),
+  capacidadMax: z.coerce.number().int().min(1).optional(),
+  capacidadDetalle: texto(120).optional(),
   duracion: texto(60).optional(),
-  esExtra: z.boolean(),
   activo: z.boolean(),
   orden: z.coerce.number().int().default(0),
-  imagenUrl: z.string().trim().url('URL de imagen no válida.').max(500).optional(),
+  imagenUrl: urlImagen.optional(),
 });
+
+// "1 cabaña · 2 personas | 3500" → { concepto, monto }. Una línea sin "|" no es válida.
+function leerPrecios(v: FormDataEntryValue | null) {
+  return lineas(v).map((l) => {
+    const [concepto, monto] = l.split('|').map((x) => x.trim());
+    return { concepto: concepto ?? '', monto: Number((monto ?? '').replace(/[$,\s]/g, '')) };
+  });
+}
 
 export async function guardarServicio(_: EstadoForm, form: FormData): Promise<EstadoForm> {
   await requireAdmin();
@@ -209,26 +219,70 @@ export async function guardarServicio(_: EstadoForm, form: FormData): Promise<Es
     animal: opcional(form.get('animal')),
     animalImg: opcional(form.get('animalImg')),
     incluye: lineas(form.get('incluye')),
-    precioBase: form.get('precioBase') || 0,
+    precios: leerPrecios(form.get('precios')),
     tipo: form.get('tipo'),
     capacidadMin: opcional(form.get('capacidadMin')),
-    capacidadMax: form.get('capacidadMax'),
+    capacidadMax: opcional(form.get('capacidadMax')),
+    capacidadDetalle: opcional(form.get('capacidadDetalle')),
     duracion: opcional(form.get('duracion')),
-    esExtra: form.get('esExtra') === 'on',
     activo: form.get('activo') === 'on',
     orden: form.get('orden') || 0,
     imagenUrl: opcional(form.get('imagenUrl')),
   });
-  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  if (!parsed.success) {
+    const i = parsed.error.issues[0];
+    return { error: i.path[0] === 'precios' ? 'Cada precio va en una línea: concepto | monto (ej. "Evento de 6 horas | 3500").' : i.message };
+  }
+  const d = parsed.data;
+  // El precio "desde" es el más bajo de las opciones; sin opciones = pendiente.
+  const datos = {
+    ...d,
+    capacidadMin: d.capacidadMin ?? null,
+    capacidadMax: d.capacidadMax ?? null,
+    precioBase: d.precios.length ? Math.min(...d.precios.map((p) => p.monto)) : 0,
+  };
+  const extras = form.getAll('extras').map((v) => ({ id: Number(v) })).filter((e) => e.id > 0);
   const id = Number(form.get('id')) || null;
   try {
-    if (id) await db().servicio.update({ where: { id }, data: parsed.data });
-    else await db().servicio.create({ data: parsed.data });
+    if (id) await db().servicio.update({ where: { id }, data: { ...datos, extras: { set: extras } } });
+    else await db().servicio.create({ data: { ...datos, extras: { connect: extras } } });
   } catch (e) {
     if ((e as { code?: string }).code === 'P2002') return { error: 'Ya existe un paquete con ese slug.' };
     throw e;
   }
   redirect('/admin/paquetes?ok=1');
+}
+
+/* ── Extras ───────────────────────────────── */
+
+export async function guardarExtra(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const parsed = z
+    .object({
+      nombre: texto(120).min(2, 'Escribe el nombre del extra.'),
+      slug: z.string().trim().regex(/^[a-z0-9-]{2,60}$/, 'El slug solo admite minúsculas, números y guiones.'),
+      monto: z.coerce.number().min(0).optional(),
+      unidad: z.enum(['hora', 'persona', 'pieza']),
+      activo: z.boolean(),
+    })
+    .safeParse({
+      nombre: form.get('nombre'),
+      slug: form.get('slug'),
+      monto: opcional(form.get('monto')),
+      unidad: form.get('unidad'),
+      activo: form.get('activo') === 'on',
+    });
+  if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const data = { ...parsed.data, monto: parsed.data.monto ?? null };
+  const id = Number(form.get('id')) || null;
+  try {
+    if (id) await db().extra.update({ where: { id }, data });
+    else await db().extra.create({ data: { ...data, orden: await db().extra.count() } }); // al final de la lista
+  } catch (e) {
+    if ((e as { code?: string }).code === 'P2002') return { error: 'Ya existe un extra con ese slug.' };
+    throw e;
+  }
+  redirect('/admin/extras?ok=1');
 }
 
 /* ── Reseñas ──────────────────────────────── */

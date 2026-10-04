@@ -541,7 +541,7 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .slide-num { display: flex; align-items: center; padding: 12px 16px; border-right: 1px solid var(--line); font-weight: 500; font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
 .slide-name { padding: 12px 16px; font-size: 22px; }
 .slide-img { display: grid; place-items: center; border-right: 1px solid var(--line); padding: 24px; }
-.slide-img img { width: min(260px, 85%); aspect-ratio: 1; object-fit: contain; }
+.slide-img img { width: min(340px, 92%); aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 .slide-blob {
   width: min(240px, 80%); aspect-ratio: 1; border-radius: 40% 55% 45% 50%; transform: rotate(-3deg);
   background: var(--ph); color: var(--ph-text); display: grid; place-items: center; text-align: center;
@@ -585,3 +585,8 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .cal-box { padding: 4px 20px 24px; }
 .cal-box .panel { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .cal-wrap { transition: none; } }
+
+.ficha-img { width: 100%; max-width: 460px; aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-alt); }
+.precios { border-collapse: collapse; width: 100%; max-width: 460px; }
+.precios th, .precios td { padding: 10px 0; border-bottom: 1px solid var(--border); text-align: left; font-weight: 500; }
+.precios td { text-align: right; font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--heading); }

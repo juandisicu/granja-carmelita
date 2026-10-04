@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   if (mes < mesActualMx() || mes > sumarMeses(mesActualMx(), 18)) return json({ error: 'Mes fuera de rango.' }, 400);
 
   const slug = searchParams.get('servicio');
-  const servicio = slug ? await getServicio(slug) : (await getServicios()).find((s) => !s.esExtra);
+  const servicio = slug ? await getServicio(slug) : (await getServicios())[0];
   if (!servicio) return json({ error: 'Servicio no encontrado.' }, 404);
 
   return json(await disponibilidadMes(mes, servicio));
