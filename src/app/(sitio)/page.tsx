@@ -21,7 +21,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <ServiciosSlider paquetes={servicios.filter((s) => !s.esExtra)} />
+      <ServiciosSlider paquetes={servicios} />
       <Numeros />
       <Historia />
       <Galeria />

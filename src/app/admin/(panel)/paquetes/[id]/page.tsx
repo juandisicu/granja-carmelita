@@ -7,8 +7,14 @@ import { FormAccion } from '../../../FormAccion';
 
 export default async function EditarPaquete({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const s = id === 'nuevo' ? null : await db().servicio.findUnique({ where: { id: Number(id) || -1 } });
+  const [s, extras] = await Promise.all([
+    id === 'nuevo' ? null : db().servicio.findUnique({ where: { id: Number(id) || -1 }, include: { extras: { select: { id: true } } } }),
+    db().extra.findMany({ orderBy: [{ orden: 'asc' }, { id: 'asc' }] }),
+  ]);
   if (id !== 'nuevo' && !s) notFound();
+  const precios = Array.isArray(s?.precios)
+    ? (s.precios as { concepto: string; monto: number }[]).map((p) => `${p.concepto} | ${p.monto}`).join('\n')
+    : '';
   const lista = (v: unknown) => (Array.isArray(v) ? (v as string[]).join('\n') : '');
   const incluye = lista(s?.incluye);
   const chips = lista(s?.chips);
@@ -45,16 +51,18 @@ export default async function EditarPaquete({ params }: { params: Promise<{ id: 
           </div>
           <div className="grid-2">
             <div className="field"><label htmlFor="animal">Animal del paquete</label><input id="animal" name="animal" defaultValue={s?.animal ?? ''} placeholder="Oveja" /></div>
-            <div className="field"><label htmlFor="animalImg">URL de la ilustración</label><input id="animalImg" name="animalImg" type="url" defaultValue={s?.animalImg ?? ''} placeholder="https://…" /></div>
+            <div className="field"><label htmlFor="animalImg">URL de la ilustración</label><input id="animalImg" name="animalImg" defaultValue={s?.animalImg ?? ''} placeholder="https://…" /></div>
           </div>
           <div className="field">
             <label htmlFor="incluye">Incluye (uno por línea)</label>
             <textarea id="incluye" name="incluye" defaultValue={incluye} />
           </div>
-          <div className="grid-2">
-            <div className="field"><label htmlFor="precioBase">Precio “desde” ($)</label><input id="precioBase" name="precioBase" type="number" min={0} step="any" defaultValue={s ? Number(s.precioBase) : ''} /></div>
-            <div className="field"><label htmlFor="duracion">Duración</label><input id="duracion" name="duracion" defaultValue={s?.duracion ?? ''} placeholder="6 horas" /></div>
+          <div className="field">
+            <label htmlFor="precios">Precios (uno por línea: concepto | monto)</label>
+            <textarea id="precios" name="precios" defaultValue={precios} placeholder={'1 cabaña · 2 personas | 3500\n2 cabañas · 4 personas | 6000'} />
+            <span className="hint">El sitio muestra el más bajo como precio “desde”. Vacío = precio pendiente.</span>
           </div>
+          <div className="field"><label htmlFor="duracion">Duración</label><input id="duracion" name="duracion" defaultValue={s?.duracion ?? ''} placeholder="6 horas" /></div>
           <div className="grid-2">
             <div className="field">
               <label htmlFor="tipo">Tipo de reserva</label>
@@ -67,14 +75,29 @@ export default async function EditarPaquete({ params }: { params: Promise<{ id: 
           </div>
           <div className="grid-2">
             <div className="field"><label htmlFor="capacidadMin">Personas mínimo</label><input id="capacidadMin" name="capacidadMin" type="number" min={1} defaultValue={s?.capacidadMin ?? ''} /></div>
-            <div className="field"><label htmlFor="capacidadMax">Personas máximo</label><input id="capacidadMax" name="capacidadMax" type="number" min={1} defaultValue={s?.capacidadMax ?? ''} required /></div>
+            <div className="field"><label htmlFor="capacidadMax">Personas máximo</label><input id="capacidadMax" name="capacidadMax" type="number" min={1} defaultValue={s?.capacidadMax ?? ''} /></div>
           </div>
           <div className="field">
-            <label htmlFor="imagenUrl">URL de la foto</label>
-            <input id="imagenUrl" name="imagenUrl" type="url" defaultValue={s?.imagenUrl ?? ''} placeholder="https://…" />
+            <label htmlFor="capacidadDetalle">Cupo en texto (opcional)</label>
+            <input id="capacidadDetalle" name="capacidadDetalle" defaultValue={s?.capacidadDetalle ?? ''} placeholder="4–8 personas en cabañas · 10–50 en el evento" />
+            <span className="hint">Si lo llenas, reemplaza al “mínimo–máximo personas” en el sitio.</span>
+          </div>
+          {extras.length > 0 && (
+            <fieldset className="field">
+              <legend className="label">Extras que aplican</legend>
+              {extras.map((e) => (
+                <label key={e.id} className="check">
+                  <input type="checkbox" name="extras" value={e.id} defaultChecked={s?.extras.some((x) => x.id === e.id)} /> {e.nombre}
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <div className="field">
+            <label htmlFor="imagenUrl">Imagen del paquete</label>
+            <input id="imagenUrl" name="imagenUrl" defaultValue={s?.imagenUrl ?? ''} placeholder="/paquetes/nogal.webp o https://…" />
+            <span className="hint">Se muestra en el slider del inicio y en la ficha del paquete.</span>
           </div>
           <label className="check"><input type="checkbox" name="activo" defaultChecked={s?.activo ?? true} /> Visible en el sitio</label>
-          <label className="check"><input type="checkbox" name="esExtra" defaultChecked={s?.esExtra ?? false} /> Es un extra (se muestra aparte, sin calendario)</label>
         </FormAccion>
       </div>
     </>

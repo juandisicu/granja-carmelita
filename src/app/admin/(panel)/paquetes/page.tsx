@@ -9,7 +9,10 @@ export default async function PaquetesAdmin({ searchParams }: { searchParams: Pr
     <>
       <div className="toolbar">
         <h1 style={{ margin: 0 }}>Paquetes</h1>
-        <Link className="btn btn--primary btn--sm" href="/admin/paquetes/nuevo">Nuevo paquete</Link>
+        <div className="acciones">
+          <Link className="btn btn--ghost btn--sm" href="/admin/extras">Extras</Link>
+          <Link className="btn btn--primary btn--sm" href="/admin/paquetes/nuevo">Nuevo paquete</Link>
+        </div>
       </div>
       {ok && <p className="form-msg form-msg--ok" style={{ marginBottom: 14 }}>Paquete guardado.</p>}
       <div className="tabla-wrap">
@@ -21,10 +24,10 @@ export default async function PaquetesAdmin({ searchParams }: { searchParams: Pr
             {servicios.map((s) => (
               <tr key={s.id}>
                 <td>{s.orden}</td>
-                <td><strong>{s.nombre}</strong>{s.esExtra && <span className="badge" style={{ marginLeft: 6 }}>Extra</span>}</td>
-                <td>{Number(s.precioBase) > 0 ? `$${Number(s.precioBase).toLocaleString('es-MX')}` : <span className="muted">sin precio</span>}</td>
+                <td><strong>{s.nombre}</strong></td>
+                <td>{Number(s.precioBase) > 0 ? `$${Number(s.precioBase).toLocaleString('es-MX')}` : <span className="muted">pendiente</span>}</td>
                 <td>{s.tipo === 'exclusivo' ? 'Exclusivo' : 'Por cupo'}</td>
-                <td>{s.capacidadMin ? `${s.capacidadMin}–` : ''}{s.capacidadMax}</td>
+                <td>{s.capacidadDetalle ?? (s.capacidadMax ? `${s.capacidadMin ? `${s.capacidadMin}–` : ''}${s.capacidadMax}` : <span className="muted">por definir</span>)}</td>
                 <td>{s.activo ? 'Visible' : <span className="muted">Oculto</span>}</td>
                 <td><Link href={`/admin/paquetes/${s.id}`}>Editar</Link></td>
               </tr>

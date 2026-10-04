@@ -1,30 +1,38 @@
 // Lecturas públicas. Si no hay DATABASE_URL (desarrollo local), se usa
 // el contenido de ejemplo de src/content/sitio.ts.
 import 'server-only';
-import { SERVICIOS_DEMO, TESTIMONIOS_DEMO, type ServicioPublico, type TestimonioPublico } from '@/content/sitio';
+import { SERVICIOS_DEMO, TESTIMONIOS_DEMO, type PrecioPaquete, type ServicioPublico, type TestimonioPublico } from '@/content/sitio';
 import { hasDatabase } from './env';
 import { db } from './db';
 
+const lista = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
 export async function getServicios(): Promise<ServicioPublico[]> {
   if (!hasDatabase()) return SERVICIOS_DEMO;
-  const rows = await db().servicio.findMany({ where: { activo: true }, orderBy: [{ orden: 'asc' }, { id: 'asc' }] });
+  const rows = await db().servicio.findMany({
+    where: { activo: true },
+    orderBy: [{ orden: 'asc' }, { id: 'asc' }],
+    include: { extras: { where: { activo: true }, orderBy: { orden: 'asc' } } },
+  });
   return rows.map((s) => ({
     id: s.id,
     slug: s.slug,
     nombre: s.nombre,
     descripcion: s.descripcion,
     historiaCorta: s.historiaCorta,
-    chips: Array.isArray(s.chips) ? (s.chips as string[]) : [],
+    chips: lista<string>(s.chips),
     animal: s.animal,
     animalImg: s.animalImg,
-    incluye: Array.isArray(s.incluye) ? (s.incluye as string[]) : [],
+    incluye: lista<string>(s.incluye),
     precioBase: Number(s.precioBase),
+    precios: lista<PrecioPaquete>(s.precios),
     tipo: s.tipo,
     capacidadMin: s.capacidadMin,
     capacidadMax: s.capacidadMax,
+    capacidadDetalle: s.capacidadDetalle,
     duracion: s.duracion,
-    esExtra: s.esExtra,
     imagenUrl: s.imagenUrl,
+    extras: s.extras.map((e) => ({ slug: e.slug, nombre: e.nombre, monto: e.monto == null ? null : Number(e.monto), unidad: e.unidad })),
   }));
 }
 

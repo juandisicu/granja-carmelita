@@ -7,6 +7,7 @@ const LINKS = [
   { href: '/admin', texto: 'Calendario' },
   { href: '/admin/solicitudes', texto: 'Solicitudes' },
   { href: '/admin/paquetes', texto: 'Paquetes' },
+  { href: '/admin/extras', texto: 'Extras' },
   { href: '/admin/resenas', texto: 'Reseñas' },
   { href: '/admin/arco', texto: 'Privacidad (ARCO)' },
 ];

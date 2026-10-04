@@ -64,12 +64,13 @@ model Servicio {
   animal        String?      @db.VarChar(40) // ilustración del paquete en el Wix: Oveja, Conejo…
   animalImg     String?      @map("animal_img") @db.VarChar(500)
   incluye       Json?        // lista de strings: ["Mesas", "Sillas", ...]
-  precioBase    Decimal      @map("precio_base") @db.Decimal(10, 2)
+  precioBase    Decimal      @map("precio_base") @db.Decimal(10, 2) // "desde"; 0 = pendiente
+  precios       Json?        // [{ "concepto": "1 cabaña · 2 personas", "monto": 3500 }, …]
   tipo          TipoServicio @default(exclusivo)
   capacidadMin  Int?         @map("capacidad_min")
-  capacidadMax  Int          @map("capacidad_max")
+  capacidadMax  Int?         @map("capacidad_max") // null = por definir (Escolar)
+  capacidadDetalle String?   @map("capacidad_detalle") @db.VarChar(120) // "4–8 en cabañas · 10–50 en el evento"
   duracion      String?      @db.VarChar(60) // "6 horas"
-  esExtra       Boolean      @default(false) @map("es_extra")
   activo        Boolean      @default(true)
   orden         Int          @default(0)
   imagenUrl     String?      @map("imagen_url") @db.VarChar(500)
@@ -77,8 +78,23 @@ model Servicio {
   reservas    Reserva[]
   bloqueos    Bloqueo[]
   solicitudes Solicitud[]
+  extras      Extra[]
 
   @@map("servicios")
+}
+
+// Adicionales que se suman a un paquete: cuatrimoto, persona adicional…
+model Extra {
+  id        Int        @id @default(autoincrement())
+  slug      String     @unique @db.VarChar(60)
+  nombre    String     @db.VarChar(120)
+  monto     Decimal?   @db.Decimal(10, 2) // null = precio pendiente
+  unidad    String     @default("pieza") @db.VarChar(20) // hora | persona | pieza
+  activo    Boolean    @default(true)
+  orden     Int        @default(0)
+  servicios Servicio[]
+
+  @@map("extras")
 }
 
 model Cliente {

@@ -26,7 +26,7 @@ export default async function DiaAdmin({ params, searchParams }: Props) {
   const [reservas, bloqueos, servicios, solicitud] = await Promise.all([
     db().reserva.findMany({ where: { fecha: dia }, include: { servicio: true, cliente: true, admin: { select: { nombre: true } } }, orderBy: { createdAt: 'asc' } }),
     db().bloqueo.findMany({ where: { fechaInicio: { lte: dia }, fechaFin: { gte: dia } }, include: { servicio: { select: { nombre: true } } } }),
-    db().servicio.findMany({ where: { activo: true, esExtra: false }, orderBy: { orden: 'asc' } }),
+    db().servicio.findMany({ where: { activo: true }, orderBy: { orden: 'asc' } }),
     solicitudId ? db().solicitud.findUnique({ where: { id: Number(solicitudId) } }) : null,
   ]);
 
@@ -94,7 +94,7 @@ export default async function DiaAdmin({ params, searchParams }: Props) {
             <div className="field">
               <label htmlFor="servicioId">Paquete</label>
               <select id="servicioId" name="servicioId" defaultValue={solicitud?.servicioId ?? servicios[0]?.id}>
-                {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre} ({s.tipo === 'exclusivo' ? 'exclusivo' : `cupo ${s.capacidadMax}`})</option>)}
+                {servicios.map((s) => <option key={s.id} value={s.id}>{s.nombre} ({s.tipo === 'exclusivo' ? 'exclusivo' : `cupo ${s.capacidadMax ?? 'libre'}`})</option>)}
               </select>
             </div>
             <div className="grid-2">
