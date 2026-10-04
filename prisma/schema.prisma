@@ -68,7 +68,7 @@ model Servicio {
   precios       Json?        // [{ "concepto": "1 cabaña · 2 personas", "monto": 3500 }, …]
   tipo          TipoServicio @default(exclusivo)
   capacidadMin  Int?         @map("capacidad_min")
-  capacidadMax  Int?         @map("capacidad_max") // null = por definir (Escolar)
+  capacidadMax  Int?         @map("capacidad_max") // null = por definir
   capacidadDetalle String?   @map("capacidad_detalle") @db.VarChar(120) // "4–8 en cabañas · 10–50 en el evento"
   duracion      String?      @db.VarChar(60) // "6 horas"
   activo        Boolean      @default(true)
