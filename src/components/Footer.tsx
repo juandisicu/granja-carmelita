@@ -1,6 +1,5 @@
 import { PreferenciasCookies } from './PreferenciasCookies';
-import { CONTACTO_EMAIL } from '@/content/sitio';
-import { INSTAGRAM, whatsappLink } from '@/lib/public';
+import { INSTAGRAM, whatsappLink, CONTACTO_EMAIL } from '@/lib/public';
 import { AvisoLink } from './AvisoLink';
 import { Emblem } from './icons';
 
