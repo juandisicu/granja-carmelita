@@ -11,7 +11,7 @@ export function Hero({ hero }: { hero: ContenidoSitio['hero'] }) {
   return (
     <section className="hero" aria-labelledby="hero-titulo">
       <div className="hero-media">
-        <VideoFondo src="/video/hero-cuatrimoto.mp4" srcMovil="/video/hero-cuatrimoto-movil.mp4" poster="/video/hero-cuatrimoto.webp" className="hero-video" />
+        <VideoFondo src="/video/hero-entrada.mp4" srcMovil="/video/hero-entrada-movil.mp4" poster="/video/hero-entrada.webp" className="hero-video" />
       </div>
       <div className="wrap hero-content">
         <p className="hero-loc" aria-label={LEMA.join(', ')}>
