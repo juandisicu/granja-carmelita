@@ -29,6 +29,8 @@ Todo quedó en la rama `dev`, un commit por cambio, sin subir a GitHub. Cada cam
 | 12 | `f915cb8` | Videos y fotos reales de la granja | Portada, Nuestra historia, Galería, Cómo llegar |
 | 13 | `c5d654c` | Galería en pestañas **Fotos / Videos** | Galería |
 | 14 | `f8046dc` | Visor de fotos: tocar una foto pausa el muro y la abre en grande; botón “Pausar movimiento” | Galería → pestaña Fotos |
+| 15 | `7266d84` | Logos de línea de cada paquete (ver [LOGOS_PAQUETES.md](LOGOS_PAQUETES.md)) | Slider de paquetes y ficha |
+| 16 | `a95e4c3` | Logo de la ardilla en la barra, el pie, el panel y como favicon | Todo el sitio |
 
 ### 1. Panel de contenido y galería
 
