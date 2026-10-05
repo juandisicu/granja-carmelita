@@ -1,0 +1,8 @@
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
