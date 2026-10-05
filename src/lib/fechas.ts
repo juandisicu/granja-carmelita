@@ -35,4 +35,9 @@ export function fechaCorta(iso: string): string {
 }
 
 export const esMes = (s: string) => /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
-export const esFecha = (s: string) => /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s);
+// Además del formato, el día debe existir (rechaza 2026-02-31).
+export const esFecha = (s: string) => {
+  if (!/^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(s)) return false;
+  const [a, m, d] = s.split('-').map(Number);
+  return new Date(Date.UTC(a, m - 1, d)).getUTCDate() === d;
+};
