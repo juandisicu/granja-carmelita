@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Emblem } from './icons';
+import { LogoGranja } from './LogoGranja';
 import { MenuOverlay } from './MenuOverlay';
 
 // Navbar inspirado en lunadrekiweddings.ca: barra sólida, logo centrado
@@ -22,7 +22,7 @@ export function Header() {
     <header className="header">
       <div className="wrap header-bar">
         <Link href="/" className="brand" aria-label="Granja Carmelita, inicio">
-          <Emblem className="brand-mark" />
+          <LogoGranja />
           <span className="brand-text">
             <span className="brand-name">Granja Carmelita</span>
             <span className="brand-sub">El Charco · Chihuahua</span>

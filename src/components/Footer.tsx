@@ -1,7 +1,7 @@
 import { PreferenciasCookies } from './PreferenciasCookies';
 import { INSTAGRAM, whatsappLink, CONTACTO_EMAIL } from '@/lib/public';
 import { AvisoLink } from './AvisoLink';
-import { Emblem } from './icons';
+import { LogoGranja } from './LogoGranja';
 
 export function Footer() {
   const anio = new Date().getFullYear();
@@ -11,7 +11,7 @@ export function Footer() {
         <div className="footer-grid">
           <div>
             <a href="/" className="brand">
-              <Emblem className="brand-mark" />
+              <LogoGranja />
               <span className="brand-name">Granja Carmelita</span>
             </a>
             <p style={{ marginTop: 12, maxWidth: '38ch' }}>Un día en el campo entre nogales. El Charco, Chihuahua.</p>
