@@ -207,4 +207,3 @@ export const GALERIA_DEMO: FotoGaleria[] = [
   { image: '/paquetes/carmelita-fest.webp', title: 'Carmelita Fest' },
 ];
 
-export const CONTACTO_EMAIL = 'granjacarmelitachco@gmail.com';

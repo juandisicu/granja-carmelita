@@ -1,10 +1,8 @@
 import type { ContenidoSitio } from '@/content/sitio';
+import { MAP_LAT as LAT, MAP_LNG as LNG } from '@/lib/public';
 import { CopyButton } from '../CopyButton';
 import { MapEmbed } from '../MapEmbed';
 
-// PENDIENTE (cliente): pin exacto en NEXT_PUBLIC_MAP_LAT / NEXT_PUBLIC_MAP_LNG.
-const LAT = process.env.NEXT_PUBLIC_MAP_LAT;
-const LNG = process.env.NEXT_PUBLIC_MAP_LNG;
 const destino = LAT && LNG ? `${LAT},${LNG}` : 'El Charco, Chihuahua';
 
 const embed = `https://www.google.com/maps?q=${encodeURIComponent(destino)}&z=14&output=embed`;

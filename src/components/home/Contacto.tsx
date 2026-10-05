@@ -1,5 +1,4 @@
-import { CONTACTO_EMAIL } from '@/content/sitio';
-import { INSTAGRAM, whatsappLink } from '@/lib/public';
+import { INSTAGRAM, whatsappLink, CONTACTO_EMAIL } from '@/lib/public';
 import { Instagram, Mail, WhatsApp } from '../icons';
 
 export function Contacto() {

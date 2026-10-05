@@ -9,7 +9,8 @@
     "lint": "tsc --noEmit",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "admin:create": "tsx scripts/create-admin.ts"
+    "admin:create": "tsx scripts/create-admin.ts",
+    "env:check": "tsx scripts/check-env.ts"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.3.5",
