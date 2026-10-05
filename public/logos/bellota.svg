@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480"><style>.l{fill:none;stroke:#3F6B4E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.f{fill:#3F6B4E}text{fill:#3F6B4E;font:600 13px Georgia,serif;letter-spacing:3.2px}</style>
+  <defs>
+    <path id="top" d="M30 120 A90 90 0 0 1 210 120" />
+    <path id="bot" d="M18 120 A102 102 0 0 0 222 120" />
+  </defs>
+  <circle class="l" cx="120" cy="120" r="112" />
+  <circle class="l" cx="120" cy="120" r="80" stroke-width="1.4" />
+  <text><textPath href="#top" startOffset="50%" text-anchor="middle">GRANJA CARMELITA</textPath></text>
+  <text><textPath href="#bot" startOffset="50%" text-anchor="middle">PAQUETE BELLOTA</textPath></text>
+  <circle class="f" cx="16" cy="120" r="2.4" /><circle class="f" cx="224" cy="120" r="2.4" />
+  <g transform="translate(120 128) scale(0.8) translate(-120 -128)">
+  <!-- cuerpo -->
+  <path class="l" d="M92 176 C 74 152 82 116 114 112 C 138 110 152 126 150 150 C 149 162 146 170 140 176" />
+  <path class="l" d="M86 176 H 148" />
+  <!-- cabeza -->
+  <path class="l" d="M128 112 C 126 96 134 84 148 84 C 162 84 170 96 166 108 C 162 118 150 120 140 118" />
+  <!-- orejas -->
+  <path class="l" d="M140 86 C 132 66 132 48 138 44 C 146 42 150 62 148 84" />
+  <path class="l" d="M150 84 C 152 62 160 48 166 50 C 172 54 166 72 158 88" />
+  <circle class="f" cx="154" cy="98" r="2.4" />
+  <path class="l" d="M165 104 l 3 2" />
+  <path class="l" d="M162 108 l 14 -2 M162 110 l 14 4" stroke-width="1.2" />
+  <!-- pata -->
+  <path class="l" d="M136 140 C 140 152 140 166 132 176" />
+  <!-- cola -->
+  <circle class="l" cx="80" cy="160" r="8" />
+  <!-- bellota -->
+  <path class="l" d="M176 150 c -8 0 -10 8 -8 16 c 2 8 8 12 10 12 c 2 0 8 -4 10 -12 c 2 -8 0 -16 -8 -16 Z" />
+  <path class="l" d="M166 152 c 2 -8 22 -8 24 0 c -6 4 -18 4 -24 0 Z" />
+  <path class="l" d="M178 144 c 0 -4 2 -6 4 -6" />
+  <path class="l" d="M64 180 H 192" stroke-width="1.6" />
+</g>
+</svg>

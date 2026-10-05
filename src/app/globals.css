@@ -604,6 +604,15 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .slide-name { padding: 12px 16px; font-size: 22px; }
 .slide-img { display: grid; place-items: center; border-right: 1px solid var(--line); padding: 24px; }
 .slide-img img { width: min(340px, 92%); aspect-ratio: 1; object-fit: contain; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
+.logo-servicio { display: block; color: var(--line); overflow: visible; }
+.logo-servicio .l { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.logo-servicio .f { fill: currentColor; }
+.logo-servicio text { fill: currentColor; font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 3.2px; }
+.slide-logo { width: min(300px, 82%); height: auto; aspect-ratio: 1; transition: transform 600ms cubic-bezier(.22, 1, .36, 1); }
+.slide:hover .slide-logo { transform: rotate(-4deg) scale(1.03); }
+.ficha-logo { width: 150px; height: auto; aspect-ratio: 1; }
+@media (prefers-reduced-motion: reduce) { .slide-logo { transition: none; } .slide:hover .slide-logo { transform: none; } }
+[data-theme='dark'] .logo-servicio { color: var(--green-text); }
 .slide-img .glare-hover { width: min(340px, 92%); height: auto; border-radius: var(--radius-sm); box-shadow: var(--shadow); }
 .slide-img .glare-hover img { display: block; width: 100%; border-radius: 0; box-shadow: none; }
 .slide-blob {

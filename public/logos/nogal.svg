@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480"><style>.l{fill:none;stroke:#3F6B4E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.f{fill:#3F6B4E}text{fill:#3F6B4E;font:600 13px Georgia,serif;letter-spacing:3.2px}</style>
+  <defs>
+    <path id="top" d="M30 120 A90 90 0 0 1 210 120" />
+    <path id="bot" d="M18 120 A102 102 0 0 0 222 120" />
+  </defs>
+  <circle class="l" cx="120" cy="120" r="112" />
+  <circle class="l" cx="120" cy="120" r="80" stroke-width="1.4" />
+  <text><textPath href="#top" startOffset="50%" text-anchor="middle">GRANJA CARMELITA</textPath></text>
+  <text><textPath href="#bot" startOffset="50%" text-anchor="middle">PAQUETE NOGAL</textPath></text>
+  <circle class="f" cx="16" cy="120" r="2.4" /><circle class="f" cx="224" cy="120" r="2.4" />
+  <g transform="translate(120 128) scale(0.8) translate(-120 -128)">
+  <!-- hojas de nogal -->
+  <path class="l" d="M150 58 C 140 70 132 76 120 80" />
+  <path class="l" d="M146 62 c -2 -10 4 -16 12 -16 c 0 8 -4 14 -12 16 Z" />
+  <path class="l" d="M138 70 c 6 -8 14 -10 20 -6 c -4 6 -12 8 -20 6 Z" />
+  <path class="l" d="M134 72 c -6 -8 -6 -16 0 -20 c 4 6 4 14 0 20 Z" />
+  <path class="l" d="M126 77 c 4 -8 12 -12 18 -10 c -2 6 -10 10 -18 10 Z" />
+  <path class="l" d="M124 78 c -8 -4 -12 -12 -8 -18 c 6 4 8 12 8 18 Z" />
+  <!-- lana -->
+  <path class="l" d="M98 118 a11 11 0 0 1 18 -10 a12 12 0 0 1 22 -2 a12 12 0 0 1 20 6 a11 11 0 0 1 12 16 a11 11 0 0 1 -4 20 a12 12 0 0 1 -18 10 a12 12 0 0 1 -20 0 a12 12 0 0 1 -20 -2 a11 11 0 0 1 -12 -14" />
+  <!-- cabeza -->
+  <path class="l" d="M100 116 C 96 104 82 102 76 112 C 70 122 72 140 82 146 C 90 150 98 144 100 134" />
+  <path class="l" d="M92 110 c 8 -2 14 2 16 8" />
+  <path class="l" d="M80 112 c -8 -6 -14 -4 -16 2 c 6 4 12 2 16 -2 Z" />
+  <circle class="f" cx="84" cy="124" r="2.2" />
+  <!-- patas -->
+  <path class="l" d="M108 150 v 26 M120 154 v 24 M148 154 v 24 M160 150 v 26" />
+  <path class="l" d="M64 180 H 182" stroke-width="1.6" />
+  <path class="l" d="M72 186 h 20 M150 186 h 24" stroke-width="1.2" />
+</g>
+</svg>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Foto } from '@/components/Foto';
+import { LogoServicio } from '@/components/LogoServicio';
 import { ChevronLeft, WhatsApp } from '@/components/icons';
 import { DisponibilidadToggle } from '@/components/reservas/DisponibilidadToggle';
 import { getServicios } from '@/lib/data';
@@ -50,6 +51,7 @@ export default async function ServicioPage({ params }: Props) {
 
             <div className="ficha-body">
               <div className="ficha-col">
+                <LogoServicio slug={s.slug} nombre={s.nombre} className="ficha-logo" />
                 {s.historiaCorta && <p className="ficha-story">{s.historiaCorta}</p>}
                 <ul className="chips" aria-label="Datos del paquete">
                   {chipsDe(s).map((c) => <li key={c} className="chip">{c}</li>)}
