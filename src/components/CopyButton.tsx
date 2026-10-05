@@ -8,8 +8,7 @@ export function CopyButton({ texto }: { texto: string }) {
   return (
     <button
       type="button"
-      className="btn btn--ghost"
-      style={{ minHeight: 40, padding: '6px 14px', fontSize: 14 }}
+      className="btn btn--ghost btn-copy"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(texto);

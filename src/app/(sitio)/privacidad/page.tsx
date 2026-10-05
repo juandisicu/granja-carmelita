@@ -17,9 +17,9 @@ export default function PrivacidadPage() {
           <AvisoIntegral />
         </article>
 
-        <div id="arco" className="panel" style={{ marginTop: 48, maxWidth: 720 }}>
+        <div id="arco" className="panel arco-panel">
           <h3>Ejercer mis derechos ARCO</h3>
-          <p className="lead" style={{ fontSize: 15, margin: '8px 0 18px' }}>
+          <p className="lead arco-lead">
             Solicitud gratuita de acceso, rectificación, cancelación u oposición, o para revocar su consentimiento.
           </p>
           <ArcoForm />

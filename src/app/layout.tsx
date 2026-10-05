@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Inter } from 'next/font/google';
+import { Work_Sans, Young_Serif } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import { SITE_URL } from '@/lib/public';
 import './globals.css';
 
-// Tipografía B · Elegante: Fraunces (títulos) + Inter (texto).
-const fraunces = Fraunces({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-fraunces', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+// Young Serif (títulos: aire de letrero antiguo, como los sellos de los logos)
+// + Work Sans (texto: ancha y clara). Young Serif solo tiene un peso y no tiene
+// itálica; globals.css desactiva las negritas e itálicas sintéticas.
+const titulos = Young_Serif({ subsets: ['latin'], weight: '400', variable: '--font-titulos', display: 'swap' });
+const texto = Work_Sans({ subsets: ['latin'], variable: '--font-texto', display: 'swap' });
 
 const descripcion = 'Granja en El Charco, Chihuahua. Paquetes para reuniones y eventos entre nogales: consulta fechas disponibles y aparta por WhatsApp.';
 
@@ -33,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-MX" className={`${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
+    <html lang="es-MX" className={`${titulos.variable} ${texto.variable}`} suppressHydrationWarning>
       <body>
         {/* Activa las animaciones de entrada solo si hay JS (sin parpadeo). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

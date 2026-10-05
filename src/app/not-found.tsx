@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <Header />
       <main id="contenido" className="section">
-        <div className="wrap" style={{ display: 'grid', gap: 16, justifyItems: 'start' }}>
+        <div className="wrap nf-wrap">
           <span className="script" style={{ color: 'var(--accent)' }}>uy…</span>
           <h2>Esta página no existe</h2>
           <p className="lead">Puede que el enlace haya cambiado.</p>

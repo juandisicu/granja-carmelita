@@ -14,7 +14,7 @@ export function Footer() {
               <LogoGranja />
               <span className="brand-name">Granja Carmelita</span>
             </a>
-            <p style={{ marginTop: 12, maxWidth: '38ch' }}>Un día en el campo entre nogales. El Charco, Chihuahua.</p>
+            <p className="footer-lema">Un día en el campo entre nogales. El Charco, Chihuahua.</p>
           </div>
           <div>
             <h3>Visítanos</h3>
