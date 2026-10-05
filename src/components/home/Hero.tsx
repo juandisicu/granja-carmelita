@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { ContenidoSitio } from '@/content/sitio';
-import { Foto } from '../Foto';
+import { VideoFondo } from '../VideoFondo';
 import StarBorder from '../StarBorder';
 
 const retraso = (ms: number) => ({ '--d': ms }) as CSSProperties;
@@ -11,7 +11,7 @@ export function Hero({ hero }: { hero: ContenidoSitio['hero'] }) {
   return (
     <section className="hero" aria-labelledby="hero-titulo">
       <div className="hero-media">
-        <Foto etiqueta="Foto hero · nogales al atardecer" priority className="hero-ph" />
+        <VideoFondo src="/video/hero-cuatrimoto.mp4" srcMovil="/video/hero-cuatrimoto-movil.mp4" poster="/video/hero-cuatrimoto.webp" className="hero-video" />
       </div>
       <div className="wrap hero-content">
         <p className="hero-loc" aria-label={LEMA.join(', ')}>

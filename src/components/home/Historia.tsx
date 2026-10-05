@@ -12,7 +12,7 @@ export function Historia({ historia }: { historia: ContenidoSitio['historia'] })
     <section id="historia" className="section" aria-labelledby="historia-titulo">
       <div className="wrap story">
         <div data-reveal="right">
-          <Foto etiqueta="Foto de Doña Carmen" alt2 />
+          <Foto etiqueta="Foto de Doña Carmen" src="/galeria/retrato-senora-collar-perlas.webp" alt="Retrato familiar de época: señora con collar de perlas" />
         </div>
         <div className="story-text" data-reveal="left" style={{ '--i': 1 } as CSSProperties}>
           <span className="script" style={{ color: 'var(--accent)' }}>{historia.etiqueta}</span>

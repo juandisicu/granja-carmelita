@@ -198,12 +198,19 @@ export const CONTENIDO_DEMO: ContenidoSitio = {
 
 export type FotoGaleria = { image: string; title: string };
 
-// Respaldo de la galería (editable en /admin/galeria). Por ahora solo las
-// fotos de los paquetes; faltan las fotos de la granja.
+// Respaldo de la galería (editable en /admin/galeria): cuadros de los videos
+// de la granja y fotos de la familia, intercalados.
 export const GALERIA_DEMO: FotoGaleria[] = [
-  { image: '/paquetes/nogal.webp', title: 'Paquete Nogal' },
-  { image: '/paquetes/bellota.webp', title: 'Paquete Bellota' },
-  { image: '/paquetes/camping.webp', title: 'Camping entre nogales' },
-  { image: '/paquetes/carmelita-fest.webp', title: 'Carmelita Fest' },
+  { image: '/galeria/nogales-cuatrimoto.webp', title: 'Paseo en cuatrimoto entre los nogales' },
+  { image: '/galeria/foto-boda-pareja.webp', title: 'Boda de la familia, foto de época' },
+  { image: '/galeria/palapa-mesa.webp', title: 'Comida familiar junto a la palapa' },
+  { image: '/galeria/retrato-senora-collar-perlas.webp', title: 'Retrato de la familia' },
+  { image: '/galeria/vista-cerros.webp', title: 'Vista de los cerros desde la granja' },
+  { image: '/galeria/foto-antigua-tres-mujeres.webp', title: 'Fotografía antigua de la familia' },
+  { image: '/galeria/palapa-asador.webp', title: 'La palapa con asador' },
+  { image: '/galeria/cuatrimoto-arboles.webp', title: 'Cuatrimoto bajo la sombra de los árboles' },
+  { image: '/galeria/foto-familia-con-sacerdote.webp', title: 'Celebración familiar' },
+  { image: '/galeria/camino-nogales.webp', title: 'Camino entre nogales' },
+  { image: '/galeria/cuatrimoto-pasto.webp', title: 'Recorrido por el terreno de 1.3 hectáreas' },
 ];
 

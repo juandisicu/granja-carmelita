@@ -2,6 +2,7 @@ import type { ContenidoSitio } from '@/content/sitio';
 import { MAP_LAT as LAT, MAP_LNG as LNG } from '@/lib/public';
 import { CopyButton } from '../CopyButton';
 import { MapEmbed } from '../MapEmbed';
+import { VideoFondo } from '../VideoFondo';
 
 const destino = LAT && LNG ? `${LAT},${LNG}` : 'El Charco, Chihuahua';
 
@@ -25,6 +26,10 @@ export function ComoLlegar({ llegada }: { llegada: ContenidoSitio['llegada'] }) 
         <div className="route">
           <div data-reveal="right"><MapEmbed src={embed} /></div>
           <div className="routes" data-reveal="left">
+            <figure className="arrival-video">
+              <VideoFondo src="/video/llegada.mp4" poster="/video/llegada.webp" etiqueta="Video: llegada en carro y estacionamiento entre nogales" />
+              <figcaption>Así se ve la llegada: estacionas entre los nogales.</figcaption>
+            </figure>
             {RUTAS.map((r, i) => (
               <div key={i} className="route-card">
                 <strong>Desde {r.desde}</strong>
