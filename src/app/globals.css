@@ -386,7 +386,8 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .footer ul { list-style: none; display: grid; gap: 8px; }
 .footer a { color: var(--footer-text); }
 .footer-legal { margin-top: 36px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--footer-text) 25%, transparent); display: flex; flex-wrap: wrap; gap: 10px 20px; justify-content: space-between; opacity: .9; }
-.footer-legal a { font-weight: 700; }
+.footer-legal a, .footer-legal .link-btn { font-weight: 700; }
+.link-btn { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── WhatsApp flotante ────────────────────── */
 .wa-float {
@@ -399,12 +400,21 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 
 /* ── Cookies ──────────────────────────────── */
 .cookies {
-  position: fixed; left: 16px; right: 88px; bottom: 16px; z-index: 44; max-width: 520px;
+  position: fixed; left: 16px; right: 88px; bottom: 16px; z-index: 44; max-width: 420px;
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
-  box-shadow: var(--shadow-lg); padding: 16px 18px; display: grid; gap: 12px; font-size: 14px;
+  box-shadow: var(--shadow-lg); padding: 18px 20px; display: grid; gap: 10px; font-size: 14px; line-height: 1.55;
+  animation: cookies-in 420ms cubic-bezier(.22, 1, .36, 1) both;
 }
-.cookies-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cookies-titulo { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--heading); }
+.cookies a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; font-weight: 600; }
+.cookies-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
 .cookies .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; }
+@keyframes cookies-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .cookies { animation: none; } }
+.tabla-cookies { width: 100%; border-collapse: collapse; font-size: 15px; margin: 12px 0 24px; }
+.tabla-cookies th, .tabla-cookies td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tabla-cookies th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.tabla-wrap-cookies { overflow-x: auto; }
 
 /* ── Modal (aviso de privacidad) ──────────── */
 .modal {

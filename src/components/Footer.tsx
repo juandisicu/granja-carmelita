@@ -1,3 +1,4 @@
+import { PreferenciasCookies } from './PreferenciasCookies';
 import { CONTACTO_EMAIL } from '@/content/sitio';
 import { INSTAGRAM, whatsappLink } from '@/lib/public';
 import { AvisoLink } from './AvisoLink';
@@ -37,6 +38,8 @@ export function Footer() {
         <div className="footer-legal">
           <span>© {anio} Granja Carmelita</span>
           <AvisoLink>Aviso de privacidad</AvisoLink>
+          <a href="/cookies">Política de cookies</a>
+          <PreferenciasCookies />
         </div>
       </div>
     </footer>
