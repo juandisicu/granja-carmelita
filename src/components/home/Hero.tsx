@@ -1,10 +1,12 @@
 import type { CSSProperties } from 'react';
+import type { ContenidoSitio } from '@/content/sitio';
 import { Foto } from '../Foto';
 
-const LEMA = ['Naturaleza', 'Convivencia', 'Armonía'];
 const retraso = (ms: number) => ({ '--d': ms }) as CSSProperties;
 
-export function Hero() {
+export function Hero({ hero }: { hero: ContenidoSitio['hero'] }) {
+  const LEMA = hero.lema;
+  const palabras = hero.titulo.split(/\s+/).filter(Boolean);
   return (
     <section className="hero" aria-labelledby="hero-titulo">
       <div className="hero-media">
@@ -20,11 +22,12 @@ export function Hero() {
           ))}
         </p>
         <h1 id="hero-titulo">
-          <span className="line" style={retraso(200)}>Granja</span>
-          <span className="line" style={retraso(320)}>Carmelita</span>
-          <span className="line script" style={retraso(440)}>un día en el campo, a tu manera</span>
+          {palabras.map((p, i) => (
+            <span key={i} className="line" style={retraso(200 + i * 120)}>{p}</span>
+          ))}
+          <span className="line script" style={retraso(200 + palabras.length * 120)}>{hero.subtitulo}</span>
         </h1>
-        <p style={retraso(560)}>Desconéctate y aprovecha lo que la naturaleza te puede ofrecer. Eventos, cabaña y camping entre nogales en El Charco, Chihuahua.</p>
+        <p style={retraso(560)}>{hero.texto}</p>
         <div className="hero-ctas" style={retraso(680)}>
           <a href="/reservas" className="btn btn--primary">Ver fechas disponibles</a>
           <a href="#servicios" className="btn btn--light">Conocer los paquetes</a>

@@ -144,30 +144,67 @@ export const TESTIMONIOS_DEMO: TestimonioPublico[] = [
   { id: 3, nombre: '[Nombre del cliente]', texto: '[Reseña real del cliente, con su permiso para publicarla.]', estrellas: 5, origen: 'web' },
 ];
 
-export const NUMEROS = [
-  { valor: '1.3', unidad: 'ha', texto: 'de área entre nogales' },
-  { valor: '50', unidad: 'personas', texto: 'en tu evento con Carmelita Fest' },
-  { valor: '5', unidad: 'paquetes', texto: 'para elegir tu plan' },
-  { valor: '[X]', unidad: 'familias', texto: '[han celebrado con nosotros]' },
+// Textos editables desde /admin/contenido. Esto es el respaldo cuando la
+// sección aún no se ha guardado en la base de datos (o no hay base).
+export type ContenidoSitio = {
+  hero: { lema: string[]; titulo: string; subtitulo: string; texto: string };
+  historia: { etiqueta: string; titulo: string; parrafos: string[]; firma: string; rol: string };
+  numeros: { valor: string; unidad: string; texto: string }[];
+  faq: { p: string; r: string }[];
+  llegada: { direccion: string; rutas: { desde: string; tiempo: string; via: string; referencia: string }[]; notas: string[] };
+};
+
+export const CONTENIDO_DEMO: ContenidoSitio = {
+  hero: {
+    lema: ['Naturaleza', 'Convivencia', 'Armonía'],
+    titulo: 'Granja Carmelita',
+    subtitulo: 'un día en el campo, a tu manera',
+    texto: 'Desconéctate y aprovecha lo que la naturaleza te puede ofrecer. Eventos, cabaña y camping entre nogales en El Charco, Chihuahua.',
+  },
+  historia: {
+    etiqueta: 'desde 2017',
+    titulo: 'Nuestra historia',
+    parrafos: [
+      'Granja Carmelita nació del profundo cariño por la tierra de **Doña Carmen**, matriarca de nuestra familia, y por el pueblo que la vio crecer.',
+      'Inspirados por su amor a este lugar, decidimos construir aquí un pedacito de nuestro hogar y convertirlo en un espacio para compartir, disfrutar de la naturaleza y crear nuevos recuerdos juntos.',
+    ],
+    firma: 'Hugo y Edgar Ortega',
+    rol: 'Fundadores',
+  },
+  numeros: [
+    { valor: '1.3', unidad: 'ha', texto: 'de área entre nogales' },
+    { valor: '50', unidad: 'personas', texto: 'en tu evento con Carmelita Fest' },
+    { valor: '4', unidad: 'paquetes', texto: 'para elegir tu plan' },
+    { valor: '[X]', unidad: 'familias', texto: '[han celebrado con nosotros]' },
+  ],
+  faq: [
+    { p: '¿Cómo aparto mi fecha?', r: 'Revisa el calendario, elige paquete y fecha y envíanos la solicitud por WhatsApp o con el formulario. Nosotros confirmamos contigo y apartamos la fecha.' },
+    { p: '¿Qué debo llevar?', r: '[Comida, bebidas, hielo, carbón… definir con la granja.]' },
+    { p: '¿Se permiten mascotas?', r: '[Definir política de mascotas.]' },
+    { p: '¿Qué pasa si llueve?', r: '[Definir: área techada, cambio de fecha, etc.]' },
+    { p: '¿Cuál es la política de cancelación?', r: '[Definir anticipo y reembolsos.]' },
+    { p: '¿Puedo llegar antes para decorar?', r: '[Definir si hay tiempo de montaje incluido.]' },
+  ],
+  llegada: {
+    direccion: '[Dirección completa], El Charco, Chihuahua',
+    rutas: [
+      { desde: 'Chihuahua (centro)', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
+      { desde: '[Ciudad 2]', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
+      { desde: '[Ciudad 3]', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
+    ],
+    notas: ['[Estacionamiento: sí/no, capacidad]', '[Tipo de camino: pavimento/terracería]', '[Señal de celular]'],
+  },
+};
+
+export type FotoGaleria = { image: string; title: string };
+
+// Respaldo de la galería (editable en /admin/galeria). Por ahora solo las
+// fotos de los paquetes; faltan las fotos de la granja.
+export const GALERIA_DEMO: FotoGaleria[] = [
+  { image: '/paquetes/nogal.webp', title: 'Paquete Nogal' },
+  { image: '/paquetes/bellota.webp', title: 'Paquete Bellota' },
+  { image: '/paquetes/camping.webp', title: 'Camping entre nogales' },
+  { image: '/paquetes/carmelita-fest.webp', title: 'Carmelita Fest' },
 ];
-
-export const FAQ = [
-  { p: '¿Cómo aparto mi fecha?', r: 'Revisa el calendario, elige paquete y fecha y envíanos la solicitud por WhatsApp o con el formulario. Nosotros confirmamos contigo y apartamos la fecha.' },
-  { p: '¿Qué debo llevar?', r: '[Comida, bebidas, hielo, carbón… definir con la granja.]' },
-  { p: '¿Se permiten mascotas?', r: '[Definir política de mascotas.]' },
-  { p: '¿Qué pasa si llueve?', r: '[Definir: área techada, cambio de fecha, etc.]' },
-  { p: '¿Cuál es la política de cancelación?', r: '[Definir anticipo y reembolsos.]' },
-  { p: '¿Puedo llegar antes para decorar?', r: '[Definir si hay tiempo de montaje incluido.]' },
-];
-
-export const DIRECCION = '[Dirección completa], El Charco, Chihuahua';
-
-export const RUTAS = [
-  { desde: 'Chihuahua (centro)', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
-  { desde: '[Ciudad 2]', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
-  { desde: '[Ciudad 3]', tiempo: '[X min]', via: '[Carretera]', referencia: '[Referencia visible en el camino]' },
-];
-
-export const NOTAS_LLEGADA = ['[Estacionamiento: sí/no, capacidad]', '[Tipo de camino: pavimento/terracería]', '[Señal de celular]'];
 
 export const CONTACTO_EMAIL = 'granjacarmelitachco@gmail.com';

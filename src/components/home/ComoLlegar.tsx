@@ -1,4 +1,4 @@
-import { DIRECCION, NOTAS_LLEGADA, RUTAS } from '@/content/sitio';
+import type { ContenidoSitio } from '@/content/sitio';
 import { CopyButton } from '../CopyButton';
 import { MapEmbed } from '../MapEmbed';
 
@@ -11,7 +11,8 @@ const embed = `https://www.google.com/maps?q=${encodeURIComponent(destino)}&z=14
 const gmaps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}`;
 const waze = LAT && LNG ? `https://waze.com/ul?ll=${LAT},${LNG}&navigate=yes` : `https://waze.com/ul?q=${encodeURIComponent(destino)}&navigate=yes`;
 
-export function ComoLlegar() {
+export function ComoLlegar({ llegada }: { llegada: ContenidoSitio['llegada'] }) {
+  const { direccion: DIRECCION, rutas: RUTAS, notas: NOTAS_LLEGADA } = llegada;
   return (
     <section id="como-llegar" className="section section--alt" aria-labelledby="llegar-titulo">
       <div className="wrap">
@@ -26,8 +27,8 @@ export function ComoLlegar() {
         <div className="route">
           <div data-reveal="right"><MapEmbed src={embed} /></div>
           <div className="routes" data-reveal="left">
-            {RUTAS.map((r) => (
-              <div key={r.desde} className="route-card">
+            {RUTAS.map((r, i) => (
+              <div key={i} className="route-card">
                 <strong>Desde {r.desde}</strong>
                 <span>{r.tiempo} · {r.via}</span>
                 <span>{r.referencia}</span>
@@ -38,7 +39,7 @@ export function ComoLlegar() {
               <a className="btn btn--ghost" href={waze} target="_blank" rel="noopener noreferrer">Waze</a>
             </div>
             <ul className="notes">
-              {NOTAS_LLEGADA.map((n) => <li key={n}>· {n}</li>)}
+              {NOTAS_LLEGADA.map((n, i) => <li key={i}>· {n}</li>)}
             </ul>
           </div>
         </div>

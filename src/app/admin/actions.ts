@@ -1,10 +1,13 @@
 'use server';
 
 import bcrypt from 'bcryptjs';
+import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import type { Prisma } from '@/generated/prisma/client';
 import { cerrarSesion, crearSesion, requireAdmin } from '@/lib/auth';
+import { SECCIONES, type Seccion } from '@/lib/contenido';
 import { getServicios } from '@/lib/data';
 import { db } from '@/lib/db';
 import { puedeApartar } from '@/lib/disponibilidad';
@@ -322,4 +325,88 @@ export async function cambiarEstadoArco(form: FormData) {
     data: { estado, fechaRespuesta: estado === 'respondida' ? new Date() : null },
   });
   redirect('/admin/arco');
+}
+
+/* ── Contenido del sitio ──────────────────── */
+
+const separar = (linea: string) => linea.split('|').map((c) => c.trim());
+// Bloques separados por una línea en blanco.
+const bloques = (v: FormDataEntryValue | null) =>
+  String(v ?? '').replace(/\r/g, '').split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+const campo = (form: FormData, nombre: string, max: number) => String(form.get(nombre) ?? '').trim().slice(0, max);
+
+function leerSeccion(seccion: Seccion, form: FormData): { valor?: unknown; error?: string } {
+  switch (seccion) {
+    case 'hero': {
+      const lema = String(form.get('lema') ?? '').split(',').map((l) => l.trim()).filter(Boolean).slice(0, 5);
+      const valor = { lema, titulo: campo(form, 'titulo', 60), subtitulo: campo(form, 'subtitulo', 120), texto: campo(form, 'texto', 400) };
+      if (!valor.titulo) return { error: 'El título no puede ir vacío.' };
+      return { valor };
+    }
+    case 'historia': {
+      const parrafos = bloques(form.get('parrafos')).map((p) => p.replace(/\s*\n\s*/g, ' ').slice(0, 1200)).slice(0, 8);
+      if (!parrafos.length) return { error: 'Escribe al menos un párrafo.' };
+      return { valor: { etiqueta: campo(form, 'etiqueta', 60), titulo: campo(form, 'titulo', 80), parrafos, firma: campo(form, 'firma', 120), rol: campo(form, 'rol', 80) } };
+    }
+    case 'numeros': {
+      const numeros = lineas(form.get('numeros')).slice(0, 8).map(separar);
+      if (numeros.some((n) => n.length !== 3)) return { error: 'Cada línea debe tener 3 partes: valor | unidad | texto.' };
+      return { valor: numeros.map(([valor, unidad, texto]) => ({ valor: valor.slice(0, 12), unidad: unidad.slice(0, 30), texto: texto.slice(0, 120) })) };
+    }
+    case 'faq': {
+      const faq = bloques(form.get('faq')).slice(0, 30).map((b) => {
+        const [p, ...r] = b.split('\n');
+        return { p: p.trim().slice(0, 200), r: r.join(' ').trim().slice(0, 1500) };
+      });
+      if (faq.some((f) => !f.r)) return { error: 'Cada pregunta necesita su respuesta en la línea de abajo.' };
+      return { valor: faq };
+    }
+    case 'llegada': {
+      const rutas = lineas(form.get('rutas')).slice(0, 6).map(separar);
+      if (rutas.some((r) => r.length !== 4)) return { error: 'Cada ruta debe tener 4 partes: desde | tiempo | vía | referencia.' };
+      return {
+        valor: {
+          direccion: campo(form, 'direccion', 200),
+          rutas: rutas.map(([desde, tiempo, via, referencia]) => ({ desde, tiempo, via, referencia })),
+          notas: lineas(form.get('notas')).slice(0, 8).map((n) => n.slice(0, 160)),
+        },
+      };
+    }
+  }
+}
+
+export async function guardarContenido(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const seccion = z.enum(SECCIONES).safeParse(form.get('seccion'));
+  if (!seccion.success) return { error: 'Sección no válida.' };
+  const { valor, error } = leerSeccion(seccion.data, form);
+  if (error) return { error };
+  const json = valor as Prisma.InputJsonValue;
+  await db().contenido.upsert({ where: { clave: seccion.data }, create: { clave: seccion.data, valor: json }, update: { valor: json } });
+  revalidatePath('/');
+  return { ok: 'Guardado. Ya se ve en el sitio.' };
+}
+
+export async function restaurarContenido(form: FormData) {
+  await requireAdmin();
+  const seccion = z.enum(SECCIONES).parse(form.get('seccion'));
+  await db().contenido.deleteMany({ where: { clave: seccion } });
+  revalidatePath('/');
+  redirect('/admin/contenido?restaurado=' + seccion);
+}
+
+/* ── Galería ──────────────────────────────── */
+
+export async function guardarGaleria(_: EstadoForm, form: FormData): Promise<EstadoForm> {
+  await requireAdmin();
+  const fotos = lineas(form.get('fotos')).slice(0, 60).map(separar);
+  for (const [url] of fotos) {
+    if (!urlImagen.safeParse(url).success) return { error: `“${url}” no es una URL (https://…) ni una ruta (/galeria/…).` };
+  }
+  await db().$transaction([
+    db().galeria.deleteMany(),
+    db().galeria.createMany({ data: fotos.map(([url, alt = ''], orden) => ({ url, alt: alt.slice(0, 200), orden })) }),
+  ]);
+  revalidatePath('/');
+  return { ok: fotos.length ? `Galería guardada (${fotos.length} fotos).` : 'Galería vacía: el sitio muestra las fotos de respaldo.' };
 }

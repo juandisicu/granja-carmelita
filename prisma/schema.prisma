@@ -237,3 +237,14 @@ model Galeria {
 
   @@map("galeria")
 }
+
+// Textos editables del sitio (hero, historia, números, FAQ, cómo llegar).
+// Una fila por sección; valor = JSON con la forma de ContenidoSitio[clave].
+// Sin fila, el sitio usa CONTENIDO_DEMO (src/content/sitio.ts).
+model Contenido {
+  clave     String   @id @db.VarChar(40)
+  valor     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("contenido")
+}
