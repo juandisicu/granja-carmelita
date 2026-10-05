@@ -18,11 +18,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: seguridad },
-      // Fotos de /public: 7 días en caché y se revalidan en segundo plano.
+      // Fotos y videos de /public: 7 días en caché y se revalidan en segundo plano.
       // (Si se reemplaza una foto con el mismo nombre, tarda hasta 7 días en verse:
       // mejor subirla con otro nombre.)
       {
-        source: '/:dir(paquetes|galeria)/:file*',
+        source: '/:dir(paquetes|galeria|video)/:file*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
       },
       // Panel y API: nunca en caché compartida.

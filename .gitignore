@@ -25,6 +25,9 @@ TIPOGRAFIA_Y_ANIMACIONES.md
 *_DEMO.html
 *_PROTOTIPO.html
 *_BORRADOR.md
+# Material crudo del cliente (fotos y videos originales, ~30 MB).
+# Las versiones optimizadas viven en public/galeria y public/video.
+public/fotos granja/
 
 # ── 3. DEPENDENCIAS ──────────────────────────
 node_modules/
