@@ -197,6 +197,14 @@ export const CONTENIDO_DEMO: ContenidoSitio = {
 };
 
 export type FotoGaleria = { image: string; title: string };
+export type VideoGaleria = { src: string; poster: string; titulo: string; descripcion: string };
+
+// Pestaña “Videos” de la galería (archivos optimizados en public/video).
+export const VIDEOS_GALERIA: VideoGaleria[] = [
+  { src: '/video/palapa-asador.mp4', poster: '/video/palapa-asador.webp', titulo: 'La palapa', descripcion: 'Mesas, asador y sombra de nogal para tu reunión.' },
+  { src: '/video/hero-cuatrimoto.mp4', poster: '/video/hero-cuatrimoto.webp', titulo: 'Paseo en cuatrimoto', descripcion: 'Recorre la granja entre los nogales.' },
+  { src: '/video/llegada.mp4', poster: '/video/llegada.webp', titulo: 'La llegada', descripcion: 'Estacionas dentro de la granja, entre los árboles.' },
+];
 
 // Respaldo de la galería (editable en /admin/galeria): cuadros de los videos
 // de la granja y fotos de la familia, intercalados.
