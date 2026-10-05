@@ -58,8 +58,18 @@
   transform-style: preserve-3d;
 }
 
-a.drift-wall__tile {
+a.drift-wall__tile,
+.drift-wall__tile[data-uid] {
   cursor: pointer;
+}
+
+button.drift-wall__tile {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
 }
 
 .drift-wall__inner {
