@@ -27,6 +27,8 @@ Todo quedó en la rama `dev`, un commit por cambio, sin subir a GitHub. Cada cam
 | 10 | `9eec2c6` | Auditoría tipo Postman + colección importable | [AUDITORIA_API.md](AUDITORIA_API.md), `docs/postman/` |
 | 11 | `1b9beb8` | **Se quitó** el grano de película (#4): ensuciaba la vista | — |
 | 12 | `f915cb8` | Videos y fotos reales de la granja | Portada, Nuestra historia, Galería, Cómo llegar |
+| 13 | `c5d654c` | Galería en pestañas **Fotos / Videos** | Galería |
+| 14 | `f8046dc` | Visor de fotos: tocar una foto pausa el muro y la abre en grande; botón “Pausar movimiento” | Galería → pestaña Fotos |
 
 ### 1. Panel de contenido y galería
 
@@ -122,7 +124,9 @@ Antes de empezar, `git status` debe salir limpio. Después de revertir, corre `n
 
 | Para quitar… | Comando |
 | --- | --- |
-| Videos y fotos de la granja | `git revert --no-edit f915cb8` |
+| Visor de fotos y botón de pausa | `git revert --no-edit f8046dc` |
+| Pestañas Fotos / Videos (quitar antes el visor) | `git revert --no-edit f8046dc c5d654c` |
+| Videos y fotos de la granja | (quitar antes visor y pestañas: `git revert --no-edit f8046dc c5d654c f915cb8`) |
 | Grano de película | Ya se quitó (`1b9beb8`) |
 | Luz en reseñas | `git revert --no-edit a8a7a10` |
 | Destello en fotos de paquetes | `git revert --no-edit fbef78f` |
@@ -133,7 +137,7 @@ Antes de empezar, `git status` debe salir limpio. Después de revertir, corre `n
 | Variables de entorno | `git revert --no-edit 7aa57b7` |
 | Popup y página de cookies | `git revert --no-edit 7aa57b7 62595f4` |
 | Panel de contenido y galería | `git revert --no-edit 7aa57b7 87665f5` |
-| **Todo lo de esta noche** | `git revert --no-edit f915cb8 9eec2c6 361ef78 fcdbd34 384ddf1 fbef78f a8a7a10 7aa57b7 62595f4 87665f5` (el grano ya está quitado) |
+| **Todo lo de esta noche** | `git revert --no-edit f8046dc c5d654c f915cb8 9eec2c6 361ef78 fcdbd34 384ddf1 fbef78f a8a7a10 7aa57b7 62595f4 87665f5` (el grano ya está quitado) |
 
 Cookies y panel de contenido se revierten **junto con** `7aa57b7`, porque ese commit tocó después los mismos archivos. Si se revierten solos, Git marca conflicto. Probé cada comando de la tabla en una copia aparte del proyecto y ninguno da conflicto.
 
