@@ -1,17 +1,14 @@
 import { INSTAGRAM } from '@/lib/public';
-import { Foto } from '../Foto';
+import DriftWall, { type DriftItem } from '../DriftWall';
 import { Instagram } from '../icons';
 
-// Placeholders hasta recibir las fotos. El feed en vivo de Instagram requiere
-// conectar la API de Instagram (cuenta de empresa + token): pendiente.
-const FOTOS = [
-  { etiqueta: 'Casa blanca', clase: 'tall' },
-  { etiqueta: 'Nogales', clase: '' },
-  { etiqueta: 'Caballos', clase: '' },
-  { etiqueta: 'Reunión familiar', clase: 'wide' },
-  { etiqueta: 'Atardecer', clase: 'tall' },
-  { etiqueta: 'Asador', clase: '' },
-  { etiqueta: 'Toma aérea', clase: 'wide' },
+// Por ahora solo las fotos de los paquetes; sumar aquí las fotos de la granja
+// en cuanto el cliente las mande (public/galeria/…).
+const FOTOS: DriftItem[] = [
+  { image: '/paquetes/nogal.webp', title: 'Paquete Nogal' },
+  { image: '/paquetes/bellota.webp', title: 'Paquete Bellota' },
+  { image: '/paquetes/camping.webp', title: 'Camping entre nogales' },
+  { image: '/paquetes/carmelita-fest.webp', title: 'Carmelita Fest' },
 ];
 
 export function Galeria() {
@@ -22,11 +19,11 @@ export function Galeria() {
           <span className="script">así se vive</span>
           <h2 id="galeria-titulo">Galería</h2>
         </header>
-        <div className="gallery">
-          {FOTOS.map((f, i) => (
-            <div key={f.etiqueta} className={f.clase} data-reveal="down" style={{ '--i': i % 4, display: 'grid' } as React.CSSProperties}><Foto etiqueta={f.etiqueta} alt2={i % 3 === 1} /></div>
-          ))}
-        </div>
+      </div>
+      <div className="gallery-wall" data-reveal>
+        <DriftWall items={FOTOS} dim={0.8} ariaLabel="Fotos de Granja Carmelita" />
+      </div>
+      <div className="wrap">
         <div className="gallery-cta">
           <p className="lead">Más fotos y videos de cada reunión en nuestro Instagram.</p>
           <a className="btn btn--primary" href={`https://www.instagram.com/${INSTAGRAM}/`} target="_blank" rel="noopener noreferrer">

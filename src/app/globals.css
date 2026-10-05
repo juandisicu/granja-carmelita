@@ -277,11 +277,8 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .stat p { color: var(--on-section); font-size: 15px; }
 
 /* ── Galería ──────────────────────────────── */
-.gallery { display: grid; grid-auto-flow: dense; gap: 10px; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
-@media (min-width: 720px) { .gallery { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 14px; } }
-.gallery .ph { border-radius: var(--radius-sm); }
-.gallery .tall { grid-row: span 2; }
-.gallery .wide { grid-column: span 2; }
+.gallery-wall { height: 440px; }
+@media (min-width: 720px) { .gallery-wall { height: 600px; } }
 .gallery-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
 
 /* ── Testimonios ──────────────────────────── */
@@ -477,11 +474,8 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
   .hero-media .ph, .hero-media img { animation: ken-burns 20s linear infinite alternate; transform-origin: 50% 40%; }
 
   /* Hovers: las fotos se acercan dentro de su marco, las reseñas suben. */
-  .service .ph, .gallery .ph { transition: transform 600ms ease; }
-  .service:hover .ph, .gallery > div:hover .ph { transform: scale(1.05); }
-  .gallery > div { overflow: hidden; border-radius: var(--radius-sm); }
-  .gallery > div .ph::after { content: ''; position: absolute; inset: 0; background: var(--primary); opacity: 0; transition: opacity 600ms ease; }
-  .gallery > div:hover .ph::after { opacity: .25; }
+  .service .ph { transition: transform 600ms ease; }
+  .service:hover .ph { transform: scale(1.05); }
   .review { transition: transform 300ms ease, box-shadow 300ms ease; }
   .review:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
   .wa-float { transition: transform 200ms ease-in-out; }
