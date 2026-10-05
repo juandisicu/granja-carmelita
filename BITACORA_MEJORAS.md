@@ -25,6 +25,8 @@ Todo quedó en la rama `dev`, un commit por cambio, sin subir a GitHub. Cada cam
 | 8 | `fcdbd34` | Headers de seguridad y caché, `robots.txt` y `sitemap.xml` | `/robots.txt`, `/sitemap.xml` |
 | 9 | `361ef78` | 3 correcciones de seguridad que encontró la auditoría | Ver [AUDITORIA_API.md](AUDITORIA_API.md) |
 | 10 | `9eec2c6` | Auditoría tipo Postman + colección importable | [AUDITORIA_API.md](AUDITORIA_API.md), `docs/postman/` |
+| 11 | `1b9beb8` | **Se quitó** el grano de película (#4): ensuciaba la vista | — |
+| 12 | `f915cb8` | Videos y fotos reales de la granja | Portada, Nuestra historia, Galería, Cómo llegar |
 
 ### 1. Panel de contenido y galería
 
@@ -97,13 +99,31 @@ Corrí 39 pruebas tipo Postman contra todos los endpoints y las 39 pasan. Encont
 
 Detalle completo, encabezados y recomendaciones en [AUDITORIA_API.md](AUDITORIA_API.md). La colección para importar en Postman está en `docs/postman/`.
 
+### 12. Videos y fotos de la granja
+
+| Material | Dónde quedó |
+| --- | --- |
+| Video del cuatrimoto entre nogales (16 s en bucle) | **Fondo de la portada**: es lo primero que se ve |
+| Video de la palapa con la familia (13 s) | **Primer elemento de la Galería**, en grande, con texto encima |
+| Video de la llegada (16 s) | **Cómo llegar**, junto a las rutas |
+| Retrato de la señora con collar de perlas | **Nuestra historia**, en el lugar que esperaba la foto de Doña Carmen |
+| 3 fotos antiguas de la familia + 7 cuadros fijos de los videos | **Muro animado de la Galería** (reemplazan los flyers de los paquetes) |
+
+- Los videos pasaron de 30 MB a unos 7 MB en total: sin audio, H.264 y una versión de 1.2 MB para celular en la portada.
+- Mientras carga el video, primero se ve una imagen fija liviana.
+- Si el visitante tiene activado “reducir movimiento” o “ahorro de datos”, no se descarga ningún video.
+- Los videos se pausan cuando salen de pantalla.
+- La carpeta original `public/fotos granja/` (30 MB) quedó fuera de git; las versiones optimizadas están en `public/video/` y `public/galeria/`.
+- El logo (`logo-granja-carmelita.webp`) todavía no se usa.
+
 ## Cómo revertir
 
 Antes de empezar, `git status` debe salir limpio. Después de revertir, corre `npx tsc --noEmit` y `npm run dev` para revisar.
 
 | Para quitar… | Comando |
 | --- | --- |
-| Grano de película | `git revert --no-edit 88f65f6` |
+| Videos y fotos de la granja | `git revert --no-edit f915cb8` |
+| Grano de película | Ya se quitó (`1b9beb8`) |
 | Luz en reseñas | `git revert --no-edit a8a7a10` |
 | Destello en fotos de paquetes | `git revert --no-edit fbef78f` |
 | Borde con destello en el botón | `git revert --no-edit 384ddf1` |
@@ -113,7 +133,7 @@ Antes de empezar, `git status` debe salir limpio. Después de revertir, corre `n
 | Variables de entorno | `git revert --no-edit 7aa57b7` |
 | Popup y página de cookies | `git revert --no-edit 7aa57b7 62595f4` |
 | Panel de contenido y galería | `git revert --no-edit 7aa57b7 87665f5` |
-| **Todo lo de esta noche** | `git revert --no-edit 9eec2c6 361ef78 fcdbd34 384ddf1 fbef78f a8a7a10 88f65f6 7aa57b7 62595f4 87665f5` |
+| **Todo lo de esta noche** | `git revert --no-edit f915cb8 9eec2c6 361ef78 fcdbd34 384ddf1 fbef78f a8a7a10 7aa57b7 62595f4 87665f5` (el grano ya está quitado) |
 
 Cookies y panel de contenido se revierten **junto con** `7aa57b7`, porque ese commit tocó después los mismos archivos. Si se revierten solos, Git marca conflicto. Probé cada comando de la tabla en una copia aparte del proyecto y ninguno da conflicto.
 
