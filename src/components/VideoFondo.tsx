@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 // Video decorativo en bucle (sin sonido). Se muestra primero el poster, que es
 // liviano; el video solo se descarga si el visitante no pidió “reducir
-// movimiento” ni “ahorro de datos”, y se pausa cuando sale de pantalla.
+// movimiento” ni “ahorro de datos”, y empieza a bajar hasta que aparece en
+// pantalla (play() lo pide); se pausa cuando sale.
 export function VideoFondo({
   src,
   srcMovil,
@@ -48,8 +49,7 @@ export function VideoFondo({
       muted
       loop
       playsInline
-      autoPlay={cargar}
-      preload={cargar ? 'auto' : 'none'}
+      preload="none"
       aria-label={etiqueta}
       aria-hidden={etiqueta ? undefined : true}
     >
