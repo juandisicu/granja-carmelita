@@ -146,3 +146,18 @@ Cookies y panel de contenido se revierten **junto con** `7aa57b7`, porque ese co
 Al revertir el panel de contenido, la tabla `contenido` se queda en la base de datos sin usarse. No estorba, y se puede borrar con `DROP TABLE contenido;`.
 
 Para volver a poner algo que revertiste, revierte el commit del revert (su hash sale en `git log --oneline`). Los cambios anteriores (DriftWall y PeekRating) siguen documentados en [COMO_REVERTIR.md](COMO_REVERTIR.md).
+
+## Auditoría “vibecoded” (rama `fix/diseno-auditoria`, commit `a0df0cc`)
+
+De [AUDITORIA_VIBECODED.md](AUDITORIA_VIBECODED.md) se aplicó solo lo que pediste. Componentes, animaciones e itálicas no se tocaron.
+
+| Cambio | Antes | Ahora |
+| --- | --- | --- |
+| Tipografía | Fraunces + Inter | **Young Serif** (títulos, aire de letrero antiguo) + **Work Sans** (texto). Young Serif no tiene itálica: las frases que iban en itálica ahora van rectas. |
+| Modo oscuro | Bordes 1.3:1 y líneas 2.9:1 (casi invisibles) | Bordes `#7D6772` (3.3:1) y líneas `#6E8C76` (4:1 o más) |
+| Botón “Conocer los paquetes” | Vidrio esmerilado (blur) | Contorno blanco sólido; al pasar el mouse se rellena de blanco |
+| Espaciado | 17 valores distintos | Escala `--sp-4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 96 / 128` en todos los rellenos, márgenes y separaciones; sin márgenes escritos directo en los componentes del sitio |
+| Contacto | Tres cajas iguales con ícono | Bloque vino con el botón de WhatsApp (el canal principal) y una lista de texto con Instagram, correo y ubicación |
+
+Para verlo: `git switch fix/diseno-auditoria` y `npm run dev`. Para pasarlo a `dev`: `git switch dev` y `git merge fix/diseno-auditoria`. Si no te gusta, basta con no unir la rama; `dev` sigue como estaba.
+
