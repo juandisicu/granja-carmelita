@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ServicioPublico } from '@/content/sitio';
 import { chipsDe, numeroPaquete } from '@/lib/servicios';
 import GlareHover from '../GlareHover';
+import { LogoServicio, tieneLogo } from '../LogoServicio';
 import { ChevronLeft, ChevronRight } from '../icons';
 
 // Slider de servicios (SLIDER_SERVICIOS_PROTOTIPO.html): un paquete por slide,
@@ -70,7 +71,9 @@ export function ServiciosSlider({ paquetes }: { paquetes: ServicioPublico[] }) {
                   <h3 className="slide-name">{s.nombre}</h3>
                 </div>
                 <div className="slide-img">
-                  {s.imagenUrl || s.animalImg ? (
+                  {tieneLogo(s.slug) ? (
+                    <LogoServicio slug={s.slug} nombre={s.nombre} className="slide-logo" />
+                  ) : s.imagenUrl || s.animalImg ? (
                     <GlareHover>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={(s.imagenUrl ?? s.animalImg)!} alt={`${s.nombre}: ilustración y qué incluye`} loading={i === 0 ? 'eager' : 'lazy'} />

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480"><style>.l{fill:none;stroke:#3F6B4E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.f{fill:#3F6B4E}text{fill:#3F6B4E;font:600 13px Georgia,serif;letter-spacing:3.2px}</style>
+  <defs>
+    <path id="top" d="M30 120 A90 90 0 0 1 210 120" />
+    <path id="bot" d="M18 120 A102 102 0 0 0 222 120" />
+  </defs>
+  <circle class="l" cx="120" cy="120" r="112" />
+  <circle class="l" cx="120" cy="120" r="80" stroke-width="1.4" />
+  <text><textPath href="#top" startOffset="50%" text-anchor="middle">GRANJA CARMELITA</textPath></text>
+  <text><textPath href="#bot" startOffset="50%" text-anchor="middle">CARMELITA FEST</textPath></text>
+  <circle class="f" cx="16" cy="120" r="2.4" /><circle class="f" cx="224" cy="120" r="2.4" />
+  <g transform="translate(120 128) scale(0.8) translate(-120 -128)">
+  <!-- papel picado -->
+  <path class="l" d="M66 70 Q 120 90 174 70" stroke-width="1.6" />
+  <path class="l" d="M80 75 v 12 l 6 -4 l 6 4 v -9 M110 81 v 12 l 6 -4 l 6 4 v -12 M140 79 v 12 l 6 -4 l 6 4 v -15" stroke-width="1.6" />
+  <!-- cola -->
+  <path class="l" d="M136 172 C 168 170 186 146 182 120 C 178 98 160 90 148 98 C 138 106 142 120 154 120 C 162 120 164 112 160 108" />
+  <path class="l" d="M144 160 C 164 156 174 138 170 122" stroke-width="1.5" />
+  <!-- cuerpo -->
+  <path class="l" d="M102 176 C 94 160 96 140 108 132 C 120 124 136 130 140 146 C 144 160 140 170 134 176 Z" />
+  <!-- cabeza -->
+  <path class="l" d="M110 134 C 116 124 116 110 106 104 C 98 100 88 104 84 110 C 80 116 80 120 86 122 C 92 124 98 126 104 132" />
+  <path class="l" d="M100 104 L 104 90 L 110 106" />
+  <circle class="f" cx="96" cy="112" r="2.3" />
+  <circle class="f" cx="83" cy="117" r="2" />
+  <!-- bellota entre las patas -->
+  <path class="l" d="M102 142 c -6 0 -8 6 -6 11 c 2 5 5 7 6 7 c 1 0 4 -2 6 -7 c 2 -5 0 -11 -6 -11 Z" />
+  <path class="l" d="M95 144 c 2 -5 12 -5 14 0" />
+  <path class="l" d="M110 138 C 116 142 116 150 110 154" stroke-width="2" />
+  <path class="l" d="M64 180 H 182" stroke-width="1.6" />
+</g>
+</svg>

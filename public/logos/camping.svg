@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480"><style>.l{fill:none;stroke:#3F6B4E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.f{fill:#3F6B4E}text{fill:#3F6B4E;font:600 13px Georgia,serif;letter-spacing:3.2px}</style>
+  <defs>
+    <path id="top" d="M30 120 A90 90 0 0 1 210 120" />
+    <path id="bot" d="M18 120 A102 102 0 0 0 222 120" />
+  </defs>
+  <circle class="l" cx="120" cy="120" r="112" />
+  <circle class="l" cx="120" cy="120" r="80" stroke-width="1.4" />
+  <text><textPath href="#top" startOffset="50%" text-anchor="middle">GRANJA CARMELITA</textPath></text>
+  <text><textPath href="#bot" startOffset="50%" text-anchor="middle">PAQUETE CAMPING</textPath></text>
+  <circle class="f" cx="16" cy="120" r="2.4" /><circle class="f" cx="224" cy="120" r="2.4" />
+  <g transform="translate(120 128) scale(0.8) translate(-120 -128)">
+  <!-- luna y estrellas -->
+  <path class="l" d="M76 62 a14 14 0 1 0 16 18 a11 11 0 1 1 -16 -18 Z" />
+  <path class="l" d="M162 64 v 8 M158 68 h 8 M172 84 v 6 M169 87 h 6" stroke-width="1.6" />
+  <!-- cuerpo -->
+  <path class="l" d="M120 78 C 146 78 158 102 156 132 C 154 160 140 174 120 174 C 100 174 86 160 84 132 C 82 102 94 78 120 78 Z" />
+  <path class="l" d="M98 86 L 92 70 L 108 80 M142 86 L 148 70 L 132 80" />
+  <circle class="l" cx="106" cy="108" r="13" />
+  <circle class="l" cx="134" cy="108" r="13" />
+  <circle class="f" cx="106" cy="108" r="4.5" />
+  <circle class="f" cx="134" cy="108" r="4.5" />
+  <path class="l" d="M116 120 L 120 130 L 124 120 Z" />
+  <path class="l" d="M106 142 q 4 5 8 0 M118 142 q 4 5 8 0 M130 142 q 4 5 8 0 M112 154 q 4 5 8 0 M124 154 q 4 5 8 0" stroke-width="1.8" />
+  <path class="l" d="M88 124 C 94 144 98 160 106 172 M152 124 C 146 144 142 160 134 172" />
+  <!-- rama -->
+  <path class="l" d="M60 176 C 100 172 140 172 184 178" />
+  <path class="l" d="M74 175 c -6 -8 -16 -8 -20 -4 c 6 6 14 6 20 4 Z M172 177 c 6 -8 16 -8 20 -2 c -6 6 -14 6 -20 2 Z" />
+  <path class="l" d="M112 172 v 6 M116 172 v 6 M124 172 v 6 M128 172 v 6" stroke-width="1.6" />
+</g>
+</svg>
