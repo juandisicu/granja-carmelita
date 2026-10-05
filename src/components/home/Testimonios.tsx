@@ -1,5 +1,5 @@
 import type { TestimonioPublico } from '@/content/sitio';
-import { Star } from '../icons';
+import PeekRating from '../PeekRating';
 import { TestimonioForm } from '../TestimonioForm';
 
 const ORIGEN = { google: 'Google', instagram: 'Instagram', web: 'Sitio web' };
@@ -15,9 +15,7 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
         <div className="reviews">
           {testimonios.map((t, i) => (
             <figure key={t.id} className="review" data-reveal style={{ '--i': i } as React.CSSProperties}>
-              <div className="stars" aria-label={`${t.estrellas} de 5 estrellas`}>
-                {Array.from({ length: t.estrellas }, (_, i) => <Star key={i} />)}
-              </div>
+              <PeekRating value={t.estrellas} readOnly size={20} lift={0} />
               <blockquote>“{t.texto}”</blockquote>
               <footer>
                 <strong>{t.nombre}</strong>

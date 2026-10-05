@@ -1,10 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { AvisoLink } from './AvisoLink';
+import PeekRating from './PeekRating';
 import { useEnvio } from './useEnvio';
 
 export function TestimonioForm() {
   const { estado, enviar, error } = useEnvio('/api/testimonios');
+  const [estrellas, setEstrellas] = useState(5);
 
   if (estado.tipo === 'ok') {
     return <p className="form-msg form-msg--ok" role="status">¡Gracias! Publicaremos tu reseña en cuanto la revisemos.</p>;
@@ -20,7 +23,7 @@ export function TestimonioForm() {
         enviar({
           nombre: f.get('nombre'),
           texto: f.get('texto'),
-          estrellas: f.get('estrellas'),
+          estrellas,
           autorizaPublicar: f.get('autorizaPublicar') === 'on',
           aceptaAviso: f.get('aceptaAviso') === 'on',
           empresa: f.get('empresa'),
@@ -34,10 +37,15 @@ export function TestimonioForm() {
           {error('nombre') && <span className="hint">{error('nombre')}</span>}
         </div>
         <div className="field">
-          <label htmlFor="tes-estrellas">Calificación</label>
-          <select id="tes-estrellas" name="estrellas" defaultValue="5">
-            {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>)}
-          </select>
+          <span className="label" id="tes-estrellas">Calificación</span>
+          <PeekRating
+            value={estrellas}
+            onChange={setEstrellas}
+            labels={['Mala', 'Regular', 'Buena', 'Muy buena', 'Excelente']}
+            size={30}
+            allowClear={false}
+            ariaLabel="Calificación"
+          />
         </div>
       </div>
       <div className="field">
