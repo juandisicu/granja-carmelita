@@ -15,6 +15,21 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: { formats: ['image/avif', 'image/webp'] },
+  // Si el proxy del hosting avisa que la visita llegó por http, se manda a la
+  // misma dirección con https (301). En local no hay proxy y no aplica.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          { type: 'header', key: 'x-forwarded-proto', value: 'http' },
+          { type: 'host', value: '(?<host>.+)' },
+        ],
+        destination: 'https://:host/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: seguridad },
