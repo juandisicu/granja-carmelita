@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Emblem } from '@/components/icons';
+import { LogoGranja } from '@/components/LogoGranja';
 import { requireAdmin } from '@/lib/auth';
 import { logout } from '../actions';
 import { AdminNav } from './AdminNav';
@@ -14,7 +14,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     <div className="adm">
       <header className="adm-top">
         <div className="wrap">
-          <a href="/admin" className="brand"><Emblem className="brand-mark" /><span className="brand-name">Panel</span></a>
+          <a href="/admin" className="brand"><LogoGranja /><span className="brand-name">Panel</span></a>
           <AdminNav />
           <div className="adm-user">
             <span>{sesion.nombre}</span>

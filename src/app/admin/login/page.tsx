@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Emblem } from '@/components/icons';
+import { LogoGranja } from '@/components/LogoGranja';
 import { hasDatabase } from '@/lib/env';
 import { login } from '../actions';
 import { FormAccion } from '../FormAccion';
@@ -13,7 +13,7 @@ export default function LoginPage() {
     <main className="login">
       <div className="panel">
         <div className="brand" style={{ color: 'var(--heading)' }}>
-          <Emblem className="brand-mark" />
+          <LogoGranja />
           <span className="brand-name">Panel Carmelita</span>
         </div>
         {hasDatabase() ? (
