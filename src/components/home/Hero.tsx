@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { ContenidoSitio } from '@/content/sitio';
 import { Foto } from '../Foto';
+import StarBorder from '../StarBorder';
 
 const retraso = (ms: number) => ({ '--d': ms }) as CSSProperties;
 
@@ -29,7 +30,7 @@ export function Hero({ hero }: { hero: ContenidoSitio['hero'] }) {
         </h1>
         <p style={retraso(560)}>{hero.texto}</p>
         <div className="hero-ctas" style={retraso(680)}>
-          <a href="/reservas" className="btn btn--primary">Ver fechas disponibles</a>
+          <StarBorder href="/reservas">Ver fechas disponibles</StarBorder>
           <a href="#servicios" className="btn btn--light">Conocer los paquetes</a>
         </div>
       </div>
