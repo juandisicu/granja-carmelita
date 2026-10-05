@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ServicioPublico } from '@/content/sitio';
 import { chipsDe, numeroPaquete } from '@/lib/servicios';
+import GlareHover from '../GlareHover';
 import { ChevronLeft, ChevronRight } from '../icons';
 
 // Slider de servicios (SLIDER_SERVICIOS_PROTOTIPO.html): un paquete por slide,
@@ -70,8 +71,10 @@ export function ServiciosSlider({ paquetes }: { paquetes: ServicioPublico[] }) {
                 </div>
                 <div className="slide-img">
                   {s.imagenUrl || s.animalImg ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={(s.imagenUrl ?? s.animalImg)!} alt={`${s.nombre}: ilustración y qué incluye`} loading={i === 0 ? 'eager' : 'lazy'} />
+                    <GlareHover>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={(s.imagenUrl ?? s.animalImg)!} alt={`${s.nombre}: ilustración y qué incluye`} loading={i === 0 ? 'eager' : 'lazy'} />
+                    </GlareHover>
                   ) : (
                     <div className="slide-blob" role="img" aria-label={`Espacio para ilustración: ${s.animal ?? s.nombre}`}>
                       Ilustración {s.animal?.toLowerCase() ?? s.nombre}
