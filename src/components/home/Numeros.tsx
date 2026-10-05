@@ -1,7 +1,7 @@
-import { NUMEROS } from '@/content/sitio';
+import type { ContenidoSitio } from '@/content/sitio';
 import { Contador } from '../Contador';
 
-export function Numeros() {
+export function Numeros({ numeros }: { numeros: ContenidoSitio['numeros'] }) {
   return (
     <section className="section section--nature" aria-labelledby="numeros-titulo">
       <div className="wrap">
@@ -10,8 +10,8 @@ export function Numeros() {
           <p className="lead">Espacio, sombra de nogal y la granja solo para tu grupo.</p>
         </header>
         <div className="stats">
-          {NUMEROS.map((n, i) => (
-            <div key={n.texto} className="stat" data-reveal style={{ '--i': i } as React.CSSProperties}>
+          {numeros.map((n, i) => (
+            <div key={i} className="stat" data-reveal style={{ '--i': i } as React.CSSProperties}>
               <div className="stat-value"><Contador valor={n.valor} /><small>{n.unidad}</small></div>
               <p>{n.texto}</p>
             </div>

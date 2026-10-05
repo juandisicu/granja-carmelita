@@ -8,6 +8,7 @@ import { Numeros } from '@/components/home/Numeros';
 import { ReservaCta } from '@/components/home/ReservaCta';
 import { ServiciosSlider } from '@/components/home/ServiciosSlider';
 import { Testimonios } from '@/components/home/Testimonios';
+import { getContenido, getGaleria } from '@/lib/contenido';
 import { getServicios, getTestimonios } from '@/lib/data';
 
 export const dynamic = 'force-dynamic';
@@ -16,19 +17,19 @@ export const dynamic = 'force-dynamic';
 // Testimonios → Reservar (franja; el calendario está en /reservas) → FAQ →
 // Cómo llegar → Contacto.
 export default async function Home() {
-  const [servicios, testimonios] = await Promise.all([getServicios(), getTestimonios()]);
+  const [servicios, testimonios, contenido, galeria] = await Promise.all([getServicios(), getTestimonios(), getContenido(), getGaleria()]);
 
   return (
     <>
-      <Hero />
+      <Hero hero={contenido.hero} />
       <ServiciosSlider paquetes={servicios} />
-      <Numeros />
-      <Historia />
-      <Galeria />
+      <Numeros numeros={contenido.numeros} />
+      <Historia historia={contenido.historia} />
+      <Galeria fotos={galeria} />
       <Testimonios testimonios={testimonios} />
       <ReservaCta />
-      <Faq />
-      <ComoLlegar />
+      <Faq faq={contenido.faq} />
+      <ComoLlegar llegada={contenido.llegada} />
       <Contacto />
     </>
   );

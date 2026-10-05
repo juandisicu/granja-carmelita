@@ -1,17 +1,10 @@
 import { INSTAGRAM } from '@/lib/public';
-import DriftWall, { type DriftItem } from '../DriftWall';
+import type { FotoGaleria } from '@/content/sitio';
+import DriftWall from '../DriftWall';
 import { Instagram } from '../icons';
 
-// Por ahora solo las fotos de los paquetes; sumar aquí las fotos de la granja
-// en cuanto el cliente las mande (public/galeria/…).
-const FOTOS: DriftItem[] = [
-  { image: '/paquetes/nogal.webp', title: 'Paquete Nogal' },
-  { image: '/paquetes/bellota.webp', title: 'Paquete Bellota' },
-  { image: '/paquetes/camping.webp', title: 'Camping entre nogales' },
-  { image: '/paquetes/carmelita-fest.webp', title: 'Carmelita Fest' },
-];
-
-export function Galeria() {
+// Fotos editables en /admin/galeria (respaldo: GALERIA_DEMO).
+export function Galeria({ fotos }: { fotos: FotoGaleria[] }) {
   return (
     <section id="galeria" className="section" aria-labelledby="galeria-titulo">
       <div className="wrap">
@@ -21,7 +14,7 @@ export function Galeria() {
         </header>
       </div>
       <div className="gallery-wall" data-reveal>
-        <DriftWall items={FOTOS} dim={0.8} ariaLabel="Fotos de Granja Carmelita" />
+        <DriftWall items={fotos} dim={0.8} ariaLabel="Fotos de Granja Carmelita" />
       </div>
       <div className="wrap">
         <div className="gallery-cta">

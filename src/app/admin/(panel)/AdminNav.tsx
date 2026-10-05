@@ -9,6 +9,8 @@ const LINKS = [
   { href: '/admin/paquetes', texto: 'Paquetes' },
   { href: '/admin/extras', texto: 'Extras' },
   { href: '/admin/resenas', texto: 'Reseñas' },
+  { href: '/admin/contenido', texto: 'Contenido' },
+  { href: '/admin/galeria', texto: 'Galería' },
   { href: '/admin/arco', texto: 'Privacidad (ARCO)' },
 ];
 
