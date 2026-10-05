@@ -1,5 +1,6 @@
 import type { TestimonioPublico } from '@/content/sitio';
 import PeekRating from '../PeekRating';
+import SpotlightCard from '../SpotlightCard';
 import { TestimonioForm } from '../TestimonioForm';
 
 const ORIGEN = { google: 'Google', instagram: 'Instagram', web: 'Sitio web' };
@@ -14,14 +15,14 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
         </header>
         <div className="reviews">
           {testimonios.map((t, i) => (
-            <figure key={t.id} className="review" data-reveal style={{ '--i': i } as React.CSSProperties}>
+            <SpotlightCard as="figure" key={t.id} className="review" data-reveal="" style={{ '--i': i } as React.CSSProperties}>
               <PeekRating value={t.estrellas} readOnly size={20} lift={0} />
               <blockquote>“{t.texto}”</blockquote>
               <footer>
                 <strong>{t.nombre}</strong>
                 <span>{ORIGEN[t.origen]}</span>
               </footer>
-            </figure>
+            </SpotlightCard>
           ))}
         </div>
         <details className="panel" style={{ marginTop: 28, maxWidth: 640 }}>
