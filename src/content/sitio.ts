@@ -196,7 +196,8 @@ export const CONTENIDO_DEMO: ContenidoSitio = {
   },
 };
 
-export type FotoGaleria = { image: string; title: string };
+// video: si la foto es un cuadro de un video, el visor ofrece verlo.
+export type FotoGaleria = { image: string; title: string; video?: string };
 export type VideoGaleria = { src: string; poster: string; titulo: string; descripcion: string };
 
 // Pestaña “Videos” de la galería (archivos optimizados en public/video).
@@ -209,16 +210,16 @@ export const VIDEOS_GALERIA: VideoGaleria[] = [
 // Respaldo de la galería (editable en /admin/galeria): cuadros de los videos
 // de la granja y fotos de la familia, intercalados.
 export const GALERIA_DEMO: FotoGaleria[] = [
-  { image: '/galeria/nogales-cuatrimoto.webp', title: 'Paseo en cuatrimoto entre los nogales' },
+  { image: '/galeria/nogales-cuatrimoto.webp', title: 'Paseo en cuatrimoto entre los nogales', video: '/video/hero-cuatrimoto.mp4' },
   { image: '/galeria/foto-boda-pareja.webp', title: 'Boda de la familia, foto de época' },
-  { image: '/galeria/palapa-mesa.webp', title: 'Comida familiar junto a la palapa' },
+  { image: '/galeria/palapa-mesa.webp', title: 'Comida familiar junto a la palapa', video: '/video/palapa-asador.mp4' },
   { image: '/galeria/retrato-senora-collar-perlas.webp', title: 'Retrato de la familia' },
-  { image: '/galeria/vista-cerros.webp', title: 'Vista de los cerros desde la granja' },
+  { image: '/galeria/vista-cerros.webp', title: 'Vista de los cerros desde la granja', video: '/video/llegada.mp4' },
   { image: '/galeria/foto-antigua-tres-mujeres.webp', title: 'Fotografía antigua de la familia' },
-  { image: '/galeria/palapa-asador.webp', title: 'La palapa con asador' },
-  { image: '/galeria/cuatrimoto-arboles.webp', title: 'Cuatrimoto bajo la sombra de los árboles' },
+  { image: '/galeria/palapa-asador.webp', title: 'La palapa con asador', video: '/video/palapa-asador.mp4' },
+  { image: '/galeria/cuatrimoto-arboles.webp', title: 'Recorrido en cuatrimoto por la granja', video: '/video/hero-cuatrimoto.mp4' },
   { image: '/galeria/foto-familia-con-sacerdote.webp', title: 'Celebración familiar' },
-  { image: '/galeria/camino-nogales.webp', title: 'Camino entre nogales' },
-  { image: '/galeria/cuatrimoto-pasto.webp', title: 'Recorrido por el terreno de 1.3 hectáreas' },
+  { image: '/galeria/camino-nogales.webp', title: 'Camino entre nogales', video: '/video/llegada.mp4' },
+  { image: '/galeria/cuatrimoto-pasto.webp', title: 'Recorrido por el terreno de 1.3 hectáreas', video: '/video/hero-cuatrimoto.mp4' },
 ];
 

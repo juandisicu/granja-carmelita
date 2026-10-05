@@ -44,6 +44,10 @@ type Props = {
   ariaLabel?: string;
   className?: string;
   style?: CSSProperties;
+  /** Detiene todo el muro (por ejemplo, mientras se ve una foto en grande). */
+  paused?: boolean;
+  /** Toque o clic en una foto. Recibe el índice de la foto ÚNICA en `items`. */
+  onTileClick?: (index: number) => void;
 };
 
 const DriftWall = ({
@@ -71,7 +75,16 @@ const DriftWall = ({
   ariaLabel = 'Galería de fotos',
   className = '',
   style,
+  paused = false,
+  onTileClick,
 }: Props) => {
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+  // Toque: se congela la columna al bajar el dedo y la foto se abre solo si el
+  // dedo casi no se movió (si se movió, era scroll de la página).
+  const toqueRef = useRef<{ x: number; y: number; t: number; uid: number; col: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const planeRef = useRef<HTMLDivElement>(null);
   const trackRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -183,12 +196,14 @@ const DriftWall = ({
         for (let c = 0; c < trackRefs.current.length; c++) {
           const meta = columnMeta[c];
           if (!meta) continue;
-          const paused = wallHoveredRef.current && pauseOnHover;
-          const factor = paused || hoveredColRef.current === c ? 0 : 1;
+          const quieto = pausedRef.current || (wallHoveredRef.current && pauseOnHover);
+          const factor = quieto || hoveredColRef.current === c ? 0 : 1;
           const target = baseVelocities[c] * factor;
 
           const ease = 1 - Math.exp(-dt / (target === 0 ? 0.16 : 0.28));
           velocitiesRef.current[c] += (target - velocitiesRef.current[c]) * ease;
+          // Frenado exponencial: debajo de 0.5 px/s se considera detenido del todo.
+          if (target === 0 && Math.abs(velocitiesRef.current[c]) < 0.5) velocitiesRef.current[c] = 0;
           let next = (offsetsRef.current[c] ?? 0) + velocitiesRef.current[c] * dt;
           next = ((next % meta.copyHeight) + meta.copyHeight) % meta.copyHeight;
           offsetsRef.current[c] = next;
@@ -248,6 +263,29 @@ const DriftWall = ({
     [parallax, reduced],
   );
 
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (!onTileClick || e.button !== 0) return;
+    const tile = (e.target as HTMLElement).closest<HTMLElement>('[data-uid]');
+    if (!tile) return;
+    const col = Number(tile.dataset.col);
+    toqueRef.current = { x: e.clientX, y: e.clientY, t: performance.now(), uid: Number(tile.dataset.uid), col };
+    hoveredColRef.current = col;
+  };
+
+  const handlePointerUp = (e: PointerEvent<HTMLDivElement>) => {
+    const t = toqueRef.current;
+    toqueRef.current = null;
+    if (!t || !onTileClick) return;
+    const movio = Math.hypot(e.clientX - t.x, e.clientY - t.y) > 10;
+    if (!movio && performance.now() - t.t < 600) onTileClick(t.uid);
+    if (e.pointerType !== 'mouse') release();
+  };
+
+  const handlePointerCancel = () => {
+    toqueRef.current = null;
+    release();
+  };
+
   const handlePointerLeaveWall = useCallback(() => {
     wallHoveredRef.current = false;
     pointerRef.current = { x: 0, y: 0 };
@@ -273,6 +311,7 @@ const DriftWall = ({
   );
 
   const renderTile = (item: DriftItem, id: string, colIndex: number, primera: boolean) => {
+    const uid = items.indexOf(item);
     const inner = (
       <span className="drift-wall__inner">
         <img src={item.image} alt={primera ? (item.title ?? '') : ''} loading={visible ? 'eager' : 'lazy'} decoding="async" draggable={false} />
@@ -283,7 +322,28 @@ const DriftWall = ({
       className: `drift-wall__tile${activeId === id ? ' is-active' : ''}`,
       'data-tile-id': id,
       'data-col': colIndex,
+      'data-uid': uid,
     };
+    // Con onTileClick, la primera aparición de cada foto es un botón (teclado y
+    // lector de pantalla); las copias quedan ocultas para no repetirlas.
+    if (onTileClick && primera) {
+      return (
+        <button
+          key={id}
+          type="button"
+          {...commonProps}
+          aria-label={`Ver foto: ${item.title ?? 'sin título'}`}
+          onFocus={() => activate(id, colIndex)}
+          onBlur={release}
+          onClick={(e) => {
+            // El mouse y el dedo ya se atienden en pointerup; esto es para Enter/Espacio.
+            if (e.detail === 0) onTileClick(uid);
+          }}
+        >
+          {inner}
+        </button>
+      );
+    }
     if (item.href) {
       return (
         <a key={id} href={item.href} {...commonProps} onFocus={() => activate(id, colIndex)} onBlur={release}>
@@ -292,7 +352,7 @@ const DriftWall = ({
       );
     }
     return (
-      <div key={id} {...commonProps} aria-hidden={primera ? undefined : true}>
+      <div key={id} {...commonProps} aria-hidden={primera && !onTileClick ? undefined : true}>
         {inner}
       </div>
     );
@@ -310,6 +370,9 @@ const DriftWall = ({
       className={rootClass}
       style={cssVars}
       onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
       onPointerEnter={() => {
         wallHoveredRef.current = true;
       }}

@@ -3,6 +3,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import type { FotoGaleria, VideoGaleria } from '@/content/sitio';
 import DriftWall from '../DriftWall';
+import { Lightbox } from '../Lightbox';
 
 type Pestana = 'fotos' | 'videos';
 
@@ -11,6 +12,8 @@ type Pestana = 'fotos' | 'videos';
 // mientras no se están viendo.
 export function GaleriaPestanas({ fotos, videos }: { fotos: FotoGaleria[]; videos: VideoGaleria[] }) {
   const [activa, setActiva] = useState<Pestana>('fotos');
+  const [abierta, setAbierta] = useState<number | null>(null);
+  const [pausaManual, setPausaManual] = useState(false);
   const botones = useRef<Record<Pestana, HTMLButtonElement | null>>({ fotos: null, videos: null });
   const orden: Pestana[] = ['fotos', 'videos'];
 
@@ -44,15 +47,33 @@ export function GaleriaPestanas({ fotos, videos }: { fotos: FotoGaleria[]; video
   return (
     <>
       <div className="wrap">
-        <div className="gallery-tabs" role="tablist" aria-label="Qué quieres ver" onKeyDown={teclas}>
-          {pestana('fotos', 'Fotos', fotos.length)}
-          {pestana('videos', 'Videos', videos.length)}
+        <div className="gallery-bar">
+          <div className="gallery-tabs" role="tablist" aria-label="Qué quieres ver" onKeyDown={teclas}>
+            {pestana('fotos', 'Fotos', fotos.length)}
+            {pestana('videos', 'Videos', videos.length)}
+          </div>
+          {activa === 'fotos' && (
+            <div className="gallery-tools">
+              <p className="gallery-hint">Toca una foto para verla en grande.</p>
+              {/* WCAG 2.2.2: todo movimiento de más de 5 s debe poder pausarse. */}
+              <button type="button" className="gallery-pausa" aria-pressed={pausaManual} onClick={() => setPausaManual((p) => !p)}>
+                {pausaManual ? '▶ Reanudar movimiento' : '❚❚ Pausar movimiento'}
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
       {activa === 'fotos' ? (
         <div id="panel-fotos" role="tabpanel" aria-labelledby="tab-fotos" className="gallery-wall">
-          <DriftWall items={fotos} dim={0.8} ariaLabel="Fotos de Granja Carmelita" />
+          <DriftWall
+            items={fotos}
+            dim={0.8}
+            ariaLabel="Fotos de Granja Carmelita"
+            paused={pausaManual || abierta !== null}
+            onTileClick={setAbierta}
+          />
+          <Lightbox fotos={fotos} indice={abierta} onCambiar={setAbierta} onCerrar={() => setAbierta(null)} />
         </div>
       ) : (
         <div id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" className="wrap">
