@@ -39,7 +39,7 @@ export function ServiciosSlider({ paquetes }: { paquetes: ServicioPublico[] }) {
     <section id="servicios" className="section" aria-roledescription="carrusel" aria-labelledby="servicios-titulo">
       <div className="wrap">
         <div className="slider-head" data-reveal>
-          <div className="section-head" style={{ marginBottom: 0 }}>
+          <div className="section-head section-head--flush">
             <span className="script">elige tu día</span>
             <h2 id="servicios-titulo">Nuestros servicios</h2>
           </div>

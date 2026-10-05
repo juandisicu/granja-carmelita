@@ -137,7 +137,7 @@ export function Calendario({
               <span><i style={{ background: 'var(--busy-bg)' }} />Ocupado</span>
               <span><i style={{ background: 'var(--sel-bg)' }} />Tu elección</span>
             </div>
-            {errorCarga && <p className="form-msg form-msg--err" role="alert" style={{ marginTop: 12 }}>No pudimos cargar el calendario. Escríbenos por WhatsApp.</p>}
+            {errorCarga && <p className="form-msg form-msg--err cal-error" role="alert">No pudimos cargar el calendario. Escríbenos por WhatsApp.</p>}
             {demo && <p className="notice">Vista de ejemplo: el calendario real se conecta a la base de datos.</p>}
           </div>
 
@@ -146,7 +146,7 @@ export function Calendario({
               <span>{servicio.nombre}</span>
               <strong>{fecha ? fechaLarga(fecha) : 'Elige un día en el calendario'}</strong>
             </div>
-            <div className="field" style={{ marginBottom: 14 }}>
+            <div className="field cal-field">
               <label htmlFor="disp-personas">¿Cuántas personas?</label>
               <input
                 id="disp-personas"

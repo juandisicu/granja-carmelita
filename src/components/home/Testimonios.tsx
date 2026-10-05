@@ -25,9 +25,9 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
             </SpotlightCard>
           ))}
         </div>
-        <details className="panel" style={{ marginTop: 28, maxWidth: 640 }}>
+        <details className="panel review-form">
           <summary style={{ cursor: 'pointer', fontWeight: 700 }}>¿Ya nos visitaste? Deja tu reseña</summary>
-          <div style={{ marginTop: 18 }}>
+          <div className="review-form-body">
             <TestimonioForm />
           </div>
         </details>
