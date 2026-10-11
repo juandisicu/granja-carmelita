@@ -24,7 +24,7 @@ Sin `DATABASE_URL` el sitio público funciona con el contenido de ejemplo de `sr
    ```
 3. Crea un administrador:
    ```bash
-   npm run admin:create -- correo@dominio "Nombre" "contraseña-de-10-o-más"
+   npm run admin:create -- correo@dominio "Nombre"   # pide la contraseña (12 o más)
    ```
 
 ## Deploy en Hostinger (Business, Node.js)

@@ -2,10 +2,12 @@ import 'server-only';
 import nodemailer from 'nodemailer';
 import { env, hasMail } from './env';
 
-// Sin SMTP configurado (local) el correo se imprime en consola.
+// Sin SMTP configurado el correo se imprime en consola. En producción solo el
+// asunto: el cuerpo trae nombre, teléfono y mensaje del cliente.
 export async function enviarCorreo({ to, subject, text, replyTo }: { to: string; subject: string; text: string; replyTo?: string }) {
   if (!hasMail()) {
-    console.info(`[correo simulado] Para: ${to}\nAsunto: ${subject}\n\n${text}`);
+    if (process.env.NODE_ENV === 'production') console.warn(`[correo NO enviado: falta SMTP] Asunto: ${subject}`);
+    else console.info(`[correo simulado] Para: ${to}\nAsunto: ${subject}\n\n${text}`);
     return;
   }
   const transport = nodemailer.createTransport({
