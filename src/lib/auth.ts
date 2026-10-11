@@ -39,8 +39,11 @@ export async function crearSesion(s: Sesion) {
   });
 }
 
-export async function cerrarSesion() {
-  (await cookies()).delete(COOKIE_SESION);
+export async function cerrarSesion({ olvidarDispositivo = false } = {}) {
+  const c = await cookies();
+  c.delete(COOKIE_SESION);
+  // En una computadora prestada: que este navegador deje de contar como de confianza.
+  if (olvidarDispositivo) c.delete({ name: COOKIE_DISPOSITIVO, path: '/admin' });
 }
 
 export const leerSesion = cache(async () => verificarSesion((await cookies()).get(COOKIE_SESION)?.value));
