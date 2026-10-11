@@ -12,7 +12,7 @@ import { getServicios } from '@/lib/data';
 import { db } from '@/lib/db';
 import { puedeApartar } from '@/lib/disponibilidad';
 import { esFecha, isoADate } from '@/lib/fechas';
-import { limitar } from '@/lib/peticion';
+import { bloqueado, limitar, registrarFallo } from '@/lib/peticion';
 
 export type EstadoForm = { error?: string; ok?: string } | undefined;
 
@@ -20,7 +20,11 @@ const texto = (max: number) => z.string().trim().max(max);
 const opcional = (v: FormDataEntryValue | null) => (v === null || v === '' ? undefined : v);
 const fechaIso = z.string().refine(esFecha, 'Fecha no válida.');
 // URL completa o ruta del propio sitio (/paquetes/nogal.webp).
-const urlImagen = z.string().trim().max(500).regex(/^(https?:\/\/|\/)\S+$/, 'La imagen debe ser una URL (https://…) o una ruta (/paquetes/…).');
+// Solo https; "//otro-sitio" no cuenta como ruta propia.
+const urlImagen = z.string().trim().max(500).regex(/^(https:\/\/|\/(?!\/))\S+$/, 'La imagen debe ser una URL (https://…) o una ruta (/paquetes/…).');
+// IDs que llegan de los formularios del panel: entero positivo o error claro.
+const idDe = (form: FormData) => z.coerce.number().int().positive().parse(form.get('id'));
+const idOpcional = (form: FormData) => z.coerce.number().int().positive().safeParse(form.get('id')).data ?? null;
 const lineas = (v: FormDataEntryValue | null) => String(v ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
 
 /* ── Sesión ───────────────────────────────── */
@@ -34,11 +38,18 @@ export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> 
   const ip = (await headers()).get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'local';
   if (limitar(`login:${ip}`, 8, 15 * 60_000)) return { error: 'Demasiados intentos. Espera 15 minutos.' };
 
-  const email = String(form.get('email') ?? '').trim().toLowerCase();
+  const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 200);
   const password = String(form.get('password') ?? '');
+  // Además del límite por IP, 10 fallos por correo en una hora frenan a quien
+  // prueba contraseñas desde muchas IPs contra la misma cuenta.
+  const claveCorreo = `login-mail:${email}`;
+  if (bloqueado(claveCorreo, 10, 60 * 60_000)) return { error: 'Demasiados intentos con este correo. Espera una hora.' };
   const admin = await db().admin.findUnique({ where: { email } });
   const valido = await bcrypt.compare(password, admin?.passwordHash ?? HASH_FALSO());
-  if (!admin || !valido) return { error: 'Correo o contraseña incorrectos.' };
+  if (!admin || !valido) {
+    registrarFallo(claveCorreo, 60 * 60_000);
+    return { error: 'Correo o contraseña incorrectos.' };
+  }
 
   await crearSesion({ adminId: admin.id, nombre: admin.nombre });
   redirect('/admin');
@@ -135,7 +146,7 @@ export async function crearReserva(_: EstadoForm, form: FormData): Promise<Estad
 
 export async function cambiarEstadoReserva(form: FormData) {
   await requireAdmin();
-  const id = Number(form.get('id'));
+  const id = idDe(form);
   const estado = z.enum(['apartada', 'confirmada', 'cancelada', 'completada']).parse(form.get('estado'));
   const r = await db().reserva.update({ where: { id }, data: { estado } });
   redirect(`/admin/dia/${r.fecha.toISOString().slice(0, 10)}`);
@@ -169,8 +180,9 @@ export async function crearBloqueo(_: EstadoForm, form: FormData): Promise<Estad
 
 export async function eliminarBloqueo(form: FormData) {
   await requireAdmin();
-  const b = await db().bloqueo.delete({ where: { id: Number(form.get('id')) } });
-  redirect(`/admin/dia/${String(form.get('volver') ?? b.fechaInicio.toISOString().slice(0, 10))}`);
+  const b = await db().bloqueo.delete({ where: { id: idDe(form) } });
+  const volver = fechaIso.safeParse(form.get('volver')).data;
+  redirect(`/admin/dia/${volver ?? b.fechaInicio.toISOString().slice(0, 10)}`);
 }
 
 /* ── Solicitudes ──────────────────────────── */
@@ -178,7 +190,7 @@ export async function eliminarBloqueo(form: FormData) {
 export async function cambiarEstadoSolicitud(form: FormData) {
   await requireAdmin();
   const estado = z.enum(['nueva', 'contactada', 'descartada']).parse(form.get('estado'));
-  await db().solicitud.update({ where: { id: Number(form.get('id')) }, data: { estado } });
+  await db().solicitud.update({ where: { id: idDe(form) }, data: { estado } });
   redirect('/admin/solicitudes');
 }
 
@@ -246,7 +258,7 @@ export async function guardarServicio(_: EstadoForm, form: FormData): Promise<Es
     precioBase: d.precios.length ? Math.min(...d.precios.map((p) => p.monto)) : 0,
   };
   const extras = form.getAll('extras').map((v) => ({ id: Number(v) })).filter((e) => e.id > 0);
-  const id = Number(form.get('id')) || null;
+  const id = idOpcional(form);
   try {
     if (id) await db().servicio.update({ where: { id }, data: { ...datos, extras: { set: extras } } });
     else await db().servicio.create({ data: { ...datos, extras: { connect: extras } } });
@@ -278,7 +290,7 @@ export async function guardarExtra(_: EstadoForm, form: FormData): Promise<Estad
     });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   const data = { ...parsed.data, monto: parsed.data.monto ?? null };
-  const id = Number(form.get('id')) || null;
+  const id = idOpcional(form);
   try {
     if (id) await db().extra.update({ where: { id }, data });
     else await db().extra.create({ data: { ...data, orden: await db().extra.count() } }); // al final de la lista
@@ -293,7 +305,7 @@ export async function guardarExtra(_: EstadoForm, form: FormData): Promise<Estad
 
 export async function moderarTestimonio(form: FormData) {
   await requireAdmin();
-  const id = Number(form.get('id'));
+  const id = idDe(form);
   const accion = form.get('accion');
   if (accion === 'eliminar') await db().testimonio.delete({ where: { id } });
   else await db().testimonio.update({ where: { id }, data: { aprobado: accion === 'aprobar' } });
@@ -322,7 +334,7 @@ export async function cambiarEstadoArco(form: FormData) {
   await requireAdmin();
   const estado = z.enum(['recibida', 'en_proceso', 'respondida']).parse(form.get('estado'));
   await db().solicitudArco.update({
-    where: { id: Number(form.get('id')) },
+    where: { id: idDe(form) },
     data: { estado, fechaRespuesta: estado === 'respondida' ? new Date() : null },
   });
   redirect('/admin/arco');

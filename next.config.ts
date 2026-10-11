@@ -8,7 +8,32 @@ const seguridad = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+  { key: 'Content-Security-Policy', value: csp() },
 ];
+
+// Qué puede cargar el navegador. Scripts, fuentes, video y estilos salen del
+// propio sitio; las fotos pueden venir de cualquier https (la galería del panel
+// acepta URLs externas); el único iframe es el mapa de Google.
+// 'unsafe-inline' en scripts: Next y next-themes meten scripts en línea al
+// hidratar; quitarlo exige un nonce por visita (todo dinámico, sin caché).
+function csp() {
+  const dev = process.env.NODE_ENV !== 'production';
+  return [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ''}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "media-src 'self'",
+    "font-src 'self'",
+    `connect-src 'self'${dev ? ' ws:' : ''}`,
+    'frame-src https://www.google.com',
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    ...(dev ? [] : ['upgrade-insecure-requests']),
+  ].join('; ');
+}
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ['mariadb'],

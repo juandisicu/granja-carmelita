@@ -11,13 +11,48 @@ export function ipDe(req: Request) {
 }
 
 // Límite simple en memoria por IP (suficiente para un solo servidor en Hostinger).
+// Se limpia solo: cada minuto borra las claves sin intentos recientes, y si aun
+// así pasa de MAX_CLAVES (IPs inventadas) se descartan las más viejas.
 const hits = new Map<string, number[]>();
+const VENTANA_MAX_MS = 60 * 60_000;
+const MAX_CLAVES = 10_000;
+let ultimaLimpieza = 0;
+
+function limpiar(ahora: number) {
+  if (ahora - ultimaLimpieza < 60_000 && hits.size < MAX_CLAVES) return;
+  ultimaLimpieza = ahora;
+  for (const [clave, lista] of hits) {
+    if (!lista.length || ahora - lista[lista.length - 1] > VENTANA_MAX_MS) hits.delete(clave);
+  }
+  for (const clave of hits.keys()) {
+    if (hits.size < MAX_CLAVES) break;
+    hits.delete(clave);
+  }
+}
+
+function recientes(clave: string, ventanaMs: number, ahora: number) {
+  return (hits.get(clave) ?? []).filter((t) => ahora - t < ventanaMs);
+}
+
 export function limitar(clave: string, max = 5, ventanaMs = 10 * 60_000) {
   const ahora = Date.now();
-  const lista = (hits.get(clave) ?? []).filter((t) => ahora - t < ventanaMs);
+  limpiar(ahora);
+  const lista = recientes(clave, ventanaMs, ahora);
   lista.push(ahora);
   hits.set(clave, lista);
   return lista.length > max;
+}
+
+// Para contar solo fallos (login por correo): bloqueado() pregunta sin sumar y
+// registrarFallo() suma. Así un acierto no gasta intentos.
+export function bloqueado(clave: string, max: number, ventanaMs: number) {
+  return recientes(clave, ventanaMs, Date.now()).length >= max;
+}
+
+export function registrarFallo(clave: string, ventanaMs: number) {
+  const ahora = Date.now();
+  limpiar(ahora);
+  hits.set(clave, [...recientes(clave, ventanaMs, ahora), ahora]);
 }
 
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
