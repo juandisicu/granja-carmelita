@@ -35,22 +35,33 @@ function csp() {
   ].join('; ');
 }
 
+// Dominio público (granjacarmelita.mx) sacado de NEXT_PUBLIC_SITE_URL.
+function dominioPublico() {
+  try {
+    const url = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '');
+    return url.hostname === 'localhost' ? null : url.host;
+  } catch {
+    return null;
+  }
+}
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ['mariadb'],
   poweredByHeader: false,
   compress: true,
   images: { formats: ['image/avif', 'image/webp'] },
   // Si el proxy del hosting avisa que la visita llegó por http, se manda a la
-  // misma dirección con https (301). En local no hay proxy y no aplica.
+  // misma página con https (308). El dominio sale de NEXT_PUBLIC_SITE_URL, no
+  // del Host que manda el visitante (que podría apuntar a otro sitio).
+  // En local no hay proxy y no aplica.
   async redirects() {
+    const dominio = dominioPublico();
+    if (!dominio) return [];
     return [
       {
         source: '/:path*',
-        has: [
-          { type: 'header', key: 'x-forwarded-proto', value: 'http' },
-          { type: 'host', value: '(?<host>.+)' },
-        ],
-        destination: 'https://:host/:path*',
+        has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
+        destination: `https://${dominio}/:path*`,
         permanent: true,
       },
     ];

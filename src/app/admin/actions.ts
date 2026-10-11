@@ -6,7 +6,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import type { Prisma } from '@/generated/prisma/client';
-import { cerrarSesion, crearSesion, requireAdmin } from '@/lib/auth';
+import { cerrarSesion, crearSesion, esDispositivoDe, recordarDispositivo, requireAdmin } from '@/lib/auth';
 import { SECCIONES, type Seccion } from '@/lib/contenido';
 import { getServicios } from '@/lib/data';
 import { db } from '@/lib/db';
@@ -40,18 +40,24 @@ export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> 
 
   const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 200);
   const password = String(form.get('password') ?? '');
-  // Además del límite por IP, 10 fallos por correo en una hora frenan a quien
-  // prueba contraseñas desde muchas IPs contra la misma cuenta.
+  // Además del límite por IP, 10 fallos por correo en 15 minutos frenan a quien
+  // prueba contraseñas desde muchas IPs contra la misma cuenta. No aplica en un
+  // navegador donde ese admin ya entró (dispositivo de confianza): así nadie
+  // puede dejarlo afuera fallando a propósito con su correo.
   const claveCorreo = `login-mail:${email}`;
-  if (bloqueado(claveCorreo, 10, 60 * 60_000)) return { error: 'Demasiados intentos con este correo. Espera una hora.' };
+  const VENTANA_CORREO = 15 * 60_000;
+  if (bloqueado(claveCorreo, 10, VENTANA_CORREO) && !(await esDispositivoDe(email))) {
+    return { error: 'Demasiados intentos con este correo. Espera 15 minutos.' };
+  }
   const admin = await db().admin.findUnique({ where: { email } });
   const valido = await bcrypt.compare(password, admin?.passwordHash ?? HASH_FALSO());
   if (!admin || !valido) {
-    registrarFallo(claveCorreo, 60 * 60_000);
+    registrarFallo(claveCorreo, VENTANA_CORREO);
     return { error: 'Correo o contraseña incorrectos.' };
   }
 
   await crearSesion({ adminId: admin.id, nombre: admin.nombre });
+  await recordarDispositivo(email);
   redirect('/admin');
 }
 
