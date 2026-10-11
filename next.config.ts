@@ -36,13 +36,24 @@ function csp() {
 }
 
 // Dominio público (granjacarmelita.mx) sacado de NEXT_PUBLIC_SITE_URL.
+// Al compilar para producción sin esa variable, se detiene: si no, el sitio
+// saldría sin redirección a https y nadie se enteraría. Con localhost (build
+// de prueba en tu PC) solo avisa.
 function dominioPublico() {
+  let url: URL;
   try {
-    const url = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '');
-    return url.hostname === 'localhost' ? null : url.host;
+    url = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '');
   } catch {
+    if (process.env.NODE_ENV === 'production') {
+      throw new Error('Falta NEXT_PUBLIC_SITE_URL (ej. https://granjacarmelita.mx). Sin ella no se crea la redirección a https.');
+    }
     return null;
   }
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    if (process.env.NODE_ENV === 'production') console.warn('⚠ NEXT_PUBLIC_SITE_URL es localhost: este build NO redirige a https. No lo publiques.');
+    return null;
+  }
+  return url.host;
 }
 
 const nextConfig: NextConfig = {

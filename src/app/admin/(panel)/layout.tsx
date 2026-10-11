@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LogoGranja } from '@/components/LogoGranja';
 import { requireAdmin } from '@/lib/auth';
-import { logout } from '../actions';
+import { logout, logoutOlvidar } from '../actions';
 import { AdminNav } from './AdminNav';
 import '../admin.css';
 
@@ -19,6 +19,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <div className="adm-user">
             <span>{sesion.nombre}</span>
             <form action={logout}><button>Salir</button></form>
+            <form action={logoutOlvidar}>
+              <button title="Para computadoras prestadas: este navegador deja de contar como de confianza">Salir y olvidar equipo</button>
+            </form>
           </div>
         </div>
       </header>

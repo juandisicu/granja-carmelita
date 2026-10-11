@@ -66,6 +66,11 @@ export async function logout() {
   redirect('/admin/login');
 }
 
+export async function logoutOlvidar() {
+  await cerrarSesion({ olvidarDispositivo: true });
+  redirect('/admin/login');
+}
+
 /* ── Reservas ─────────────────────────────── */
 
 const reservaSchema = z.object({
