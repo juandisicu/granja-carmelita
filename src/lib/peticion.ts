@@ -45,14 +45,27 @@ export function limitar(clave: string, max = 5, ventanaMs = 10 * 60_000) {
 
 // Para contar solo fallos (login por correo): bloqueado() pregunta sin sumar y
 // registrarFallo() suma. Así un acierto no gasta intentos.
+// Van en su propio mapa, que solo pierde claves vencidas: inundar `hits` con
+// IPs inventadas no puede borrar un bloqueo de login. Su tamaño ya lo frena el
+// límite por IP, que se revisa antes en cada intento.
+const fallos = new Map<string, number[]>();
+let ultimaLimpiezaFallos = 0;
+
+function fallosRecientes(clave: string, ventanaMs: number, ahora: number) {
+  return (fallos.get(clave) ?? []).filter((t) => ahora - t < ventanaMs);
+}
+
 export function bloqueado(clave: string, max: number, ventanaMs: number) {
-  return recientes(clave, ventanaMs, Date.now()).length >= max;
+  return fallosRecientes(clave, ventanaMs, Date.now()).length >= max;
 }
 
 export function registrarFallo(clave: string, ventanaMs: number) {
   const ahora = Date.now();
-  limpiar(ahora);
-  hits.set(clave, [...recientes(clave, ventanaMs, ahora), ahora]);
+  if (ahora - ultimaLimpiezaFallos > 60_000) {
+    ultimaLimpiezaFallos = ahora;
+    for (const [k, lista] of fallos) if (ahora - lista[lista.length - 1] > VENTANA_MAX_MS) fallos.delete(k);
+  }
+  fallos.set(clave, [...fallosRecientes(clave, ventanaMs, ahora), ahora]);
 }
 
 export const json = (data: unknown, status = 200) => NextResponse.json(data, { status });
