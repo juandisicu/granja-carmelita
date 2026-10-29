@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from '@/components/icons';
@@ -6,6 +7,7 @@ import { guardarServicio } from '../../../actions';
 import { FormAccion } from '../../../FormAccion';
 
 export default async function EditarPaquete({ params }: { params: Promise<{ id: string }> }) {
+  await requireAdmin();
   const { id } = await params;
   const [s, extras] = await Promise.all([
     id === 'nuevo' ? null : db().servicio.findUnique({ where: { id: Number(id) || -1 }, include: { extras: { select: { id: true } } } }),

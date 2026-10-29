@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft } from '@/components/icons';
@@ -18,6 +19,7 @@ const SIGUIENTE: Record<string, { estado: string; texto: string }[]> = {
 const dinero = (v: unknown) => (v == null ? '—' : `$${Number(v).toLocaleString('es-MX')}`);
 
 export default async function DiaAdmin({ params, searchParams }: Props) {
+  await requireAdmin();
   const { fecha } = await params;
   if (!esFecha(fecha)) notFound();
   const { solicitud: solicitudId, ok } = await searchParams;

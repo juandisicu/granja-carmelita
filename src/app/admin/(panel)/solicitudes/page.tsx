@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import Link from 'next/link';
 import { db } from '@/lib/db';
 import { dateAIso, fechaLarga, hoyMx } from '@/lib/fechas';
@@ -6,6 +7,7 @@ import { cambiarEstadoSolicitud } from '../../actions';
 const ESTADOS = ['nueva', 'contactada', 'convertida', 'descartada'] as const;
 
 export default async function SolicitudesAdmin({ searchParams }: { searchParams: Promise<{ estado?: string }> }) {
+  await requireAdmin();
   const q = (await searchParams).estado;
   const estado = ESTADOS.find((e) => e === q);
   const solicitudes = await db().solicitud.findMany({

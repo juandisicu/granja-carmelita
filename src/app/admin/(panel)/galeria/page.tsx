@@ -1,9 +1,11 @@
+import { requireAdmin } from '@/lib/auth';
 import { getGaleria } from '@/lib/contenido';
 import { guardarGaleria } from '../../actions';
 import { FormAccion } from '../../FormAccion';
 
 // Fotos del muro animado de la galería, en el orden en que se escriben.
 export default async function GaleriaAdmin() {
+  await requireAdmin();
   const fotos = await getGaleria();
   return (
     <>

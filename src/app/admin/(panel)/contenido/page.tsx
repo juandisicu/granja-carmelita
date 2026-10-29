@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { getContenido } from '@/lib/contenido';
 import { guardarContenido, restaurarContenido } from '../../actions';
 import { FormAccion } from '../../FormAccion';
@@ -5,6 +6,7 @@ import { FormAccion } from '../../FormAccion';
 // Textos del inicio. Cada sección se guarda por separado; “Restaurar” borra lo
 // guardado y el sitio vuelve a los textos originales (src/content/sitio.ts).
 export default async function ContenidoAdmin({ searchParams }: { searchParams: Promise<{ restaurado?: string }> }) {
+  await requireAdmin();
   const { restaurado } = await searchParams;
   const c = await getContenido();
 

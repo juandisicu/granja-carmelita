@@ -2,12 +2,19 @@ import 'server-only';
 import { NextResponse } from 'next/server';
 import type { ZodError } from 'zod';
 
-// IP del visitante. Se toma la ÚLTIMA de x-forwarded-for: la agrega el proxy
-// de Hostinger y el visitante no la puede inventar (la primera sí, y con eso
-// se saltaba el límite de envíos).
+// IP del visitante. En Cloudflare viene en cf-connecting-ip, que Cloudflare
+// reescribe siempre. Si no está, se toma la ÚLTIMA de x-forwarded-for: la agrega
+// el proxy y el visitante no la puede inventar (la primera sí, y con eso se
+// saltaba el límite de envíos). x-real-ip no se usa: lo puede mandar el cliente.
+export function ipDeHeaders(h: Headers) {
+  const cf = h.get('cf-connecting-ip')?.trim();
+  if (cf) return cf;
+  const cadena = h.get('x-forwarded-for')?.split(',').map((s) => s.trim()).filter(Boolean);
+  return cadena?.at(-1) || 'sin-ip';
+}
+
 export function ipDe(req: Request) {
-  const cadena = req.headers.get('x-forwarded-for')?.split(',').map((s) => s.trim()).filter(Boolean);
-  return cadena?.at(-1) || req.headers.get('x-real-ip') || 'sin-ip';
+  return ipDeHeaders(req.headers);
 }
 
 // Límite simple en memoria por IP (suficiente para un solo servidor en Hostinger).

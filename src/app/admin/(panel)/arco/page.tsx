@@ -1,9 +1,11 @@
+import { requireAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { cambiarEstadoArco } from '../../actions';
 
 const DERECHO = { A: 'Acceso', R: 'Rectificación', C: 'Cancelación', O: 'Oposición', revocacion: 'Revocación' };
 
 export default async function ArcoAdmin() {
+  await requireAdmin();
   const solicitudes = await db().solicitudArco.findMany({ orderBy: [{ estado: 'asc' }, { createdAt: 'desc' }], take: 100 });
 
   return (
