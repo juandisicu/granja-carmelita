@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { guardarExtra } from '../../actions';
 import { FormAccion } from '../../FormAccion';
@@ -7,6 +8,7 @@ type ExtraForm = { id?: number; nombre?: string; slug?: string; monto?: number |
 // Adicionales que se suman a los paquetes (cuatrimoto, persona adicional…).
 // Qué extra aplica a qué paquete se elige en la ficha de cada paquete.
 export default async function ExtrasAdmin({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  await requireAdmin();
   const { ok } = await searchParams;
   const extras = await db().extra.findMany({ orderBy: [{ orden: 'asc' }, { id: 'asc' }], include: { _count: { select: { servicios: true } } } });
 

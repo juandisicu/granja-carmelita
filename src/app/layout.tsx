@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Work_Sans, Young_Serif } from 'next/font/google';
+import { headers } from 'next/headers';
 import { ThemeProvider } from 'next-themes';
 import { SITE_URL } from '@/lib/public';
 import './globals.css';
@@ -33,13 +34,15 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Nonce de la CSP de esta visita (lo genera proxy.ts).
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html lang="es-MX" className={`${titulos.variable} ${texto.variable}`} suppressHydrationWarning>
       <body>
         {/* Activa las animaciones de entrada solo si hay JS (sin parpadeo). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <ThemeProvider attribute="data-theme" storageKey="tema" defaultTheme="system" enableSystem enableColorScheme>
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <ThemeProvider attribute="data-theme" storageKey="tema" defaultTheme="system" enableSystem enableColorScheme nonce={nonce}>
           {children}
         </ThemeProvider>
       </body>

@@ -1,3 +1,4 @@
+import { requireAdmin } from '@/lib/auth';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from '@/components/icons';
 import { db } from '@/lib/db';
@@ -7,6 +8,7 @@ const nombreMes = (mes: string) =>
   new Intl.DateTimeFormat('es-MX', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(isoADate(`${mes}-01`));
 
 export default async function CalendarioAdmin({ searchParams }: { searchParams: Promise<{ mes?: string }> }) {
+  await requireAdmin();
   const hoy = hoyMx();
   const q = (await searchParams).mes;
   const mes = q && esMes(q) ? q : hoy.slice(0, 7);

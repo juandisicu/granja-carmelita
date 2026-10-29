@@ -12,7 +12,7 @@ import { getServicios } from '@/lib/data';
 import { db } from '@/lib/db';
 import { puedeApartar } from '@/lib/disponibilidad';
 import { esFecha, isoADate } from '@/lib/fechas';
-import { bloqueado, limitar, registrarFallo } from '@/lib/peticion';
+import { bloqueado, ipDeHeaders, limitar, registrarFallo } from '@/lib/peticion';
 
 export type EstadoForm = { error?: string; ok?: string } | undefined;
 
@@ -34,8 +34,7 @@ let hashFalso: string | undefined;
 const HASH_FALSO = () => (hashFalso ??= bcrypt.hashSync('correo-inexistente', 12));
 
 export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> {
-  // Última IP de la cadena: la agrega el proxy (ver ipDe en lib/peticion.ts).
-  const ip = (await headers()).get('x-forwarded-for')?.split(',').at(-1)?.trim() || 'local';
+  const ip = ipDeHeaders(await headers());
   if (limitar(`login:${ip}`, 8, 15 * 60_000)) return { error: 'Demasiados intentos. Espera 15 minutos.' };
 
   const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 200);

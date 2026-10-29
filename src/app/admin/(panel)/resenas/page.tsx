@@ -1,8 +1,10 @@
+import { requireAdmin } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { crearTestimonio, moderarTestimonio } from '../../actions';
 import { FormAccion } from '../../FormAccion';
 
 export default async function ResenasAdmin() {
+  await requireAdmin();
   const testimonios = await db().testimonio.findMany({ orderBy: [{ aprobado: 'asc' }, { createdAt: 'desc' }], take: 100 });
 
   return (

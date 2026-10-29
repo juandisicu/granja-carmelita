@@ -1,7 +1,9 @@
+import { requireAdmin } from '@/lib/auth';
 import Link from 'next/link';
 import { db } from '@/lib/db';
 
 export default async function PaquetesAdmin({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
+  await requireAdmin();
   const { ok } = await searchParams;
   const servicios = await db().servicio.findMany({ orderBy: [{ orden: 'asc' }, { id: 'asc' }] });
 
