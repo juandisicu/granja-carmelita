@@ -70,3 +70,8 @@ coverage/
 
 # ── 9. PRISMA (cliente generado) ─────────────
 src/generated/
+
+# Archivos de asistentes de IA (no se suben)
+CLAUDE.md
+AGENTS.md
+.claude/
