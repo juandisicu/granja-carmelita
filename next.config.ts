@@ -13,50 +13,29 @@ const seguridad = [
 // La API y los archivos solo devuelven datos: no cargan nada.
 const cspSinContenido = { key: 'Content-Security-Policy', value: "default-src 'none'; frame-ancestors 'none'" };
 
-// Dominio público (granjacarmelita.mx) sacado de NEXT_PUBLIC_SITE_URL.
-// Al compilar para producción sin esa variable, se detiene: si no, el sitio
-// saldría sin redirección a https y nadie se enteraría. Con localhost (build
-// de prueba en tu PC) solo avisa.
-function dominioPublico() {
+// La redirección de http a https la hace Vercel en todos sus dominios, y la
+// cabecera HSTS de arriba la fija en el navegador.
+// NEXT_PUBLIC_SITE_URL arma canonical, sitemap y enlaces: al compilar para
+// producción sin ella, el build se detiene. Con localhost (build de prueba en
+// tu PC) solo avisa.
+function revisarSiteUrl() {
+  if (process.env.NODE_ENV !== 'production') return;
   let url: URL;
   try {
     url = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? '');
   } catch {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('Falta NEXT_PUBLIC_SITE_URL (ej. https://granjacarmelita.mx). Sin ella no se crea la redirección a https.');
-    }
-    return null;
+    throw new Error('Falta NEXT_PUBLIC_SITE_URL (ej. https://granjacarmelita.mx).');
   }
   if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
-    if (process.env.NODE_ENV === 'production') console.warn('⚠ NEXT_PUBLIC_SITE_URL es localhost: este build NO redirige a https. No lo publiques.');
-    return null;
+    console.warn('⚠ NEXT_PUBLIC_SITE_URL es localhost: este build es solo de prueba. No lo publiques.');
   }
-  return url.host;
 }
+revisarSiteUrl();
 
 const nextConfig: NextConfig = {
-  // Solo en desarrollo: deja abrir el sitio desde el celular en la misma red WiFi.
-  allowedDevOrigins: ['10.0.0.128'],
-  serverExternalPackages: ['mariadb'],
   poweredByHeader: false,
   compress: true,
   images: { formats: ['image/avif', 'image/webp'] },
-  // Si el proxy del hosting avisa que la visita llegó por http, se manda a la
-  // misma página con https (308). El dominio sale de NEXT_PUBLIC_SITE_URL, no
-  // del Host que manda el visitante (que podría apuntar a otro sitio).
-  // En local no hay proxy y no aplica.
-  async redirects() {
-    const dominio = dominioPublico();
-    if (!dominio) return [];
-    return [
-      {
-        source: '/:path*',
-        has: [{ type: 'header', key: 'x-forwarded-proto', value: 'http' }],
-        destination: `https://${dominio}/:path*`,
-        permanent: true,
-      },
-    ];
-  },
   async headers() {
     return [
       { source: '/:path*', headers: seguridad },

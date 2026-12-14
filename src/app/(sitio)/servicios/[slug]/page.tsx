@@ -22,7 +22,9 @@ async function cargar(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const r = await cargar((await params).slug);
-  return r ? { title: r.s.nombre, description: r.s.historiaCorta ?? r.s.descripcion } : {};
+  return r
+    ? { title: r.s.nombre, description: r.s.historiaCorta ?? r.s.descripcion, alternates: { canonical: `/servicios/${r.s.slug}` } }
+    : {};
 }
 
 // Detalle del paquete (SLIDER_SERVICIOS_PROTOTIPO.html): ficha con historia,

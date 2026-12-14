@@ -4,6 +4,7 @@ import { PreferenciasCookies } from '@/components/PreferenciasCookies';
 export const metadata: Metadata = {
   title: 'Política de cookies',
   description: 'Qué cookies y almacenamiento usa el sitio de Granja Carmelita y cómo cambiar tus preferencias.',
+  alternates: { canonical: '/cookies' },
 };
 
 // Mantener al día: si se agrega Analytics, Meta Pixel u otro servicio,
@@ -38,13 +39,13 @@ export default function CookiesPage() {
       <div className="wrap">
         <article className="prose">
           <p className="eyebrow">Legal</p>
-          <h2>Política de cookies</h2>
+          <h1>Política de cookies</h1>
           <p>
             Este sitio usa lo mínimo: almacenamiento propio para que funcione y, solo con tu permiso, el mapa de Google. No usamos
             cookies de publicidad ni de analítica.
           </p>
 
-          <h3>Necesarias (propias)</h3>
+          <h2>Necesarias (propias)</h2>
           <div className="tabla-wrap-cookies">
             <table className="tabla-cookies">
               <thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué</th><th>Duración</th></tr></thead>
@@ -56,7 +57,7 @@ export default function CookiesPage() {
             </table>
           </div>
 
-          <h3>De terceros (opcionales)</h3>
+          <h2>De terceros (opcionales)</h2>
           <div className="tabla-wrap-cookies">
             <table className="tabla-cookies">
               <thead><tr><th>Servicio</th><th>Para qué</th><th>Su política</th></tr></thead>
@@ -72,7 +73,7 @@ export default function CookiesPage() {
             </table>
           </div>
 
-          <h3>Cambiar tus preferencias</h3>
+          <h2>Cambiar tus preferencias</h2>
           <p>
             Puedes cambiar tu elección cuando quieras: <PreferenciasCookies className="btn btn--ghost btn--sm" />
           </p>

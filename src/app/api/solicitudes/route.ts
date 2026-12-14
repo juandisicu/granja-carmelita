@@ -11,7 +11,7 @@ import { solicitudSchema } from '@/lib/validacion';
 // por WhatsApp y la aparta desde /admin (no hay reserva en línea).
 export async function POST(req: Request) {
   const ip = ipDe(req);
-  if (limitar(`sol:${ip}`)) return json({ ok: false, error: 'Demasiadas solicitudes. Intenta más tarde.' }, 429);
+  if (await limitar(`sol:${ip}`)) return json({ ok: false, error: 'Demasiadas solicitudes. Intenta más tarde.' }, 429);
 
   const parsed = solicitudSchema.safeParse(await leerJson(req));
   if (!parsed.success) return errorValidacion(parsed.error);

@@ -2,7 +2,7 @@
 
 Sitio web de Granja Carmelita (El Charco, Chihuahua): landing pública con calendario de disponibilidad de solo lectura y panel `/admin` donde los administradores apartan las fechas.
 
-**Stack:** Next.js 16 · React 19 · Prisma 7 + MySQL (adaptador mariadb) · next-themes · Hostinger (Node.js).
+**Stack:** Next.js 16 · React 19 · Prisma 7 + PostgreSQL (adaptador pg, base en Neon) · Upstash Redis (límite de intentos) · next-themes · Vercel.
 
 ## Desarrollo local
 
@@ -27,12 +27,17 @@ Sin `DATABASE_URL` el sitio público funciona con el contenido de ejemplo de `sr
    npm run admin:create -- correo@dominio "Nombre"   # pide la contraseña (12 o más)
    ```
 
-## Deploy en Hostinger (Business, Node.js)
+Para probar con Postgres en tu PC sin instalar nada: `npx prisma dev -n granja -d` levanta uno local y muestra su `DATABASE_URL`.
 
-- Conectar el repositorio de GitHub (rama `main`) en hPanel → Websites → Node.js.
-- Build: `npm run build` · Start: `npm start`.
-- Variables de entorno: las de `.env.example`, en hPanel (nunca en el código; ver `GIT.md`).
-- Después del primer deploy: `npm run db:push` y `npm run admin:create` contra la base de producción.
+## Deploy en Vercel
+
+- En Vercel: *Add New Project* → el repositorio de GitHub. Vercel detecta Next.js; el build es `npm run build` (incluye `prisma generate`).
+- Variables de entorno: las de `.env.example`, en *Settings → Environment Variables* (nunca en el código; ver `GIT.md`).
+  - `DATABASE_URL`: la URL **pooled** de Neon (la que lleva `-pooler` en el host), para no agotar las conexiones con varias instancias.
+  - `NEXT_PUBLIC_SITE_URL`: la dirección pública (`https://….vercel.app` mientras no haya dominio propio). Si falta, el build se detiene.
+  - `UPSTASH_REDIS_REST_URL` y `UPSTASH_REDIS_REST_TOKEN`: sin ellas el límite de intentos no se comparte entre instancias.
+- Antes del primer uso del panel, desde tu PC con la `DATABASE_URL` de producción en `.env.local`: `npm run db:push` y `npm run admin:create`.
+- https: Vercel redirige http a https solo; la cabecera HSTS la pone `next.config.ts`.
 
 ## Dónde está cada cosa
 

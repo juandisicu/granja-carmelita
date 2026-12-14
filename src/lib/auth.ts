@@ -2,6 +2,7 @@ import 'server-only';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
+import { db } from './db';
 import {
   COOKIE_DISPOSITIVO,
   COOKIE_SESION,
@@ -48,9 +49,16 @@ export async function cerrarSesion({ olvidarDispositivo = false } = {}) {
 
 export const leerSesion = cache(async () => verificarSesion((await cookies()).get(COOKIE_SESION)?.value));
 
+// ¿El admin de la sesión sigue existiendo? Si lo dieron de baja, su token
+// (válido hasta 8 h) deja de servir. Con cache: una consulta por petición.
+const adminVigente = cache(async (adminId: number) => {
+  if (!Number.isInteger(adminId) || adminId <= 0) return false;
+  return (await db().admin.findUnique({ where: { id: adminId }, select: { id: true } })) !== null;
+});
+
 // Verificación real (proxy.ts solo hace una revisión optimista).
 export async function requireAdmin() {
   const s = await leerSesion();
-  if (!s) redirect('/admin/login');
+  if (!s || !(await adminVigente(s.adminId))) redirect('/admin/login');
   return s;
 }

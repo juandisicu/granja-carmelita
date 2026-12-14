@@ -1,4 +1,5 @@
-// Granja Carmelita — esquema de base de datos (MySQL en Hostinger)
+// Granja Carmelita — esquema de base de datos (PostgreSQL)
+// Los tipos @db.* usados (VarChar, Text, Decimal, Date) existen igual en Postgres.
 // Ver BASE_DATOS_Y_HOSTING.md §3 y §7: las reservas SOLO las crean los administradores.
 
 generator client {
@@ -7,7 +8,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "postgresql"
 }
 
 enum TipoServicio {

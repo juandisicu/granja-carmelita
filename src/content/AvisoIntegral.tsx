@@ -11,14 +11,14 @@ export function AvisoIntegral() {
     <>
       <p className="meta">Versión {AVISO_VERSION} · Última actualización: [FECHA]</p>
 
-      <h3>Responsable</h3>
+      <h2>Responsable</h2>
       <p>
         [NOMBRE O RAZÓN SOCIAL DEL TITULAR] (“Granja Carmelita”), con domicilio en [DOMICILIO COMPLETO], es responsable del
         tratamiento de sus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los
         Particulares.
       </p>
 
-      <h3>Datos que recabamos</h3>
+      <h2>Datos que recabamos</h2>
       <ul>
         <li>Identificación y contacto: nombre, teléfono, correo electrónico y ciudad de origen.</li>
         <li>Datos de la solicitud o reserva: fechas, número de personas, paquete y comentarios.</li>
@@ -30,7 +30,7 @@ export function AvisoIntegral() {
         <li>Datos de navegación: cookies y tecnologías similares (vea el apartado de cookies).</li>
       </ul>
 
-      <h3>Finalidades necesarias</h3>
+      <h2>Finalidades necesarias</h2>
       <ol>
         <li>Atender sus solicitudes de fecha y apartar, confirmar y dar seguimiento a su reserva.</li>
         <li>Prestar los servicios contratados (paquetes, eventos y experiencias).</li>
@@ -39,7 +39,7 @@ export function AvisoIntegral() {
         <li>Cumplir obligaciones legales.</li>
       </ol>
 
-      <h3>Finalidades secundarias (requieren su consentimiento)</h3>
+      <h2>Finalidades secundarias (requieren su consentimiento)</h2>
       <ol>
         <li>Enviar promociones, novedades y eventos.</li>
         <li>Solicitar reseñas y testimonios, y publicarlos con su nombre o fotografía solo si lo autoriza.</li>
@@ -50,14 +50,14 @@ export function AvisoIntegral() {
         escribiendo a {CORREO}. Su negativa no afecta su solicitud ni su reserva.
       </p>
 
-      <h3>Transferencias</h3>
+      <h2>Transferencias</h2>
       <p>
         No vendemos sus datos. Solo los compartimos, sin requerir su consentimiento, cuando la ley lo permite o es necesario para
         prestar el servicio: con proveedores de hosting, correo y mensajería que actúan como encargados, y con autoridades que lo
         requieran legalmente. Cualquier otra transferencia se hará solo con su consentimiento.
       </p>
 
-      <h3>Derechos ARCO y revocación del consentimiento</h3>
+      <h2>Derechos ARCO y revocación del consentimiento</h2>
       <p>
         Usted puede Acceder, Rectificar, Cancelar u Oponerse al tratamiento de sus datos, así como revocar su consentimiento,
         enviando una solicitud gratuita a {CORREO} o con el formulario de la página{' '}
@@ -70,17 +70,17 @@ export function AvisoIntegral() {
       </ul>
       <p>Responderemos dentro de los plazos que establece la ley.</p>
 
-      <h3>Limitar el uso o la divulgación</h3>
+      <h2>Limitar el uso o la divulgación</h2>
       <p>Puede solicitar su inscripción en nuestra lista de exclusión de publicidad escribiendo a {CORREO}.</p>
 
-      <h3>Cookies</h3>
+      <h2>Cookies</h2>
       <p>
         Nuestro sitio usa cookies técnicas, necesarias para funcionar (por ejemplo, para recordar el tema claro u oscuro). Con su
         aceptación, también se carga el mapa de Google Maps, que coloca cookies de terceros. [Si se agregan Google Analytics o Meta
         Pixel, mencionarlos aquí.] Puede cambiar su elección borrando los datos del sitio en su navegador.
       </p>
 
-      <h3>Visitantes de Estados Unidos</h3>
+      <h2>Visitantes de Estados Unidos</h2>
       <p>
         Recabamos los datos descritos arriba solo para atender su solicitud y su visita, y los compartimos únicamente con los
         proveedores indicados en “Transferencias”. Este sitio no responde de manera distinta a las señales “Do Not Track” del
@@ -88,10 +88,10 @@ export function AvisoIntegral() {
         en esta página con su fecha de actualización.
       </p>
 
-      <h3>Cambios al aviso</h3>
+      <h2>Cambios al aviso</h2>
       <p>Cualquier modificación se publicará en {URL_SITIO}/privacidad, indicando la fecha de la última actualización.</p>
 
-      <h3>Autoridad</h3>
+      <h2>Autoridad</h2>
       <p>
         Si considera que su derecho a la protección de datos ha sido vulnerado, puede acudir a la Secretaría Anticorrupción y Buen
         Gobierno.

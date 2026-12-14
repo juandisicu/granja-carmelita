@@ -6,7 +6,7 @@ Todo quedó en la rama `dev`, un commit por cambio, sin subir a GitHub. Cada cam
 
 ## Lo que tienes que hacer tú
 
-- [ ] **En la base real (Hostinger), correr `npm run db:push`.** El panel de contenido usa una tabla nueva (`contenido`). Sin ella el sitio no se cae (usa los textos de respaldo), pero guardar en el panel daría error.
+- [ ] **En la base real (Postgres en Neon desde el cambio a Vercel del 2026-12-13; antes era Hostinger), correr `npm run db:push`.** El panel de contenido usa una tabla nueva (`contenido`). Sin ella el sitio no se cae (usa los textos de respaldo), pero guardar en el panel daría error.
 - [ ] Revisar `npm run env:check`: dice qué variables faltan. Hoy faltan `DATABASE_URL`, `AUTH_SECRET` y `NEXT_PUBLIC_WHATSAPP`.
 - [ ] Creé `.env.local` (no se sube a git) con los valores públicos y los secretos vacíos.
 - [ ] Ver la sección “Recomendaciones pendientes” de [AUDITORIA_API.md](AUDITORIA_API.md).

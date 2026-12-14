@@ -505,8 +505,9 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 
 /* ── Texto legal / prose ──────────────────── */
 .prose { max-width: 72ch; }
-.prose h2 { font-size: clamp(32px, 5vw, 46px); margin-bottom: var(--sp-8); }
-.prose h3 { font-family: var(--font-body); font-size: 18px; font-weight: 700; letter-spacing: 0; margin: var(--sp-24) 0 var(--sp-8); color: var(--heading); line-height: 1.3; }
+/* El título de la página es el H1 y cada apartado un H2 (orden de encabezados). */
+.prose h1 { font-size: clamp(32px, 5vw, 46px); margin-bottom: var(--sp-8); }
+.prose h2, .prose h3 { font-family: var(--font-body); font-size: 18px; font-weight: 700; letter-spacing: 0; margin: var(--sp-24) 0 var(--sp-8); color: var(--heading); line-height: 1.3; }
 .prose p, .prose li { margin-bottom: var(--sp-12); }
 .prose ul, .prose ol { padding-left: var(--sp-24); }
 .prose .meta { color: var(--muted); font-size: 14px; }
@@ -601,6 +602,8 @@ h3 { font-family: var(--font-display); font-weight: 600; font-size: 24px; letter
 .pasos li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-24); display: grid; gap: var(--sp-8); align-content: start; }
 .paso-num { font-family: var(--font-display); font-style: italic; font-size: 34px; line-height: 1; color: var(--accent); }
 .pasos p { color: var(--muted); font-size: 15px; }
+/* H2 por orden de encabezados, con el tamaño de un H3. */
+.pasos h2, .arco-panel h2 { font-size: 24px; letter-spacing: -.01em; line-height: 1.15; }
 .reservas-ayuda, .reserva-cta { display: flex; flex-wrap: wrap; gap: var(--sp-24) var(--sp-32); align-items: center; justify-content: space-between; }
 .reserva-cta h2 { margin: var(--sp-8) 0 var(--sp-12); }
 .reservas-ayuda h2 { margin-bottom: var(--sp-12); }

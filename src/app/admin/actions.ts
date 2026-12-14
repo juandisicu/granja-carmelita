@@ -4,8 +4,8 @@ import bcrypt from 'bcryptjs';
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { z } from 'zod';
 import type { Prisma } from '@/generated/prisma/client';
+import { z } from '@/lib/zod';
 import { cerrarSesion, crearSesion, esDispositivoDe, recordarDispositivo, requireAdmin } from '@/lib/auth';
 import { SECCIONES, type Seccion } from '@/lib/contenido';
 import { getServicios } from '@/lib/data';
@@ -35,7 +35,7 @@ const HASH_FALSO = () => (hashFalso ??= bcrypt.hashSync('correo-inexistente', 12
 
 export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> {
   const ip = ipDeHeaders(await headers());
-  if (limitar(`login:${ip}`, 8, 15 * 60_000)) return { error: 'Demasiados intentos. Espera 15 minutos.' };
+  if (await limitar(`login:${ip}`, 8, 15 * 60_000)) return { error: 'Demasiados intentos. Espera 15 minutos.' };
 
   const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 200);
   const password = String(form.get('password') ?? '');
@@ -45,13 +45,13 @@ export async function login(_: EstadoForm, form: FormData): Promise<EstadoForm> 
   // puede dejarlo afuera fallando a propósito con su correo.
   const claveCorreo = `login-mail:${email}`;
   const VENTANA_CORREO = 15 * 60_000;
-  if (bloqueado(claveCorreo, 10, VENTANA_CORREO) && !(await esDispositivoDe(email))) {
+  if ((await bloqueado(claveCorreo, 10, VENTANA_CORREO)) && !(await esDispositivoDe(email))) {
     return { error: 'Demasiados intentos con este correo. Espera 15 minutos.' };
   }
   const admin = await db().admin.findUnique({ where: { email } });
   const valido = await bcrypt.compare(password, admin?.passwordHash ?? HASH_FALSO());
   if (!admin || !valido) {
-    registrarFallo(claveCorreo, VENTANA_CORREO);
+    await registrarFallo(claveCorreo, 10, VENTANA_CORREO);
     return { error: 'Correo o contraseña incorrectos.' };
   }
 
@@ -87,9 +87,20 @@ const reservaSchema = z.object({
   solicitudId: z.coerce.number().int().positive().optional(),
 });
 
-async function siguienteCodigo(anio: string) {
-  const n = await db().reserva.count({ where: { codigo: { startsWith: `GC-${anio}-` } } });
-  return `GC-${anio}-${String(n + 1).padStart(4, '0')}`;
+// Siguiente código del año: el más alto que exista + 1 (no el conteo, que baja
+// si se borra una reserva y repetiría un código). Los números van con 4 dígitos,
+// así que el orden de texto coincide con el numérico. Si dos admins lo calculan
+// a la vez, el @unique hace fallar al segundo (P2002) y el reintento vuelve a
+// leer el más alto, que ya incluye al primero.
+async function siguienteCodigo(tx: Prisma.TransactionClient, anio: string) {
+  const prefijo = `GC-${anio}-`;
+  const ultima = await tx.reserva.findFirst({
+    where: { codigo: { startsWith: prefijo } },
+    orderBy: { codigo: 'desc' },
+    select: { codigo: true },
+  });
+  const n = ultima ? Number(ultima.codigo.slice(prefijo.length)) || 0 : 0;
+  return `${prefijo}${String(n + 1).padStart(4, '0')}`;
 }
 
 export async function crearReserva(_: EstadoForm, form: FormData): Promise<EstadoForm> {
@@ -125,7 +136,7 @@ export async function crearReserva(_: EstadoForm, form: FormData): Promise<Estad
         const cliente = await tx.cliente.create({ data: { nombre: d.nombre, telefono: d.telefono, email: d.email } });
         await tx.reserva.create({
           data: {
-            codigo: await siguienteCodigo(d.fecha.slice(0, 4)),
+            codigo: await siguienteCodigo(tx, d.fecha.slice(0, 4)),
             clienteId: cliente.id,
             servicioId: d.servicioId,
             fecha: isoADate(d.fecha),

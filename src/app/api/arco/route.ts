@@ -8,7 +8,7 @@ const NOMBRES = { A: 'Acceso', R: 'Rectificación', C: 'Cancelación', O: 'Oposi
 
 // POST /api/arco — solicitudes de derechos ARCO (LFPDPPP).
 export async function POST(req: Request) {
-  if (limitar(`arco:${ipDe(req)}`, 3)) return json({ ok: false, error: 'Demasiados envíos. Intenta más tarde.' }, 429);
+  if (await limitar(`arco:${ipDe(req)}`, 3)) return json({ ok: false, error: 'Demasiados envíos. Intenta más tarde.' }, 429);
 
   const parsed = arcoSchema.safeParse(await leerJson(req));
   if (!parsed.success) return errorValidacion(parsed.error);

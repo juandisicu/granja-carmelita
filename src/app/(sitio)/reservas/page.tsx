@@ -9,6 +9,7 @@ import { whatsappLink } from '@/lib/public';
 export const metadata: Metadata = {
   title: 'Reservar',
   description: 'Consulta las fechas disponibles de Granja Carmelita y solicita la tuya por WhatsApp.',
+  alternates: { canonical: '/reservas' },
 };
 
 export const dynamic = 'force-dynamic';
@@ -37,7 +38,7 @@ export default async function ReservasPage({ searchParams }: { searchParams: Pro
             {PASOS.map((p, i) => (
               <li key={p.titulo} data-reveal style={{ '--i': i } as React.CSSProperties}>
                 <span className="paso-num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{p.titulo}</h3>
+                <h2>{p.titulo}</h2>
                 <p>{p.texto}</p>
               </li>
             ))}

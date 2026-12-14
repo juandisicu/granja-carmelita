@@ -13,6 +13,10 @@ const nombres = readFileSync('.env.example', 'utf8')
 
 // Las que el sitio necesita en producción; el resto tiene un valor por defecto.
 const OBLIGATORIAS = ['DATABASE_URL', 'AUTH_SECRET', 'NEXT_PUBLIC_SITE_URL', 'NEXT_PUBLIC_WHATSAPP'];
+// En Vercel cada visita puede caer en otra instancia: sin Upstash el límite de
+// intentos (login y formularios) queda en memoria y casi no frena a nadie.
+// Para revisar las de Vercel desde tu PC: VERCEL=1 npm run env:check
+if (process.env.VERCEL) OBLIGATORIAS.push('UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN');
 
 let faltan = 0;
 for (const n of nombres) {

@@ -7,7 +7,7 @@ config({ path: '.env.local' });
 
 import { createInterface } from 'node:readline';
 import bcrypt from 'bcryptjs';
-import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
 
 const MIN = 12;
@@ -37,7 +37,7 @@ if (!email || !nombre) {
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('Falta DATABASE_URL en .env.local');
-const prisma = new PrismaClient({ adapter: new PrismaMariaDb(url.replace(/^mysql:\/\//, 'mariadb://')) });
+const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
 
 async function main() {
   const password = process.env.ADMIN_PASSWORD || (await pedirOculta(`Contraseña (mín. ${MIN} caracteres): `));

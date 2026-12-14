@@ -10,6 +10,11 @@ import { ServiciosSlider } from '@/components/home/ServiciosSlider';
 import { Testimonios } from '@/components/home/Testimonios';
 import { getContenido, getGaleria } from '@/lib/contenido';
 import { getServicios, getTestimonios } from '@/lib/data';
+import type { Metadata } from 'next';
+
+// URL definitiva de la página (se arma con metadataBase = NEXT_PUBLIC_SITE_URL).
+// Va en cada página y no en el layout, para que el 404 no herede la de inicio.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export const dynamic = 'force-dynamic';
 

@@ -1,5 +1,5 @@
-import { z } from 'zod';
 import { esFecha } from './fechas';
+import { z } from './zod';
 
 const telefono = z.string().trim().regex(/^[+\d\s()-]{10,20}$/, 'Escribe un teléfono de 10 dígitos.');
 const email = z.string().trim().email('Correo no válido.').max(160);

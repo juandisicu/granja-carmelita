@@ -10,7 +10,7 @@ Guía de cómo trabajamos con git en este proyecto. **Lee la sección 1 antes de
 - ❌ **Prohibido** escribir claves, contraseñas, tokens o URLs con contraseña dentro de archivos `.js`, `.ts`, `.tsx`, `.json`, `.md`, etc.
 - ✅ Todo secreto vive en **variables de entorno** (variables globales del sistema):
   - **Local:** archivo `.env.local` (ignorado por git).
-  - **Producción (Hostinger):** hPanel → Websites → la app Node.js → *Environment variables*.
+  - **Producción (Vercel):** el proyecto en Vercel → *Settings* → *Environment Variables*.
   - **GitHub Actions** (si se usa): Settings → Secrets and variables → Actions.
 - En el código se leen así, **solo en el servidor** (API routes, server components, server actions):
   ```ts
@@ -45,7 +45,7 @@ Guía de cómo trabajamos con git en este proyecto. **Lee la sección 1 antes de
 - Si agregas una variable nueva, agrégala también a `.env.example` en el mismo commit.
 
 ### 1.4 Si una clave se sube por error
-1. **Cambiar (rotar) la clave de inmediato** en el servicio (Hostinger, correo, etc.). Borrarla del repo no basta: queda en el historial.
+1. **Cambiar (rotar) la clave de inmediato** en el servicio (Vercel, Neon, Upstash, correo, etc.). Borrarla del repo no basta: queda en el historial.
 2. Quitarla del código, moverla a `.env.local` y hacer commit.
 3. Avisar al equipo.
 
@@ -97,7 +97,7 @@ git commit -m "chore: dejar de versionar NOMBRE_DEL_ARCHIVO"
 
 | Rama | Uso |
 |---|---|
-| `main` | Lo que está publicado. Solo se mezcla desde `dev`. Hostinger despliega desde aquí. |
+| `main` | Lo que está publicado. Solo se mezcla desde `dev`. Vercel despliega producción desde aquí. |
 | `dev` | Integración y pruebas. |
 | `feat/<tema>` | Una función nueva: `feat/calendario`, `feat/modo-oscuro`, `feat/admin` |
 | `fix/<tema>` | Corrección: `fix/contraste-botones` |

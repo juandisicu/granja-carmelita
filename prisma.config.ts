@@ -10,7 +10,7 @@ export default defineConfig({
     seed: 'tsx prisma/seed.ts',
   },
   datasource: {
-    // En Hostinger la define hPanel; sin ella, `prisma generate` igual funciona.
-    url: process.env.DATABASE_URL ?? 'mysql://localhost:3306/granja',
+    // En Vercel la define el panel del proyecto; sin ella, `prisma generate` igual funciona.
+    url: process.env.DATABASE_URL ?? 'postgresql://localhost:5432/granja',
   },
 });

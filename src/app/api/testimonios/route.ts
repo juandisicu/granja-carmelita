@@ -14,7 +14,7 @@ export async function GET() {
 // Las reseñas nuevas quedan pendientes hasta que un admin las apruebe.
 export async function POST(req: Request) {
   const ip = ipDe(req);
-  if (limitar(`tes:${ip}`, 3)) return json({ ok: false, error: 'Demasiados envíos. Intenta más tarde.' }, 429);
+  if (await limitar(`tes:${ip}`, 3)) return json({ ok: false, error: 'Demasiados envíos. Intenta más tarde.' }, 429);
 
   const parsed = testimonioSchema.safeParse(await leerJson(req));
   if (!parsed.success) return errorValidacion(parsed.error);
