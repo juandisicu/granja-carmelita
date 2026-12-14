@@ -1,11 +1,12 @@
-// Carga los paquetes reales (con sus extras) y los testimonios de ejemplo.
+// Carga los paquetes reales (con sus extras). Las reseñas no se siembran:
+// solo entran reseñas reales (formulario del sitio o /admin/resenas).
 // Uso: npm run db:seed. No pisa lo que ya se editó en /admin.
 import { config } from 'dotenv';
 config({ path: '.env.local' });
 
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client';
-import { EXTRAS_DEMO, SERVICIOS_DEMO, TESTIMONIOS_DEMO } from '../src/content/sitio';
+import { EXTRAS_DEMO, SERVICIOS_DEMO } from '../src/content/sitio';
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('Falta DATABASE_URL en .env.local');
@@ -21,11 +22,6 @@ async function main() {
       where: { slug: s.slug },
       update: {},
       create: { ...data, orden, extras: { connect: extras.map((e) => ({ slug: e.slug })) } },
-    });
-  }
-  if ((await prisma.testimonio.count()) === 0) {
-    await prisma.testimonio.createMany({
-      data: TESTIMONIOS_DEMO.map(({ id: _id, ...t }) => ({ ...t, aprobado: true, autorizaPublicar: true })),
     });
   }
   console.log('Seed listo.');

@@ -2,6 +2,7 @@
 // antes de publicar en main, buscar "[" en el sitio (GIT.md §6).
 // Servicios y testimonios viven en la base de datos (editables en /admin);
 // este archivo es el seed inicial y el respaldo cuando no hay base de datos.
+// Las reseñas no tienen respaldo de ejemplo: solo se muestran reseñas reales.
 
 export type ExtraPublico = {
   slug: string;
@@ -136,12 +137,6 @@ export const SERVICIOS_DEMO: ServicioPublico[] = [
     imagenUrl: '/paquetes/carmelita-fest.webp',
     extras: extras('cuatrimoto', 'persona-adicional'),
   },
-];
-
-export const TESTIMONIOS_DEMO: TestimonioPublico[] = [
-  { id: 1, nombre: '[Nombre del cliente]', texto: '[Reseña real del cliente, con su permiso para publicarla.]', estrellas: 5, origen: 'google' },
-  { id: 2, nombre: '[Nombre del cliente]', texto: '[Reseña real del cliente, con su permiso para publicarla.]', estrellas: 5, origen: 'instagram' },
-  { id: 3, nombre: '[Nombre del cliente]', texto: '[Reseña real del cliente, con su permiso para publicarla.]', estrellas: 5, origen: 'web' },
 ];
 
 // Textos editables desde /admin/contenido. Esto es el respaldo cuando la

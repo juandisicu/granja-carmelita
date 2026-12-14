@@ -13,6 +13,7 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
           <span className="script">lo que dicen</span>
           <h2 id="testimonios-titulo">Reseñas</h2>
         </header>
+        {testimonios.length > 0 && (
         <div className="reviews">
           {testimonios.map((t, i) => (
             <SpotlightCard as="figure" key={t.id} className="review" data-reveal="" style={{ '--i': i } as React.CSSProperties}>
@@ -25,6 +26,7 @@ export function Testimonios({ testimonios }: { testimonios: TestimonioPublico[] 
             </SpotlightCard>
           ))}
         </div>
+        )}
         <details className="panel review-form">
           <summary style={{ cursor: 'pointer', fontWeight: 700 }}>¿Ya nos visitaste? Deja tu reseña</summary>
           <div className="review-form-body">

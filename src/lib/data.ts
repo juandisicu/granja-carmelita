@@ -1,7 +1,7 @@
 // Lecturas públicas. Si no hay DATABASE_URL (desarrollo local), se usa
 // el contenido de ejemplo de src/content/sitio.ts.
 import 'server-only';
-import { SERVICIOS_DEMO, TESTIMONIOS_DEMO, type PrecioPaquete, type ServicioPublico, type TestimonioPublico } from '@/content/sitio';
+import { SERVICIOS_DEMO, type PrecioPaquete, type ServicioPublico, type TestimonioPublico } from '@/content/sitio';
 import { hasDatabase } from './env';
 import { db } from './db';
 
@@ -41,7 +41,8 @@ export async function getServicio(slug: string) {
 }
 
 export async function getTestimonios(): Promise<TestimonioPublico[]> {
-  if (!hasDatabase()) return TESTIMONIOS_DEMO;
+  // Sin base de datos no hay reseñas: nunca se muestran reseñas de ejemplo.
+  if (!hasDatabase()) return [];
   const rows = await db().testimonio.findMany({
     where: { aprobado: true, autorizaPublicar: true },
     orderBy: { createdAt: 'desc' },
